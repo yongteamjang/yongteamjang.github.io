@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>인스타 링크 퍼널</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e3e1db;--acc:#782724;--acc2:#f3e7e6;--grid:#ecebe6;
+--t1:#2a78d6;--t2:#eb6834;--t3:#1baf7a;--t4:#eda100;--t5:#8a5cd6;--t6:#8c8a84;--ok:#1baf7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#1f1f1d;--ink:#ecebe7;--mute:#a09e97;--line:#33322f;--acc:#e08a86;--acc2:#3a2524;--grid:#2a2a28;
+--t1:#3987e5;--t2:#d95926;--t3:#199e70;--t4:#c98500;--t5:#9b74e0;--t6:#77756f;--ok:#199e70}}
+:root[data-theme="dark"]{--bg:#151514;--card:#1f1f1d;--ink:#ecebe7;--mute:#a09e97;--line:#33322f;--acc:#e08a86;--acc2:#3a2524;--grid:#2a2a28;--t1:#3987e5;--t2:#d95926;--t3:#199e70;--t4:#c98500;--t5:#9b74e0;--t6:#77756f;--ok:#199e70}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif}
+a{color:inherit}
+.top{padding:28px 16px 8px;max-width:1150px;margin:0 auto} .top h1{margin:0 0 6px;font-size:24px} .top p{margin:2px 0;color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{font-size:13px;text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+main{max-width:1150px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;scroll-margin-top:56px}
+h2{margin:0 0 4px;font-size:19px} h2 .n{color:var(--acc);margin-right:6px} .lead{margin:0 0 14px;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2;color:var(--acc)} .kpi span{font-size:13px;color:var(--mute)}
+.bars .row{display:grid;grid-template-columns:110px 1fr 30px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.bars .lab{text-align:right;color:var(--mute)} .bars .track{background:var(--grid);border-radius:6px;height:18px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px} .bars .v{font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.type{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.type h3{margin:0 0 2px;font-size:16px;display:flex;align-items:center;gap:8px} .type h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.type .d{font-size:13px;color:var(--mute);margin:0 0 10px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.phone .who{font-size:12px;color:var(--mute);margin-bottom:6px} .phone .who b{color:var(--ink)}
+.pc{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0;display:flex;gap:6px;align-items:flex-start;background:var(--bg)}
+.pc .k{flex:none;font-size:11px;padding:1px 6px;border-radius:99px;background:var(--grid);color:var(--mute);white-space:nowrap}
+.pc.pay .k{background:var(--acc2);color:var(--acc)} .pc.kakao .k{background:#fee500;color:#3a1d1d} .pc.free .k{background:rgba(27,175,122,.15);color:var(--ok)} .pc.live .k{background:rgba(42,120,214,.15);color:var(--t1)} .pc.form .k{background:rgba(138,92,214,.15);color:var(--t5)}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ctrl button{font:inherit;font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.yes{color:var(--ok);font-weight:700} .no{color:var(--mute)}
+.apply{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ap{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px;background:var(--bg)}
+.ap b{display:block;margin-bottom:4px} .ap small{color:var(--mute);display:block;margin-top:6px}
+.skip{font-size:13px;color:var(--mute);margin-top:12px}
+footer{max-width:1150px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:12px}
+@media(max-width:520px){.bars .row{grid-template-columns:80px 1fr 26px}.types{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><h1>핏 맞는 인스타 계정 26개, 링크 퍼널 구조</h1>
+<p>프로필 링크 → 링크 페이지 카드 순서 → 실제 이동 주소까지 확인 · 2026-11-30 · 팔로워는 오늘 값</p>
+<p>결제·신청 버튼은 누르지 않음. 기능 평가는 화면에 보인 것만.</p></div>
+<nav><a href="#sum">요약</a><a href="#types">퍼널 7유형</a><a href="#all">전체 26개</a><a href="#apply">용팀장 적용안</a></nav>
+<main>
+<div class="kpis" id="kpis"></div>
+<section id="sum"><h2><span class="n">01</span>무엇으로, 맨 위에 뭘 두나</h2><p class="lead">리틀리가 절반. 맨 위 카드는 강의·특강이 가장 많고, 그다음 무료 자료·유료 상품·카톡.</p>
+<div class="grid2"><div><b style="font-size:14px">링크 도구</b><div class="bars" id="b1"></div></div><div><b style="font-size:14px">맨 위 카드</b><div class="bars" id="b2"></div></div></div></section>
+<section id="types"><h2><span class="n">02</span>퍼널 7유형 — 대표 계정 링크 페이지 그대로</h2><p class="lead">카드 순서는 실제 페이지 위→아래 순서. 꼬리표 = 누르면 가는 곳.</p><div class="types" id="tp"></div></section>
+<section id="all"><h2><span class="n">03</span>전체 26개</h2><p class="lead">유형 버튼으로 거르기. 계정 이름 누르면 인스타, 링크 누르면 링크 페이지.</p>
+<div class="ctrl" id="flt"></div><div class="tw"><table><thead><tr><th>계정</th><th style="text-align:right">팔로워</th><th>유형</th><th>도구</th><th>맨 위 카드</th><th>나머지 구성</th><th>단톡방</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section id="apply"><h2><span class="n">04</span>용팀장 인포크(kindragon)에 가져올 것</h2><p class="lead">지금: 단톡방(맨 위) → 이번 주 자료 → 지난 자료 → 실전반·유튜브. 아래는 검토안이고 확정 아님.</p>
+<div class="apply">
+<div class="ap"><b>단톡방 카드에 입장 코드</b>온물주는 카드 제목에 <q>참여코드 0582</q>. 비번방이면 카드와 릴스 끝 멘트 코드를 맞춘다.<small>참고 @onmulju · @do_it_just___</small></div>
+<div class="ap"><b>자료 카드 앞에 회차 표시</b>실행녀 <q>(릴스자료)</q> <q>(릴스혜택)</q>. 빨강 ‘이번 주 자료’ 칩 + <q>(릴스NN 자료)</q>로 영상과 바로 연결.<small>참고 @do_it_just___</small></div>
+<div class="ap"><b>날짜 박힌 무료특강 카드</b>무료강의 일정이 잡히면 단톡방 바로 아래. 끝나면 바로 내린다(초코라떼는 9/10 카드가 아직 남아 있음).<small>참고 @do_it_just___ · @lisakkwon_ · @ajeossi_choco</small></div>
+<div class="ap"><b>무료와 실전반 사이 저가 상품</b>하고재비 무료 PDF → 9,900 → 59,000 → 299,000. 1~3만 원대 전자책·템플릿이 있으면 사다리 완성.<small>상품 유무는 용팀장 확인 필요</small></div>
+<div class="ap"><b>테스트형 무료 자료</b>하고재비는 클로드로 만든 테스트 4종(소싱 감각·부업 궁합 등). ‘내 위탁판매 준비도 테스트’ → 결과 끝에 단톡방.<small>참고 @hagojabi_life</small></div>
+<div class="ap"><b>연락처 남기기</b>단톡방만으론 연락처가 안 남는다. 필요하면 구글폼 하나(개인정보 동의 문구 포함).<small>참고 하고재비 후기 폼 · 레이지오웬 이메일 · 실행녀 구글폼</small></div>
+<div class="ap"><b>후기·인증 하이라이트</b>셀벤져스 하이라이트 11개 대부분 후기·매출 인증. 올꾸는 ‘단톡방 분위기’.<small>참고 @sellvengers_rora · @allggu59</small></div>
+</div>
+<p class="skip">안 가져올 것: 카드 40개 나열(정소희) · 쿠팡파트너스 광고 카드 · 바이오에 👇 써 놓고 링크 없음(돈버는하마). 인포크로 결제·타이머·폼이 되는지는 확인 안 함.</p></section>
+</main>
+<footer>출처: 각 계정 인스타 프로필·링크 페이지 공개 화면(2026-11-30). 상세 메모: 레포 01-research/competitors/ig-link-funnels-2026-11-30.md</footer>
+<script>
+const T={A:['상품 직판','var(--t2)','유료 상품 하나를 맨 위에, 할인·마감 타이머'],B:['가격 사다리','var(--acc)','무료 → 저가 → 고가 순서로 쌓음'],C:['무료특강','var(--t1)','날짜 박힌 라이브 신청이 맨 위'],D:['커뮤니티','var(--t4)','단톡방·카페가 본진'],E:['자료실','var(--t3)','릴스 자료를 쌓아 두는 페이지'],F:['링크 없음','var(--t6)','DM·카톡 ID·하이라이트로 대신'],G:['자사 서비스','var(--t5)','내 툴·플랫폼 랜딩']};
+// k: pay 유료 / free 무료자료 / kakao 오픈카톡·카톡 / live 특강·강의 / form 폼 / etc
+const D=[
+['grit_park_',153000,'A','리틀리','litt.ly/build_up_space','[무료 공개] AI 에이전트 팀 일하는 법 (9분 유튜브)',[['live','[무료 공개] AI 에이전트 팀은 어떻게 일할까? (9분)'],['pay','쇼핑몰 AI 웹팀 자동화 스킬팩 4종 · 490,000원 51% · 마감 타이머'],['kakao','상품 오류/구매 1:1 문의 (카카오채널)']],0],
+['ai_margin_',49600,'A','자체 사이트','aigold.co.kr/nd_margin','전자책 50% 할인 D-31 (팝업 같이)',[['pay','50% 할인 D-31 · 172,000→86,000원 · 이미 287명 구매'],['free','무료 AI로 월급탈출 전자책 (신청 폼)'],['kakao','3번방 AI 바이브코딩 단톡방 · 1·2번방 마감']],1],
+['sellvengers_rora',37300,'D','리틀리','litt.ly/sellvengers','크몽 전자책·영상강의 44% 할인',[['pay','구매대행&로켓그로스 전자책·영상강의 (크몽)'],['kakao','오픈카톡방 무료 정보 나눔'],['etc','수강생 후기 모음 (노션)'],['free','월천 구매대행 입문서 (카페 글)'],['free','부업300만원 프로젝트 자료 (노션)'],['kakao','1:1 무료상담'],['etc','블로그 · 인스타 · 카페']],1],
+['hagojabi_life',12500,'B','리틀리','litt.ly/nomore_salary','무료 PDF 2개 (드라이브 바로)',[['free','무료자료 1688 원가 찾는 법 · 쿠팡 vs 스마트스토어 PDF'],['pay','Step1 9,900원 → Step2 59,000원 → 1:1 컨설팅 299,000원'],['form','무료 뉴스레터 ‘퇴사 설계 7일 코스’'],['free','테스트 4종 (클로드 아티팩트)'],['form','후기 이벤트: 이름·전화번호 폼']],0],
+['lisakkwon_',26300,'B','자체 사이트','lisakkwon-hub.vercel.app','무료특강 11/28(토) 20시',[['live','무료 특강 11/28(토) 저녁 8시 · 참가비 0원'],['free','STEP1 무료 가이드'],['pay','STEP2 VOD 2종'],['pay','STEP3 21일 실습 → STEP4 4주 부트캠프 (프리오픈 3일)'],['etc','기업 교육 의뢰'],['kakao','AI 인사이트 오픈채팅']],1],
+['kimdyimnida',24800,'B','리틀리','litt.ly/kimsaeroimnida','내 상황에 맞는 해결책 찾기',[['etc','내 상황에 맞는 해결책 찾기'],['pay','SNS 수익화 · 콘텐츠 자동화 · 브랜딩 AI 키트 3종'],['pay','코칭/컨설팅'],['kakao','1:1 문의 · 대행 문의 (카카오채널)']],0],
+['do_it_just___',22300,'C','리틀리','litt.ly/doitjust','(11/28) 무료특강 선착순 100명',[['live','🚀 (11/28) 무료특강 신청 · 선착순 100명'],['form','#무료 #라이브 내 상품 피드백 받기 (구글폼)'],['pay','로켓그로스 스터디 32기 모집 (NOW!)'],['kakao','실행녀 로켓그로스 초보소통방 (무료)'],['free','(릴스혜택) 상품 1개로 시장테스트 · (릴스자료) 1688 중국어 대화집'],['etc','유튜브 · 쿠팡파트너스 추천템']],1],
+['ajeossi_choco',4726,'C','인포크','inpk.link/chocolatte2604','9/10 무료특강 (지난 날짜 그대로)',[['live','월 500만원 수동 구매대행 · 9/10(목) 무료 특강'],['kakao','무료특강 공지방 (오픈카톡)'],['kakao','강의 문의 (카카오채널)']],1],
+['jinseongeun_',443,'C','리틀리','litt.ly/jinseongeun','네이버 공식 카페',[['etc','[퀀텀점프] 네이버 카페'],['kakao','[무료강의] 공지방 알림받기'],['free','[무료 전자책] 농산물 매출 1억 노하우']],1],
+['seller.doctor_yoonshow',4202,'C','리틀리','litt.ly/sung_ho','유튜브 출연 영상 (배워야산다)',[['live','‘배워야산다’ 출연 영상 임베드'],['free','무료자료 1~3 (nlab 무료강의 페이지 · 회원가입)']],0],
+['onmulju',22700,'D','리틀리','litt.ly/osmulju','커뮤니티 방 참여코드 0582',[['kakao','<온물주 커뮤니티 방> 참여코드 0582'],['etc','온물주 카페'],['kakao','1:1 문의 오픈채팅']],1],
+['allggu59',12200,'D','리틀리','litt.ly/allggu','올꾸TV 무료 특별 강의 (유튜브)',[['live','올꾸TV 무료 특별 강의'],['free','┗ 쿠팡 업데이트 정리본 3개 (노션)'],['etc','오프라인 특강 후기 (카페)'],['etc','쿠팡파트너스 광고']],0],
+['junghyun_jinzzaro',14000,'D','링크트리','linktr.ee/junghyun_jinzzaro','대충할 거면 클릭하지 마. (챌린지)',[['pay','대충할 거면 클릭하지 마. (챌린지)'],['kakao','‘진짜로 하는 사람만 모일’ 대기방'],['pay','누구보다 빨리 배우고 싶어? (부트캠프)'],['etc','유튜브 (라이브도 함)']],1],
+['ai.magazine.kr',1861,'E','자체 사이트','ai.arico23.kr','“게시물에서 본 그 내용, 여기서 복사해 가세요”',[['free','자료 24개 (카테고리·읽는 시간·날짜)'],['form','AI 자동화 무료 상담 15분 (시간 고르기)']],0],
+['lazy_owen',133000,'E','자체 사이트','lazyowen.com','조회수 성과 카드 5개 + 채널 지표',[['etc','조회 58.5만 등 성과 카드 · 누적 1,318.7만'],['form','30일 AI 챌린지 사전 등록 (이메일 + 동의)'],['free','무료 가이드 (댓글로 요청받은 자료 전부)'],['etc','미디어킷']],0],
+['teacher_choi_wisdom',6567,'E','인포크','link.inpock.co.kr/choissem','광주 월간 AI 모임',[['kakao','월간 AI 모임 · 1:1 코칭 · 무료 고민 상담 (오픈채팅)'],['free','무료 AI 툴 20선 · 블로그 글쓰기 왕기초 (노션)']],1],
+['sohee__jung',44600,'E','리틀리','litt.ly/sohee__jung','도서 2쇄 나눔 이벤트',[['free','도서 나눔 이벤트 · 전자책 증정'],['pay','책 구매 3곳 · 전자책 4종 · 1:1 코칭'],['etc','쿠팡파트너스 상품 8개+ (카드 40개 넘음)']],0],
+['mezipsa',4576,'E','블로그','m.blog.naver.com/puullim','블로그 공지 (수강료·대기신청서)',[['etc','네이버 블로그로 바로'],['form','[공지] 대기신청서 · 수강료 안내']],0],
+['haebonsaram',6740,'F','없음','','바이오에 카톡 ID',[['kakao','실전 판매노트 140P · 1만원 · 카톡 ID로 구매'],['etc','하이라이트 ‘실전노트 안내’']],1],
+['makingmoneyhippo',6246,'F','없음','','하이라이트 ‘수강신청’',[['etc','바이오 끝 👇인데 링크 없음'],['pay','하이라이트 수강신청 · 수강후기'],['kakao','하이라이트 오픈카톡']],1],
+['ziano_ceo',713,'F','없음','','하이라이트 ‘창업 멘토링’',[['etc','하이라이트 ‘창업 멘토링’ 하나']],0],
+['eunhii___',1025,'F','깨짐','link24.kr/ET0xm3W','링크 404',[['etc','link24 → 카페24 404 (깨진 링크)']],0],
+['coupilot',7920,'G','자체 사이트','www.coupilot.net','서비스 랜딩',[['free','무료로 돈 되는 상품 찾아보기'],['etc','셀러 18,000+ · 후기 (리치언니 권동동 등)']],0],
+['aiseller.kr',3143,'G','리틀리','litt.ly/aiseller','AI 치트키 (자사 도구)',[['etc','AI 치트키 · AI 성장 플랫폼 (자사)'],['free','셀러 AI 무료 자료'],['form','AI 자동화 상담 문의']],0],
+['k_dong.d',13900,'G','리틀리','litt.ly/k.dong','유튜브 출연 영상 임베드',[['live','‘배워야산다’ 출연 영상'],['pay','로켓그로스 도서 (교보)'],['kakao','쿠팡 1:1 상담 · 릴스 제작 대행 (카카오채널)']],0],
+['visioncomedu',2000,'G','기타','pandarank.net/@vision','학원 홈 + 판다랭크',[['etc','학원 · 블로그 · 판다랭크 제휴글 모음']],0]];
+const K={pay:'유료',free:'무료자료',kakao:'카톡',live:'강의·특강',form:'폼',etc:'기타'};
+const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1).replace('.0','')+'만':n.toLocaleString();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// self-check: 26 accounts, types valid
+console.assert(D.length===26&&D.every(d=>T[d[2]]),'data check');
+const kakao=D.filter(d=>d[7]).length, tools={};D.forEach(d=>tools[d[3]]=(tools[d[3]]||0)+1);
+document.getElementById('kpis').innerHTML=[[D.length+'개','본 계정'],[tools['리틀리']+'개','리틀리 사용'],[kakao+'개','단톡·카톡 동선 있음'],['3개','링크 아예 없음'],['1개','링크 깨짐']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+function bars(el,obj,color){const m=Math.max(...Object.values(obj));document.getElementById(el).innerHTML=Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span class="lab">${k}</span><div class="track"><div class="fill" style="width:${v/m*100}%;background:${color}"></div></div><span class="v">${v}</span></div>`).join('')}
+bars('b1',tools,'var(--t1)');
+const tops={};D.forEach(d=>{const k=d[6][0][0]=='etc'?'기타(카페·소개·없음)':K[d[6][0][0]];tops[k]=(tops[k]||0)+1});bars('b2',tops,'var(--acc)');
+const phone=d=>`<div class="phone"><div class="who"><b>@${d[0]}</b> · ${fmt(d[1])} · ${d[3]}</div>${d[6].map(c=>`<div class="pc ${c[0]}"><span class="k">${K[c[0]]}</span><span>${esc(c[1])}</span></div>`).join('')}</div>`;
+const pick={A:['grit_park_','ai_margin_'],B:['hagojabi_life'],C:['do_it_just___'],D:['onmulju','sellvengers_rora'],E:['ai.magazine.kr','lazy_owen'],F:['haebonsaram'],G:['coupilot']};
+document.getElementById('tp').innerHTML=Object.entries(T).map(([k,t])=>`<div class="type"><h3><i style="background:${t[1]}"></i>${k}. ${t[0]} <span style="font-size:12px;color:var(--mute);font-weight:400">${D.filter(d=>d[2]==k).length}개</span></h3><p class="d">${t[2]}</p>${pick[k].map(h=>phone(D.find(d=>d[0]==h))).join('')}</div>`).join('');
+let cur='all';
+function table(){document.getElementById('tb').innerHTML=D.filter(d=>cur=='all'||d[2]==cur).sort((a,b)=>b[1]-a[1]).map(d=>`<tr><td><a href="https://www.instagram.com/${d[0]}/" target="_blank" rel="noopener">@${d[0]}</a>${d[4]?`<br><a href="https://${d[4]}" target="_blank" rel="noopener" style="color:var(--mute);font-size:12px">${d[4]}</a>`:''}</td><td class="num">${fmt(d[1])}</td><td><span class="tag" style="background:${T[d[2]][1]}">${T[d[2]][0]}</span></td><td>${d[3]}</td><td>${esc(d[5])}</td><td>${d[6].slice(1).map(c=>esc(c[1])).join('<br>')||'—'}</td><td class="${d[7]?'yes':'no'}">${d[7]?'있음':'—'}</td></tr>`).join('')}
+const f=document.getElementById('flt');f.innerHTML=[['all','전체']].concat(Object.entries(T).map(([k,t])=>[k,t[0]])).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k=='all'}">${n}</button>`).join('');
+f.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));table()};
+table();
+</script></body></html>
