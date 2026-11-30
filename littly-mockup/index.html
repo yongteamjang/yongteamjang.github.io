@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>용팀장 리틀리 시안</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e3e1db;--acc:#782724;--acc2:#f3e7e6;--grid:#ecebe6;--ok:#1baf7a;--warn:#b26b00;--warn2:#fff4e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#1f1f1d;--ink:#ecebe7;--mute:#a09e97;--line:#33322f;--acc:#e08a86;--acc2:#3a2524;--grid:#2a2a28;--ok:#199e70;--warn:#e0a040;--warn2:#3a2e1a}}
+:root[data-theme="dark"]{--bg:#151514;--card:#1f1f1d;--ink:#ecebe7;--mute:#a09e97;--line:#33322f;--acc:#e08a86;--acc2:#3a2524;--grid:#2a2a28;--ok:#199e70;--warn:#e0a040;--warn2:#3a2e1a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif}
+.top{padding:28px 16px 8px;max-width:1150px;margin:0 auto} .top h1{margin:0 0 6px;font-size:24px} .top p{margin:2px 0;color:var(--mute);font-size:14px}
+main{max-width:1150px;margin:0 auto;padding:16px}
+.wrap{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+/* phone */
+.phone{position:sticky;top:16px;width:100%;max-width:400px;margin:0 auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media(max-width:900px){.phone{position:static}}
+.scr{background:#f4efe9;border-radius:32px;overflow:hidden;color:#1d1d1b;max-height:780px;overflow-y:auto}
+.prof{text-align:center;padding:30px 20px 10px}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#782724,#b8443f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px}
+.prof h2{margin:0;font-size:19px} .prof p{margin:6px 0 0;font-size:13.5px;color:#55524d;line-height:1.5}
+.sns{display:flex;justify-content:center;gap:10px;margin:12px 0 4px} .sns span{width:30px;height:30px;border-radius:50%;background:#1d1d1b;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.blk{margin:10px 16px;position:relative}
+.n{position:absolute;left:-10px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #f4efe9}
+.btn{display:block;background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;font-weight:600;text-align:center;text-decoration:none;color:#1d1d1b;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hero{background:#782724;color:#fff;border-radius:16px;padding:18px 16px;text-align:center}
+.hero b{display:block;font-size:17px} .hero small{display:block;opacity:.85;font-size:12.5px;margin:4px 0 12px} .hero span{display:inline-block;background:#fee500;color:#3a1d1d;font-weight:800;padding:9px 22px;border-radius:99px;font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.red{background:#e5332a;color:#fff} .blue{background:#2a78d6;color:#fff} .gray{background:#d9d4cc;color:#55524d}
+.wk{background:#fff;border-radius:14px;padding:14px 16px;text-align:left} .wk b{display:block;font-size:14.5px} .wk small{color:#77736c;font-size:12.5px}
+.live{background:#fff;border-radius:14px;padding:14px 16px;border:2px solid #2a78d6;text-align:left} .live b{display:block;font-size:15px} .live small{color:#77736c;font-size:12.5px;display:block}
+.live .cd{margin-top:8px;font-variant-numeric:tabular-nums;font-size:12.5px;color:#2a78d6;font-weight:700}
+.sale{background:#fff;border-radius:14px;overflow:hidden;display:flex;gap:12px;padding:12px;align-items:center}
+.sale .th{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#2b2b2b,#555);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none;padding:4px}
+.sale b{font-size:14px;display:block;line-height:1.35} .sale .pr{font-size:13px;color:#782724;font-weight:800;margin-top:3px} .sale .buy{margin-left:auto;background:#1d1d1b;color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;flex:none}
+.form{background:#fff;border-radius:14px;padding:14px 16px} .form b{font-size:14.5px;display:block} .form small{font-size:12px;color:#77736c}
+.form .in{border:1px solid #ddd6cc;border-radius:8px;padding:8px 10px;font-size:13px;color:#aaa49b;margin-top:8px}
+.form .ck{font-size:11.5px;color:#77736c;margin-top:8px} .form .go{margin-top:10px;background:#782724;color:#fff;text-align:center;border-radius:8px;padding:9px;font-size:13.5px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.past{background:#fff;border-radius:14px;padding:12px 16px;font-size:13px} .past summary{font-weight:600;cursor:pointer} .past ul{margin:8px 0 0;padding-left:18px;color:#55524d}
+.dash{border-top:2px dashed #cfc8bd;margin:16px 24px}
+.foot{text-align:center;font-size:11.5px;color:#8f8a82;padding:16px 0 26px}
+/* notes */
+.notes section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.notes h3{margin:0 0 10px;font-size:17px}
+.note{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)} .note:last-child{border-bottom:0}
+.note .k{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.note b{display:block} .note p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin:4px 4px 0 0;color:var(--ink)}
+.pill.free{border-color:var(--ok);color:var(--ok)} .pill.pro{border-color:var(--acc);color:var(--acc)} .pill.chk{background:var(--warn2);border-color:var(--warn);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13.5px} th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--mute);font-weight:600}
+.todo li{margin:4px 0;font-size:14px}
+footer{max-width:1150px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:12px}
+</style></head><body>
+<div class="top"><h1>용팀장 리틀리 시안</h1>
+<p>핏 맞는 계정 26개 링크 퍼널에서 쓸 만한 구조만 골라 리틀리 블록으로 짠 시안 · 2026-11-30</p>
+<p>목적지는 단톡방 하나(11-30 퍼널 규칙). 정리본 직접 링크는 두지 않음. 노란 칸 = 용팀장 확인 필요.</p></div>
+<main><div class="wrap">
+
+<div class="phone"><div class="scr">
+ <div class="prof"><div class="av">용</div><h2>용감한 용팀장</h2>
+ <p>월매출 6000만 원 구매대행 현역 셀러<br>AI 직원한테 반복 작업 맡겨요<br>무료 자료는 단톡방에 먼저 올려요</p>
+ <div class="sns"><span>YT</span><span>IG</span><span>TH</span></div></div>
+
+ <div class="blk"><i class="n">1</i><div class="hero"><b>용팀장 단톡방</b><small>새 자료는 여기 제일 먼저 올라와요</small><span>지금 입장하기</span></div></div>
+
+ <div class="blk"><i class="n">2</i><div class="wk"><span class="chip red">이번 주 자료</span><b>(릴스 155) AI 요금제 정리본</b><small>원문은 단톡방 공지에 올려 뒀어요</small></div></div>
+
+ <div class="blk"><i class="n">3</i><div class="live"><span class="chip blue">무료 라이브</span><b>AI 직원 세팅 무료 라이브</b><small>[날짜·시간 확인] · gigclass.kr</small><div class="cd">신청 마감까지 02일 08:22:56</div></div></div>
+
+ <div class="blk"><i class="n">4</i><div class="wk"><span class="chip gray">1분 테스트</span><b>내 AI 위탁판매 준비도 테스트</b><small>문항 7개 · 결과 보고 다음 순서 받기</small></div></div>
+
+ <div class="dash"></div>
+
+ <div class="blk"><i class="n">5</i><div class="sale"><div class="th">AI 직원<br>세팅<br>전자책</div><div><b>셀러 AI 직원 세팅 순서<br>전자책 + 지침 원문</b><div class="pr">[가격 확인]</div></div><span class="buy">구매</span></div></div>
+
+ <div class="blk"><i class="n">6</i><div class="form"><b>실전반 다음 기수 알림 받기</b><small>모집 열리면 문자로 먼저 알려 드려요</small>
+ <div class="in">이름</div><div class="in">휴대폰 번호</div><div class="ck">☐ 개인정보 수집·이용 동의 (필수)</div><div class="go">알림 신청</div></div></div>
+
+ <div class="blk"><i class="n">7</i><div class="two"><a class="btn">실전반 강의</a><a class="btn">유튜브</a></div></div>
+
+ <div class="blk"><i class="n">8</i><details class="past"><summary>지난 자료 31개 · 원문은 단톡방에</summary><ul><li>챗GPT 맞춤 지침 정리본</li><li>클로드 첫 세팅 다섯 가지</li><li>AI 티 안 나는 상세페이지 지시서</li><li>쿠팡 계정정지 개선계획서</li><li>… (지금 인포크 목록 그대로)</li></ul></details></div>
+
+ <div class="foot">1분만에 내 페이지 만들기 · 리틀리<br><span style="font-size:10.5px">(무료 요금제면 붙는 문구)</span></div>
+</div></div>
+
+<div class="notes">
+<section><h3>블록별 설명</h3>
+<div class="note"><span class="k">1</span><div><b>단톡방 히어로 (링크 블록)</b><p>맨 위 고정, 버건디 큰 카드. 지금 인포크 맨 위 구성 그대로. 단톡방이 비번방이면 카드에 입장 코드를 적고 릴스 끝 멘트와 맞춤(온물주 ‘참여코드 0582’ 방식).</p><span class="pill free">무료</span><span class="pill chk">비번 쓸지 확인</span></div></div>
+<div class="note"><span class="k">2</span><div><b>이번 주 자료 (링크 블록)</b><p>제목 앞에 (릴스 회차)를 붙여 영상과 바로 이어지게(실행녀 ‘(릴스자료)’ 방식). 누르면 정리본이 아니라 <code>yongteamjang.github.io/ig&lt;회차&gt;/</code> 추적 링크 → 단톡방.</p><span class="pill free">무료</span></div></div>
+<div class="note"><span class="k">3</span><div><b>무료 라이브 (링크 블록 + 마감 타이머)</b><p>날짜가 박힌 카드를 단톡방 바로 아래에(실행녀·리사권). 끝나면 바로 내림 — 초코라떼는 9/10 카드가 아직 남아 있음. 타이머는 온크트리 페이지에서 본 기능.</p><span class="pill free">무료</span><span class="pill chk">라이브 일정 확인</span></div></div>
+<div class="note"><span class="k">4</span><div><b>준비도 테스트 (링크 블록)</b><p>yongteamjang.github.io에 퀴즈 페이지를 만들고 결과 화면 끝에 단톡방 버튼(하고재비 테스트 4종 방식). 답 대신 “다음 순서는 단톡방에” — 결론을 링크 페이지에서 다 주지 않음.</p><span class="pill free">무료</span><span class="pill chk">만들지 결정</span></div></div>
+<div class="note"><span class="k">5</span><div><b>저가 상품 (판매 블록)</b><p>무료 자료와 실전반 사이의 사다리 한 칸(하고재비 9,900원 → 59,000원 → 299,000원). 리틀리 무료 요금제로도 판매 중인 계정이 있음. 수수료 2~5% + 카드 수수료·부가세.</p><span class="pill free">무료(수수료)</span><span class="pill chk">상품·가격 확인</span></div></div>
+<div class="note"><span class="k">6</span><div><b>실전반 대기 신청 (신청폼 블록)</b><p>단톡방만으론 연락처가 안 남음. 모집 알림용 이름·번호만 받음. 개인정보 동의 문구 필수(하고재비 후기 폼·레이지오웬 이메일 폼 방식).</p><span class="pill free">무료</span><span class="pill chk">받을지 확인</span></div></div>
+<div class="note"><span class="k">7</span><div><b>실전반·유튜브 2열</b><p>지금 인포크와 같음. 실전반 = gigclass.kr.</p><span class="pill free">무료</span></div></div>
+<div class="note"><span class="k">8</span><div><b>지난 자료 접기</b><p>지금 인포크는 자료 31개가 다 펼쳐져 있음(정소희처럼 길어짐). 한 칸으로 접고 “원문은 단톡방에”.</p><span class="pill free">무료</span></div></div>
+</section>
+
+<section><h3>지금 인포크 vs 리틀리 시안</h3>
+<table><thead><tr><th></th><th>지금 인포크 (kindragon)</th><th>리틀리 시안</th></tr></thead><tbody>
+<tr><td>맨 위</td><td>단톡방</td><td>단톡방 (같음)</td></tr>
+<tr><td>자료</td><td>이번 주 1개 + 지난 자료 30개 펼침</td><td>이번 주 1개(회차 표시) + 지난 자료 접기</td></tr>
+<tr><td>무료 라이브</td><td>없음</td><td>날짜 + 마감 타이머</td></tr>
+<tr><td>돈 받는 칸</td><td>실전반 링크만</td><td>저가 상품 판매 블록 + 실전반</td></tr>
+<tr><td>연락처</td><td>안 남음</td><td>실전반 대기 신청 폼</td></tr>
+<tr><td>자동 DM</td><td>인포크 자동 DM 사용 중</td><td>리틀리 무료 요금제에도 DM 자동화 있다고 함(직접 확인 전)</td></tr>
+<tr><td>광고 픽셀</td><td>확인 안 함</td><td>프로(월 2,450원)부터</td></tr>
+</tbody></table></section>
+
+<section><h3>추천 순서 (검토안)</h3>
+<ol class="todo">
+<li><b>바로:</b> 인포크에서도 되는 것부터 — 이번 주 자료에 (릴스 회차) 붙이기, 지난 자료 정리.</li>
+<li><b>저가 상품이 생기면:</b> 리틀리 무료 계정에 판매 블록 하나만 만들어 인포크 카드에서 연결. 인포크 자동 DM은 그대로.</li>
+<li><b>라이브·대기 신청까지 쓰게 되면:</b> 링크 페이지 전체를 리틀리로 옮기기. 자동 DM을 리틀리로 옮길 수 있는지 먼저 시험.</li>
+</ol></section>
+</div>
+</div></main>
+<footer>참고: yongteamjang.github.io/ig-link-funnels/ (26개 계정 분석). 숫자 ‘월매출 6000만 원’은 지금 인포크 소개 문구 그대로.</footer>
+</body></html>
