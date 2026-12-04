@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[195] 챗GPT 모드 3개 정리표 | 용감한 용팀장</title>
+<meta name="description" content="챗GPT 채팅·워크·코덱스, 어떤 일을 어디에 맡기나. 모드 바꾸는 곳, 요금제별로 되는 것, 바로 붙여 쓰는 요청 문장 8개, 같은 일 모드별 비교. OpenAI 공식 도움말 기준. 용감한 용팀장 무료 자료.">
+<meta property="og:title" content="[195] 챗GPT 모드 3개, 이렇게 나눠 쓰세요">
+<meta property="og:description" content="채팅 · 워크 · 코덱스 정리표 3장 · 요청 문장 8개 · 용감한 용팀장 무료 자료">
+<link rel="canonical" href="https://yongteamjang.github.io/chatgpt-modes/">
+<style>
+:root{--bg:#f8f6f2;--panel:#fff;--ink:#2a2620;--sub:#6b6458;--line:#e6e1d8;--accent:#514733;--accent-ink:#fff;--soft:#efeae1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15130f;--panel:#1e1b16;--ink:#ece6da;--sub:#a59d8f;--line:#332e26;--accent:#c9b48a;--accent-ink:#1a160f;--soft:#26221b}}
+:root[data-theme="dark"]{--bg:#15130f;--panel:#1e1b16;--ink:#ece6da;--sub:#a59d8f;--line:#332e26;--accent:#c9b48a;--accent-ink:#1a160f;--soft:#26221b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:32px 16px 72px}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--sub);font-weight:700}
+h1{font-size:32px;line-height:1.25;margin:6px 0 10px}
+h2{font-size:22px;margin:44px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+p{margin:6px 0}
+.sub{color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+nav a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:999px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;margin:8px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub)}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.prompt{position:relative}
+pre{white-space:pre-wrap;word-break:keep-all;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.7 ui-monospace,"SF Mono",Menlo,"Apple SD Gothic Neo",monospace;max-height:520px;overflow:auto;margin:10px 0 0}
+.copy{position:sticky;top:8px;float:right;margin:0 0 8px 8px}
+.check li{list-style:none;margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.check{padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.check b{display:block}
+.check span{color:var(--sub);font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1.6fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.pair div{padding:10px 14px}
+.pair .bad{background:var(--soft);color:var(--sub);text-decoration:line-through}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+footer{margin-top:48px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--ink)}
+.pro{font-weight:800;color:var(--accent)}.noob{font-weight:800;color:var(--sub)}h3{font-size:16px;margin:22px 0 0}</style><style>
+.meta{font-size:13px;color:var(--sub);margin-top:4px}
+.quick{background:var(--soft);border-radius:14px;padding:16px 16px 18px;margin:22px 0}
+.quick h2{margin:0 0 6px;padding:0;border:0;font-size:20px}
+.code{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--sub)}
+.code-bar .copy{float:none;position:static;margin:0;padding:6px 12px;font-size:13px}
+.code pre{margin:0;border:0;border-radius:0;max-height:none}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:999px}
+ul.claims li{margin:8px 0}
+figure.shot{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:13px;color:var(--sub);padding:8px 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border:0;margin:10px 0}
+.pair figure.shot{margin:0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--panel)}
+.note a,footer a,li a{color:var(--ink)}
+@media print{.btns,.toc,.copy{display:none}.wrap{max-width:none}pre{max-height:none}}
+</style>
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.modes .m{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.modes img{width:44px;height:44px;display:block;margin:0 auto 4px}
+.modes b{display:block;font-size:18px}
+.modes span{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+table td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">FREE RESOURCE · 용감한 용팀장</div>
+<h1>[195] 챗GPT 모드 3개,<br>이렇게 나눠 쓰세요</h1>
+<p class="sub">챗GPT에는 <b>채팅 · 워크 · 코덱스</b> 세 모드가 있어요. 어떤 일을 어디에 맡기면 되는지, 바로 붙여 쓰는 요청 문장까지 한 장씩 정리했어요. 릴스 195편 「챗GPT 모드 3개, 이렇게 나눠 쓰세요」 정리본입니다.</p>
+<p class="meta">업데이트 2026년 12월 4일 · OpenAI 공식 도움말로 확인</p>
+<div class="btns">
+  <a class="btn" href="chatgpt-modes.pdf" download>PDF로 받기</a>
+  <a class="btn ghost" href="#pick">이 일은 어느 모드?</a>
+</div>
+
+<section class="quick" aria-labelledby="quick-title">
+  <h2 id="quick-title">세 가지만 물어보세요</h2>
+  <div class="modes">
+    <div class="m"><img src="chatgpt.png" alt=""><b>채팅</b><span>답 한 번이면 끝</span></div>
+    <div class="m"><img src="chatgpt.png" alt=""><b>워크</b><span>여러 단계 → 파일로</span></div>
+    <div class="m"><img src="codex.png" alt=""><b>코덱스</b><span>매일 하는 일 → 도구로</span></div>
+  </div>
+  <p style="margin-top:12px"><b>한 번이면 채팅, 한 번인데 크면 워크, 매일이면 코덱스.</b></p>
+</section>
+
+<nav class="toc" aria-label="목차">
+  <a href="#pick">한눈에 보기</a><a href="#where">어디서 바꾸나</a><a href="#plans">요금제</a><a href="#chat">① 채팅</a><a href="#work">② 워크</a><a href="#codex">③ 코덱스</a><a href="#compare">같은 일, 모드별로</a><a href="#faq">헷갈리는 것</a><a href="#sources">출처</a><a href="https://open.kakao.com/o/gcjQ8Hpi" target="_blank" rel="noopener">용팀장 단톡방</a>
+</nav>
+
+<p class="note">내 일은 어느 모드가 맞는지 막히면 <a href="https://open.kakao.com/o/gcjQ8Hpi" target="_blank" rel="noopener">용팀장 단톡방</a>에 물어보세요.</p>
+
+<h2 id="pick">한눈에 보기</h2>
+<div class="tablewrap"><table>
+<tr><th>모드</th><th>OpenAI 설명</th><th>이런 일에</th></tr>
+<tr><td><b>채팅</b><br><span class="sub">Chat</span></td><td>빠른 대화형 도움과 일상 질문</td><td>질문, 아이디어, 상품 소개 문구·CS 답변 초안, 짧은 정리</td></tr>
+<tr><td><b>워크</b><br><span class="sub">Work</span></td><td>길고 여러 단계인 일과 완성된 결과물을 위한 에이전트</td><td>경쟁 상품 조사 → 비교표, 주문 파일 → 주간 보고서, 매주 반복 조사</td></tr>
+<tr><td><b>코덱스</b><br><span class="sub">Codex</span></td><td>소프트웨어 개발과 기술 작업 전용</td><td>주문 파일 정리기, 옵션명 정리기, 배송비 계산기 같은 작은 도구 만들기</td></tr>
+</table></div>
+<p class="note"><b>모르면 이렇게 됩니다.</b> 채팅에 보고서를 시키면 대화창에 긴 글만 남고, 워크에 질문 하나를 던지면 사용량만 씁니다. 일의 크기에 맞는 모드를 고르는 게 먼저예요.</p>
+
+<h2 id="where">모드는 어디서 바꾸나</h2>
+<div class="tablewrap"><table>
+<tr><th>어디서</th><th>순서</th></tr>
+<tr><td>데스크톱 앱</td><td>메뉴에서 <b>ChatGPT</b> → 위 토글에서 <b>Chat / Work</b></td></tr>
+<tr><td>데스크톱 앱</td><td>메뉴에서 <b>Codex</b> → 코덱스 화면이 따로 열려요</td></tr>
+<tr><td>웹</td><td><b>Work</b> 선택 → 새 대화 또는 프로젝트 열기</td></tr>
+<tr><td>모바일</td><td>입력창 → 모델 이름 누르기 → <b>Chat / Work</b></td></tr>
+</table></div>
+<p class="sub">메뉴 글자는 앱 언어 설정에 따라 영어(Chat · Work · Codex)로 보일 수 있어요. 데스크톱에서 채팅과 워크 대화는 '최근' 목록에 같이 쌓이고, 코덱스 기록은 따로 남아요.</p>
+
+<h2 id="plans">내 요금제로 되는 것</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>무료</th><th>Go</th><th>Plus</th><th>Pro</th></tr>
+<tr><td><b>채팅</b></td><td>O</td><td>O</td><td>O</td><td>O</td></tr>
+<tr><td><b>워크</b></td><td>데스크톱에서 조금</td><td>요금표에 표시 없음</td><td>O</td><td>O</td></tr>
+<tr><td><b>코덱스</b></td><td>조금</td><td>조금</td><td>O (클라우드 포함)</td><td>넉넉 (클라우드 포함)</td></tr>
+<tr><td><b>예약 작업</b></td><td>3개</td><td>3개</td><td>5개</td><td>15개</td></tr>
+</table></div>
+<p class="sub">워크와 코덱스는 <b>같은 사용량</b>을 나눠 써요. 워크로 큰 일을 많이 돌리면 코덱스 한도도 같이 줄어요. 예약 작업 숫자는 동시에 켜 둘 수 있는 개수예요.</p>
+
+<h2 id="chat">정리표 ① 채팅 · 답을 받는 곳</h2>
+<ol class="steps">
+<li><b>질문</b> 모르는 용어, 정책 문구, 계약서 한 줄을 쉽게 풀어 달라고 할 때</li>
+<li><b>아이디어</b> 상품 소개 각도, 이벤트 이름, 영상 첫 문장 후보를 여러 개 받을 때</li>
+<li><b>글 초안</b> 상품 소개 문구, CS 답변, 공지 글을 먼저 한 번 써 볼 때</li>
+<li><b>짧은 정리</b> 붙여 넣은 글을 세 줄로 줄이거나, 표로 바꿀 때</li>
+</ol>
+<h3>바로 붙여 쓰는 요청 문장</h3>
+<div class="code"><div class="code-bar"><span>문구 초안 · 채팅</span><button class="btn ghost copy" data-i="0" type="button">복사</button></div><pre id="p0">아래 상품 정보로 상세페이지 첫 화면 문구를 3가지 버전으로 써 줘. 버전마다 강조점을 다르게 하고, 원본에 없는 기능이나 수치는 넣지 마.</pre></div>
+<div class="code"><div class="code-bar"><span>CS 답변 · 채팅</span><button class="btn ghost copy" data-i="1" type="button">복사</button></div><pre id="p1">해외 배송이 늦어져서 문의한 고객한테 보낼 답변을 써 줘. 사과 한 줄, 지금 상황, 예상 도착일 확인 방법 순서로. 확인 안 된 날짜는 쓰지 마.</pre></div>
+<div class="code"><div class="code-bar"><span>쉽게 풀기 · 채팅</span><button class="btn ghost copy" data-i="2" type="button">복사</button></div><pre id="p2">이 약관 문단을 중학생도 알 수 있게 풀어 줘. 내가 지켜야 하는 것만 따로 목록으로 뽑아 줘.</pre></div>
+<p class="note"><b>원본에 없는 기능이 섞이면 리스크입니다.</b> 채팅 답은 그럴듯하게 나와서 그대로 등록하는 경우가 많은데요, 상세에 없는 기능이 문구에 들어가면 반품이나 신고로 이어집니다. 그래서 요청 문장에 "원본에 없는 건 넣지 마"를 꼭 붙입니다.</p>
+
+<h2 id="work">정리표 ② 워크 · 결과물까지 맡기는 곳</h2>
+<p>질문을 던지는 게 아니라 <b>목표를 넘기는 곳</b>입니다. 워크가 단계를 나눠서 조사하고, 정리하고, 파일로 만들어 옵니다. 중간에 진행 상황을 보면서 방향을 바꿀 수 있어요.</p>
+<h3>워크가 할 수 있는 것</h3>
+<ol class="steps">
+<li><b>파일 만들기</b> 문서, 스프레드시트, 프레젠테이션, 보고서</li>
+<li><b>연결된 앱 쓰기</b> 연결해 둔 앱의 자료를 읽고 일을 이어 가요</li>
+<li><b>브라우저 쓰기</b> 지원되는 사이트에서 단계를 대신 진행해요</li>
+<li><b>내 컴퓨터 파일</b> 데스크톱 앱에서, 허락한 폴더·파일만</li>
+<li><b>정해진 때 다시 실행</b> 예약 작업으로 한 번, 매일, 매주 반복</li>
+</ol>
+<p class="note"><b>중요한 동작은 멈추고 물어봅니다.</b> 메시지를 보내거나 외부 데이터를 바꾸는 동작은 내가 승인할 때까지 작업이 멈출 수 있어요. 판매자센터에서 상품을 지우거나 가격을 바꾸는 일은 승인 버튼을 누르기 전에 화면을 한 번 보세요.</p>
+<h3>이런 일을 맡기세요</h3>
+<ul>
+<li><b>경쟁 상품 조사</b> 같은 키워드 상위 상품의 가격, 배송, 옵션 수를 비교표로</li>
+<li><b>주간 보고서</b> 이번 주 주문·문의 파일을 넣고 요약 보고서로</li>
+<li><b>시즌 준비</b> 다음 달 시즌 키워드와 준비할 일을 체크리스트 문서로</li>
+<li><b>반복 리서치</b> 매주 월요일 아침 같은 조사를 예약 작업으로</li>
+</ul>
+<h3>바로 붙여 쓰는 요청 문장</h3>
+<div class="code"><div class="code-bar"><span>비교표 · 워크</span><button class="btn ghost copy" data-i="3" type="button">복사</button></div><pre id="p3">'캠핑 의자' 검색 상위 상품 10개를 조사해서 가격, 배송비, 옵션 수, 상세 첫 화면 문구를 스프레드시트로 정리해 줘. 출처 링크 칸을 꼭 넣고, 확인 못 한 칸은 비워 둬.</pre></div>
+<div class="code"><div class="code-bar"><span>보고서 · 워크</span><button class="btn ghost copy" data-i="4" type="button">복사</button></div><pre id="p4">첨부한 이번 주 주문 파일로 요약 보고서를 만들어 줘. 많이 팔린 상품 5개, 문의가 많은 상품, 다음 주에 확인할 일 순서로. 고객 이름과 연락처는 보고서에 넣지 마.</pre></div>
+<div class="code"><div class="code-bar"><span>예약 · 워크</span><button class="btn ghost copy" data-i="5" type="button">복사</button></div><pre id="p5">매주 월요일 오전 9시에 '캠핑 의자' 상위 상품 가격을 다시 확인해서, 지난주보다 바뀐 것만 알려 줘.</pre></div>
+<p class="note"><b>고객 정보는 지우고 넘기세요.</b> 워크는 내 컴퓨터에서 돌아도 대화와 작업 내용이 클라우드에 남을 수 있다고 OpenAI가 안내합니다.</p>
+
+<h2 id="codex">정리표 ③ 코덱스 · 도구를 만드는 곳</h2>
+<p>코덱스는 원래 <b>코드를 짜는 에이전트</b>입니다. 개발자가 아니어도 쓸 수 있는 이유는 하나예요. 매일 손으로 하는 반복 작업을 <b>'누르면 처리되는 작은 프로그램'</b>으로 만들어 달라고 할 수 있어서입니다.</p>
+<div class="tablewrap"><table>
+<tr><th>워크에 매번 시키기</th><th>코덱스로 도구 만들기</th></tr>
+<tr><td>이번 주 파일을 넣고 "정리해 줘"를 매주 반복</td><td>정리하는 프로그램을 한 번 만들고, 그다음부턴 파일만 넣고 실행</td></tr>
+</table></div>
+<h3>이런 도구를 만들 수 있어요</h3>
+<ul>
+<li><b>주문 파일 정리기</b> 같은 주문번호 합치기, 상품별 수량 합계, 송장 입력용 시트 저장</li>
+<li><b>옵션명 정리기</b> 긴 옵션명을 정해 둔 규칙대로 한 번에 줄이기</li>
+<li><b>배송비 계산기</b> 무게·부피를 넣으면 배송비가 나오는 작은 계산 페이지</li>
+<li><b>파일 이름 바꾸기</b> 상품 사진 수백 장을 규칙대로 한 번에</li>
+</ul>
+<p class="note"><b>맡기기 전에</b> 지금 손으로 하는 순서를 그대로 적어 보세요. "파일 열기 → 취소 주문 지우기 → 주문번호로 묶기 → 합계 내기"처럼요. 이 순서를 그대로 붙이고 "이 순서대로 하는 프로그램 만들어 줘"라고 하면, 코덱스가 엉뚱한 도구를 만들 일이 확 줄어듭니다.</p>
+<h3>바로 붙여 쓰는 요청 문장</h3>
+<div class="code"><div class="code-bar"><span>주문 정리기 · 코덱스</span><button class="btn ghost copy" data-i="6" type="button">복사</button></div><pre id="p6">주문 엑셀 파일(CSV)을 넣으면 같은 주문번호를 합치고, 상품별 수량 합계를 내서 '송장 입력용' 시트로 저장하는 프로그램을 만들어 줘. 나는 개발을 모르니까 실행 방법을 한 줄씩 알려 주고, 첨부한 샘플 파일로 먼저 돌려서 결과를 보여 줘.</pre></div>
+<div class="code"><div class="code-bar"><span>고치기 · 코덱스</span><button class="btn ghost copy" data-i="7" type="button">복사</button></div><pre id="p7">방금 결과에서 취소된 주문이 섞여 있어. '주문상태'가 취소인 줄은 빼고 다시 만들어 줘. 바뀐 점만 짧게 알려 줘.</pre></div>
+<h3>처음 만들 때 순서</h3>
+<ul class="check">
+<li><label><input type="checkbox"><div><b>원본 말고 복사본으로</b><span>도구가 파일을 덮어쓸 수 있어요. 원본 파일은 따로 둡니다.</span></div></label></li>
+<li><label><input type="checkbox"><div><b>샘플 10줄로 먼저</b><span>전체 파일 전에 작은 샘플로 결과를 눈으로 확인합니다.</span></div></label></li>
+<li><label><input type="checkbox"><div><b>결과를 원본이랑 대조</b><span>합계, 줄 수가 맞는지 한 번은 직접 봅니다.</span></div></label></li>
+<li><label><input type="checkbox"><div><b>고객 정보는 빼고 테스트</b><span>이름, 주소, 연락처 칸은 지우거나 가짜 값으로 바꿔서 만듭니다.</span></div></label></li>
+</ul>
+<p class="sub">어디서 돌아가나: 데스크톱 앱에서는 내 컴퓨터 폴더에서, 클라우드(Plus 이상)에서는 컴퓨터를 꺼도 작업이 이어집니다.</p>
+
+<h2 id="compare">같은 일도 모드마다 다르게 씁니다</h2>
+<p class="sub">예: 매일 들어오는 주문 엑셀 정리</p>
+<div class="tablewrap"><table>
+<tr><th>모드</th><th>이럴 때</th><th>이렇게 말하면</th></tr>
+<tr><td><b>채팅</b></td><td>방법을 물어볼 때</td><td>"엑셀에서 같은 주문번호 합치는 수식 알려 줘" → 답을 보고 내가 직접</td></tr>
+<tr><td><b>워크</b></td><td>이번 한 번 통째로 맡길 때</td><td>"이번 주 주문 파일 정리해서 상품별 합계 시트로 만들어 줘" → 정리된 파일</td></tr>
+<tr><td><b>코덱스</b></td><td>매일 하는 일을 끝낼 때</td><td>"이 정리를 하는 프로그램 만들어 줘" → 그다음부턴 파일만 넣고 실행</td></tr>
+</table></div>
+<div class="tablewrap" style="margin-top:12px"><table>
+<tr><th>다른 일</th><th>맞는 모드</th></tr>
+<tr><td>상품 소개 문구</td><td>채팅에서 초안 → 원본이랑 대조</td></tr>
+<tr><td>경쟁 상품 비교</td><td>워크에서 비교표 파일로</td></tr>
+<tr><td>매주 가격 확인</td><td>워크 예약 작업</td></tr>
+<tr><td>옵션명 대량 정리</td><td>코덱스로 정리기 만들기</td></tr>
+</table></div>
+
+<h2 id="faq">헷갈리는 것 네 가지</h2>
+<h3>매일 반복하는 일은 워크예요, 코덱스예요?</h3>
+<p>둘 다 됩니다. 같은 일을 <b>매번 시키는 것</b>은 워크의 예약 작업, 그 일을 <b>처리하는 도구를 만드는 것</b>은 코덱스예요. 판단이 필요한 조사·요약은 워크 예약, 규칙이 정해진 정리는 코덱스 도구가 잘 맞습니다.</p>
+<h3>예전 '에이전트 모드'는 어디 갔어요?</h3>
+<p>없어졌습니다. OpenAI는 여러 단계 일을 하려면 워크에 시키라고 안내해요.</p>
+<h3>무료로는 어디까지 돼요?</h3>
+<p>채팅은 다 되고, 워크는 데스크톱 앱에서 조금, 코덱스도 조금 됩니다. 예약 작업은 3개까지, 하루 한 번까지예요. 매시간 실행이나 정확한 시각 지정은 유료 요금제에서 됩니다.</p>
+<h3>워크를 많이 쓰면 코덱스가 막히나요?</h3>
+<p>네, 둘은 사용량을 같이 씁니다. 큰 조사를 워크로 여러 번 돌린 날은 코덱스 한도도 줄어들어요. 질문 하나는 채팅으로 하는 게 아끼는 길입니다.</p>
+
+<h2 id="sources">출처</h2>
+<p>2026년 12월 4일에 확인한 OpenAI 공식 자료예요. 요금제와 메뉴 이름은 바뀔 수 있으니 쓰기 전에 앱에서 한 번 확인하세요.</p>
+<ul>
+<li>ChatGPT Work and Codex(세 모드 설명, 바꾸는 곳, 워크가 하는 일, 승인, 클라우드 저장, 에이전트 모드 종료): <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">help.openai.com/en/articles/20001275</a></li>
+<li>Using Codex with your ChatGPT plan(요금제별 코덱스, 클라우드, 워크와 같은 사용량): <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">help.openai.com/en/articles/11369540</a></li>
+<li>Scheduled tasks in ChatGPT(예약 작업 개수, 무료 하루 한 번, 승인 대기): <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">help.openai.com/en/articles/10291617</a></li>
+<li>ChatGPT 요금제(무료 워크 데스크톱 제한, 코덱스 포함 범위): <a href="https://chatgpt.com/pricing" target="_blank" rel="noopener">chatgpt.com/pricing</a></li>
+</ul>
+
+<footer>
+<p>한 번이면 채팅, 한 번인데 크면 워크, 매일이면 코덱스.</p>
+<p>무료 배포 자료 · 재판매 금지 · <a href="https://open.kakao.com/o/gcjQ8Hpi" target="_blank" rel="noopener">용팀장 단톡방</a></p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', async function () {
+    const el = document.getElementById('p' + b.dataset.i);
+    try { await navigator.clipboard.writeText(el.innerText); b.textContent = '복사됨!'; }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨'; }
+    setTimeout(function () { b.textContent = '복사'; }, 2000);
+  });
+});
+</script>
+
+</body>
+</html>
