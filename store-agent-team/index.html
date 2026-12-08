@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용팀장 Y01 줄 대조</title>
+<style>
+:root{--bg:#f3f2ee;--card:#fff;--ink:#222b25;--sub:#748074;--line:#e4e8df;--head:#294935;--accent:#2d513c;--add:#fff6dc;--addline:#e9c85c;--drop:#9a6b5b;--chip:#ecf3e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+header{max-width:1500px;margin:auto;padding:36px 32px 20px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#64836a}
+h1{font-size:28px;letter-spacing:-1px;margin:10px 0 8px}
+header p{font-size:13px;color:var(--sub);line-height:1.8;margin:0}
+.wrap{max-width:1500px;margin:auto;padding:0 32px 60px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:16px;background:var(--card);border:1px solid #dce2d8;border-radius:13px;padding:18px}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#141914;border-radius:10px}
+.meta{font-size:12px;color:var(--sub);line-height:1.7;margin-top:12px}
+.meta b{color:var(--ink)}
+.side a{color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--chip);color:#4f7050}
+.chip.add{background:var(--add);color:#7a5a00}
+.chip.drop{background:#f6ebe6;color:var(--drop)}
+.tools{display:flex;gap:8px;margin:14px 0 0}
+button{cursor:pointer;background:#fff;border:1px solid #d7dfd5;border-radius:7px;padding:8px 12px;color:#35553c;font:inherit;font-size:12px}
+button:hover{border-color:var(--accent)}
+.table{background:var(--card);border:1px solid #dce2d8;border-radius:13px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px 92px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr);border-top:1px solid var(--line)}
+.row.th{position:sticky;top:0;z-index:2;background:var(--head);color:#fff;border-top:0;font-size:12px;font-weight:700}
+.row.th div{padding:13px 14px}
+.row>div{padding:14px;min-width:0}
+.row+.row>div+div{border-left:1px solid var(--line)}
+.n{font-size:12px;font-weight:750;color:#729171}
+.t{font-size:12px;color:var(--sub)}
+.t button{padding:4px 7px;font-size:11px}
+.ref{font-size:13px;line-height:1.75;cursor:pointer}
+.ref:hover{background:#f7faf4}
+.ko{display:block;font-size:12px;color:var(--sub);margin-top:6px;line-height:1.6}
+.mine{font-size:15px;line-height:1.85;word-break:keep-all}
+.mine p{margin:0 0 4px}
+.dropnote{font-size:12px;color:var(--drop);line-height:1.6;margin-top:6px}
+.note{font-size:12px;color:#5f6b5e;line-height:1.7;word-break:keep-all}
+.note .k{display:block;color:#7a5a00}
+.row.add{background:var(--add)}
+.row.add>div:first-child{box-shadow:inset 4px 0 0 var(--addline)}
+.row.playing{background:#eef5ea}
+.row.add.playing{background:#fff0c2}
+footer{max-width:1500px;margin:auto;padding:0 32px 40px;font-size:12px;color:var(--sub);line-height:1.8}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;padding:0 16px 40px}
+ header{padding:24px 16px 14px}
+ .side{position:static;display:grid;grid-template-columns:140px 1fr;gap:14px}
+ .row{grid-template-columns:1fr}
+ .row.th{display:none}
+ .row>div{padding:8px 14px}
+ .row+.row>div+div{border-left:0}
+ .row>div:first-child{padding-top:14px}
+ .row>div:last-child{padding-bottom:14px}
+ footer{padding:0 16px 30px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YONGTEAM · 1:1 줄 대조 · Y01</div>
+ <h1>Y01 · 클로드 에이전트 팀이 스토어 하나를 돌리는 방법</h1>
+ <p>레퍼런스 줄을 누르면 왼쪽 영상이 그 시간으로 갑니다.</p><p style="margin-top:6px;color:#7a5a00">용팀장 확인: 에이전트 개수, 실제로 나눠 둔 팀, 매일 아침 보고를 받는지. 확인 전 숫자는 [N]으로 둠.</p>
+</header>
+<div class="wrap">
+ <aside class="side">
+  <video id="v" controls playsinline preload="metadata" poster="assets/y01.jpg" src="assets/y01.mp4"></video>
+  <div>
+   <div class="meta"><b>@hongikman (홍익인간) · 유튜브 쇼츠 · 76초</b><br>평소의 약 7배(최근 25편 중앙값 2,700) · 조회 1.9만 · 댓글 464 · 2026-12-03<br>원문: 한국어 내레이션 받아쓰기(whisper)<br><a href="https://www.youtube.com/shorts/-cDz316NH60" target="_blank" rel="noopener">원본 게시물 ↗</a></div>
+   <div class="meta"><b>왜 터졌나</b><br>'AI 직원 24명이 1인 기업 운영' 숫자 훅 + 뒤에 깔린 거대한 조직도 한 장. 팀 3개를 번호로 짚고 매번 '그래서 혼자서도 ~할 수 있다' 이득 한 줄. 끝은 '구조 정리해놨으니 댓글'로 구조도 자체를 미끼로.</div>
+   <div class="tools"><button id="copy">용팀장 대사만 복사</button></div>
+  </div>
+ </aside>
+ <section class="table" id="tbl">
+  <div class="row th"><div>#</div><div>시간</div><div>레퍼런스 원문 · 번역</div><div>용팀장 대사</div><div>화면 · 확인</div></div>
+<div class="row" data-s="0" data-e="2.7"><div class="n">1</div><div class="t"><button>0:00–0:03</button></div><div class="ref">AI 직원 24명이 1인 기업을 운영하는 방법입니다.</div><div class="mine"><p>클로드 에이전트 [N]개가</p><p>온라인 스토어 하나를 운영하는 방법입니다.</p><div class="dropnote">바꿈: 'AI 직원' 키워드 금지 → 클로드 에이전트</div></div><div class="note">얼굴 + 뒤에 스토어 에이전트 조직도 전체 <span class="k">용팀장 확인: 에이전트 개수</span></div></div>
+<div class="row" data-s="2.7" data-e="9.1"><div class="n">2</div><div class="t"><button>0:03–0:09</button></div><div class="ref">36개의 AI 에이전트가 시장 조사부터 컨텐츠 제작, 발행, 이메일, 성과 분석까지 마케팅 업무 전체를 처리하는 건데요.</div><div class="mine"><p>상품 고르기부터 상품명, 썸네일, 상세페이지,</p><p>광고 점검까지</p><p>스토어 일을 팀별로 나눠서 처리하는 건데요.</p></div><div class="note">풀화면: 조직도 팀 카드가 말에 맞춰 하나씩 켜짐(얼굴 없음)</div></div>
+<div class="row" data-s="9.1" data-e="14.9"><div class="n">3</div><div class="t"><button>0:09–0:15</button></div><div class="ref">한 번 작업하고 끝나는 게 아니라 결과를 다시 분석해서 다음 작업에 반영하고 제가 승인해야만 컨텐츠를 발행하는 구조입니다.</div><div class="mine"><p>한 번 올리고 끝나는 게 아니라</p><p>팔린 결과를 다시 보고 다음 상품에 반영합니다.</p><p>그리고 제가 승인해야만 스토어에 올라가는 구조입니다.</p></div><div class="note">조직도 끝 → 처음으로 돌아가는 화살표, '승인' 버튼 <span class="k">용팀장 확인: 팔린 결과를 다음 상품에 반영하는 단계가 실제로 있는지</span></div></div>
+<div class="row" data-s="14.9" data-e="16.7"><div class="n">4</div><div class="t"><button>0:15–0:17</button></div><div class="ref">어떻게 작동하는지 바로 보여드릴게요.</div><div class="mine"><p>어떻게 돌아가는지 바로 보여드릴게요.</p></div><div class="note">얼굴</div></div>
+<div class="row" data-s="16.7" data-e="25.4"><div class="n">5</div><div class="t"><button>0:17–0:25</button></div><div class="ref">첫 번째, 시장 조사 및 컨텐츠 기획입니다. 클로드가 시장에서 어떤 컨텐츠가 뜨고 있는지, 잠재 고객들이 어떤 것에 관심 있는지를 조사하고 이걸 바탕으로 컨텐츠와 이메일을 작성해줍니다.</div><div class="mine"><p>첫 번째, 상품 고르기 팀입니다.</p><p>클로드가 검색수에 비해 상품수가 적은 키워드를 찾고,</p><p>수집한 상품을 기준에 맞춰서 통과, 탈락으로 걸러 줍니다.</p></div><div class="note">풀화면: 키워드 표(검색수·상품수) → 상품 목록에 통과·탈락 표시 <span class="k">녹화 필요: 클로드코드 화면</span></div></div>
+<div class="row" data-s="25.4" data-e="30.5"><div class="n">6</div><div class="t"><button>0:25–0:30</button></div><div class="ref">매번 컨텐츠 아이디어 고민할 필요 없이 사람들이 관심 갖는 주제를 경쟁사보다 빠르게 컨텐츠로 만들 수 있는 거예요.</div><div class="mine"><p>매번 뭘 팔지 감으로 고민할 필요 없이</p><p>데이터로 먼저 거르는 거예요.</p></div><div class="note">얼굴 또는 통과 상품만 남는 화면</div></div>
+<div class="row" data-s="30.5" data-e="39.9"><div class="n">7</div><div class="t"><button>0:30–0:40</button></div><div class="ref">두 번째, 컨텐츠 제작 및 발행. 힉스필드로 이미지랑 영상을 만들고 일레븐랩스로 음성을 입혀줍니다. 제가 승인하면 모든 SNS 채널에 컨텐츠를 발행하고 댓글까지 제 말투에 맞게 답변해줘요.</div><div class="mine"><p>두 번째, 상품 가공 팀.</p><p>상품명을 짓고, 옵션을 정리하고,</p><p>썸네일이랑 상세페이지 속성 태그까지 만들어 줍니다.</p><p>제가 승인하면 그대로 스토어에 올라가요.</p></div><div class="note">풀화면: 원본 중국 상품 → 상품명·옵션·썸네일이 차례로 바뀌는 전후 <span class="k">녹화 필요</span> · 199편 자동화 목록과 같은 항목</div></div>
+<div class="row" data-s="39.9" data-e="45.2"><div class="n">8</div><div class="t"><button>0:40–0:45</button></div><div class="ref">혼자서도 마케팅 팀을 갖춘 기업처럼 매일 여러 채널에 컨텐츠를 올리고 팔로워를 고객으로 전환할 수 있는 거예요.</div><div class="mine"><p>혼자서도 팀을 갖춘 스토어처럼</p><p>매일 상품을 올릴 수 있는 거예요.</p></div><div class="note">스마트스토어 상품 목록이 쌓이는 화면 <span class="k">용팀장 확인: '매일' 올리는지, 아니면 다른 주기</span></div></div>
+<div class="row" data-s="45.2" data-e="51.2"><div class="n">9</div><div class="t"><button>0:45–0:51</button></div><div class="ref">세 번째, 성과 분석. 어떤 컨텐츠가 실제 상담과 매출로 이어졌는지 분석하고 그 결과를 다음 주 컨텐츠 기획에 반영합니다.</div><div class="mine"><p>세 번째, 운영 점검 팀.</p><p>네이버 검색광고를 매주 보고,</p><p>노출이 없는 상품은 입찰을 조금 올리고,</p><p>클릭이 적은 상품은 썸네일을 바꾸라고 알려 줍니다.</p></div><div class="note">풀화면: 광고 리포트 표에 노출 0·클릭 적음 줄 형광펜 <span class="k">녹화 필요</span> <span class="k">용팀장 확인: 주간 점검을 에이전트가 하는지</span></div></div>
+<div class="row" data-s="51.2" data-e="58.8"><div class="n">10</div><div class="t"><button>0:51–0:59</button></div><div class="ref">매주 성과 데이터를 바탕으로 마케팅 전략을 개선하니까 실제 매출로 이어지는 컨텐츠를 더 많이 만들 수 있고 엑셀에 일일이 데이터를 정리할 필요도 없습니다.</div><div class="mine"><p>그리고 스마트스토어에서 실제로 팔린 상품만 골라서</p><p>쿠팡에도 올려 줍니다.</p><p>광고 화면을 제가 일일이 뒤질 필요가 없습니다.</p><div class="dropnote">버림: '매출로 이어지는 콘텐츠를 더 많이' 성과 약속</div></div><div class="note">스마트스토어 판매 목록 → 쿠팡 등록 화면 <span class="k">용팀장 확인: 쿠팡 복사를 에이전트가 하는지</span></div></div>
+<div class="row" data-s="58.8" data-e="69.5"><div class="n">11</div><div class="t"><button>0:59–1:10</button></div><div class="ref">이 모든 과정은 클로드 코드에서 작동하는데요. 고객 관리 시스템, 캘린더, SNS 채널을 모두 연결해두면 매일 아침 어떤 컨텐츠가 성과를 내는지, 어떤 컨텐츠가 발행될 예정인지, 다음으로 어떤 작업을 해야 되는지까지 정리해줍니다.</div><div class="mine"><p>이 모든 과정은 클로드코드에서 돌아가는데요.</p><p>스토어하고 광고, 시트를 연결해 두면</p><p>매일 아침 어떤 상품이 팔렸는지, 오늘 올릴 상품은 뭔지,</p><p>다음에 뭘 해야 하는지까지 정리해 줍니다.</p></div><div class="note">풀화면: 클로드코드 가운데, 스토어·광고·시트 연결선 → 아침 보고 카드 3칸(팔린 상품 / 올릴 상품 / 다음 할 일) <span class="k">용팀장 확인: 실제로 연결한 것, 아침 보고를 받는지</span></div></div>
+<div class="row" data-s="69.5" data-e="73.6"><div class="n">12</div><div class="t"><button>1:10–1:14</button></div><div class="ref">실무는 AI한테 맡기고 저는 브랜드의 방향과 예산을 결정하는 데 집중하는 거죠.</div><div class="mine"><div class="dropnote">대사 없음</div><div class="dropnote">버림: 'AI는 실무, 판단은 나' 마무리 줄 금지(팩 03-6) → 마지막 정보 다음 바로 CTA</div></div><div class="note"></div></div>
+<div class="row" data-s="73.6" data-e="76.1"><div class="n">13</div><div class="t"><button>1:14–1:16</button></div><div class="ref">시스템 구조 정리해놨으니까 댓글 달고 받아가세요.</div><div class="mine"><p>스토어 에이전트 팀 구조도 한 장,</p><p>제가 파일로 정리해 놨어요.</p><p>아무 댓글이나 남겨 주시면 DM으로 보내드릴게요.</p></div><div class="note">얼굴 · 화면 띠: 구조도는 용팀장 단톡방에 · 아무 댓글 → 링크 DM</div></div>
+ </section>
+</div>
+<script>
+const v=document.getElementById('v');
+const rows=[...document.querySelectorAll('.row[data-s]')];
+rows.forEach(r=>{
+ const go=()=>{v.currentTime=parseFloat(r.dataset.s);v.play().catch(()=>{});if(innerWidth<900)v.scrollIntoView({behavior:'smooth',block:'center'});};
+ r.querySelector('.ref').addEventListener('click',go);
+ r.querySelector('.t button').addEventListener('click',go);
+});
+v.addEventListener('timeupdate',()=>{
+ const t=v.currentTime;
+ rows.forEach(r=>r.classList.toggle('playing',t>=parseFloat(r.dataset.s)&&t<parseFloat(r.dataset.e)));
+});
+document.getElementById('copy').addEventListener('click',async e=>{
+ const txt=[...document.querySelectorAll('.mine p')].map(p=>p.textContent).join('\n');
+ try{await navigator.clipboard.writeText(txt);e.target.textContent='복사했어요';}catch(_){e.target.textContent='복사 실패';}
+ setTimeout(()=>e.target.textContent='용팀장 대사만 복사',1600);
+});
+</script>
+</body>
+</html>
