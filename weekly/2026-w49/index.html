@@ -48,9 +48,9 @@ dialog{overflow:visible}dialog form{position:absolute;right:0;top:-48px}dialog .
 <ul class="foot"><li>출처: 유튜브 애널리틱스·인스타 인사이트(Composio), 추적 채널은 유튜브 RSS·yt-dlp, 단톡 링크 클릭은 링크 서버, 계획은 오픈퍼널 캘린더.</li>
 <li>인스타 새 팔로우는 새로 팔로우한 수(언팔로우 미반영). 단톡방 인원은 카톡 캡처로만 잰다.</li></ul>
 </div>
-<dialog id="pv"><form method="dialog"><button class="x">닫기 ✕</button></form><a class="yt" id="pvl" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a><iframe id="pvf" title="영상 재생" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></dialog>
+<dialog id="pv"><form method="dialog"><button class="x">닫기 ✕</button></form><a class="yt" id="pvl" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a><div id="pvb"></div></dialog>
 <script>
-const pv=document.getElementById('pv'),pvf=document.getElementById('pvf');
-document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{pvf.src='https://www.youtube.com/embed/'+b.dataset.vid+'?autoplay=1&rel=0';document.getElementById('pvl').href='https://youtu.be/'+b.dataset.vid;pv.showModal();}));
-pv.addEventListener('close',()=>{pvf.src='';});pv.addEventListener('click',ev=>{if(ev.target===pv)pv.close();});
+const pv=document.getElementById('pv'),pvb=document.getElementById('pvb');
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{pv.showModal();const f=document.createElement('iframe');f.title='영상 재생';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.src='https://www.youtube.com/embed/'+b.dataset.vid+'?autoplay=1&rel=0';pvb.replaceChildren(f);document.getElementById('pvl').href='https://youtu.be/'+b.dataset.vid;}));
+pv.addEventListener('close',()=>pvb.replaceChildren());pv.addEventListener('click',ev=>{if(ev.target===pv)pv.close();});
 </script></body></html>
