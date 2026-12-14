@@ -52,6 +52,17 @@ button{cursor:pointer;background:#fff;border:1px solid #d7dfd5;border-radius:7px
 #weekly select{margin-left:8px;font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)}
 @media(max-width:900px){.wkk{grid-template-columns:repeat(2,1fr)}}
 
+
+.ytk{grid-template-columns:repeat(4,1fr)} .wkk em.up{color:#1e8e3e} .wkk em.dn{color:#c0392b}
+.ytd{display:flex;align-items:flex-end;gap:2px;height:150px;background:#f7f8f5;border-radius:10px;padding:10px}
+.ytd div{flex:1;height:100%;display:flex;flex-direction:column-reverse} .ytd div.cut{border-left:2px solid #8a8a8a}
+.ytd i,.lg{display:block} .ytd i.l,.lg.l{background:#782724} .ytd i.s,.lg.s{background:#f2b705}
+.lg{display:inline-block;width:10px;height:10px;margin:0 3px 0 8px;border-radius:2px}
+.ytb{width:45%} .ytb i{display:block;height:6px;border-radius:3px;min-width:2px} .ytb i.p{background:#cfcfcf} .ytb i.c{background:#782724;margin-top:3px}
+#youtube h3{font-size:15px;margin:6px 0 8px} #youtube select{margin-left:8px;font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)}
+#youtube td:nth-child(n+2),#youtube th:nth-child(n+2){text-align:right;white-space:nowrap} #youtube .ytb{text-align:left}
+@media(max-width:900px){.ytk{grid-template-columns:repeat(2,1fr)}}
+
 .intro2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start} .intro2 video{width:100%;border-radius:10px;background:#000}
 details.sec>summary{cursor:pointer;font-size:15px;padding:14px 18px;background:var(--card);border:1px solid #dce2d8;border-radius:13px}
 @media(max-width:900px){.intro2{grid-template-columns:1fr}}
@@ -72,11 +83,12 @@ footer{padding-bottom:40px;font-size:12px;color:var(--sub);line-height:1.8}
 @media(max-width:900px){header,.sec,footer,.wrap{padding-left:16px;padding-right:16px}.grid2,.wrap{grid-template-columns:1fr}.side{position:static}.row{grid-template-columns:1fr}.row.th{display:none}.row+.row>div+div{border-left:0}}
 </style></head><body>
 <header>
-<div class="eyebrow">용감한 용팀장 · 주간보드 v31 · 2026-12-14</div>
+<div class="eyebrow">용감한 용팀장 · 주간보드 v32 · 2026-12-14</div>
 <h1>용팀장 주간보드</h1><p class="sub">이번 주 12/14(월)~12/20(일) · 롱폼 시리즈 「클로드로 스마트스토어 100만원 벌기 도전」 1편 편집 · 2편 촬영(12/16)</p>
 <p><a class="chip" href="#weekly">① 전주 주간 콘텐츠 지표</a><a class="chip" href="#thisweek">② 이번 주 롱폼 썸네일 시안 · 도입부 영상</a><a class="chip" href="#shoot">③ 이번 주 촬영할 롱폼 흐름 · 구조</a><a class="chip" href="#archive">시리즈 기획 자료</a></p>
 </header>
 <section class="sec" id="weekly" hidden></section>
+<section class="sec" id="youtube" hidden></section>
 <section class="sec" id="thisweek"><div class="box"><h2>② 이번 주 롱폼 — 1편(216편) 썸네일 시안 · 도입부 영상</h2>
 <div class="intro2"><video controls playsinline preload="metadata" poster="media/ep1_intro_v6_poster.jpg" src="media/ep1_intro_v6.mp4"></video>
 <div><p><b>도입부 v6</b> · 0:58 · 2026-12-11</p><p class="sub">216편 도입부 6차. 웹용으로 줄인 사본(720p)이고, 원본은 T7 10-youtube-long/216/216_intro_v6.mp4. 편집 기록은 INDEX 216편 줄.</p></div></div>
@@ -158,7 +170,7 @@ const draw=k=>{
  const w=W[k], mx=Math.max(...w.daily.map(d=>d[1]),1), mg=Math.max(...w.rows.map(r=>r.gain),1);
  const kpi=[['단톡 유입',n(w.click)+'명','누적 '+n(w.total)+'명',1],['DM 보낸 수',n(w.sent)+'건','댓글 단 사람'],
   ['DM → 유입률',w.rate==null?'-':w.rate+'%','이번 주 DM 중'],['새로 올린 릴스',w.new+'편',w.label],['링크 클릭',n(w.link_clicks),'추적 서버 · 전체 채널']];
- box.innerHTML=`<div class="box"><h2>① 전주 주간 콘텐츠 지표 — 릴스 → 단톡방 유입 <span class="sub">(${esc(w.label)})</span>
+ box.innerHTML=`<div class="box"><h2>① 전주 주간 콘텐츠 지표 — 인스타 릴스 → 단톡방 유입 <span class="sub">(${esc(w.label)})</span>
   ${W.length>1?`<select id="wkSel">${W.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${esc(x.label)}</option>`).join('')}</select>`:''}</h2>
  <p class="sub">${esc(w.period)} · 단톡방 유입 = 인포크 자동 DM 링크 클릭(누르면 바로 오픈채팅) · 매주 월 09:50 자동 갱신</p>
  <div class="wkk">${kpi.map(x=>`<div class="${x[3]?'on':''}"><span>${x[0]}</span><b>${x[1]}</b><em>${esc(x[2])}</em></div>`).join('')}</div>
@@ -170,6 +182,38 @@ const draw=k=>{
  <ul>${w.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${W.length>1?`<p class="sub">지난 주들: ${W.slice(0,8).map(x=>`${esc(x.label)} 유입 ${n(x.click)}명(${x.rate??'-'}%)`).join(' · ')}</p>`:''}</div>`;
  const sel=document.getElementById('wkSel'); if(sel) sel.onchange=e=>draw(+e.target.value);
+};
+draw(0); box.hidden=false;
+})();
+</script>
+<script>
+(async()=>{
+const box=document.getElementById('youtube'); let Y;
+try{ Y=await (await fetch('youtube.json?'+Date.now())).json(); }catch(e){ return; }
+if(!Y||!Y.length) return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>v==null?'-':Number(v).toLocaleString();
+const ch=(a,b)=>!b?'-':(a/b>=2?'×'+(a/b).toFixed(1):((a/b-1)*100>=0?'+':'')+Math.round((a/b-1)*100)+'%');
+const draw=k=>{
+ const y=Y[k], mx=Math.max(...y.daily.map(d=>d[1]+d[2]),1), ms=Math.max(...y.sources.flatMap(s=>[s[1],s[2]]),1);
+ const kpi=y.kpi.map((x,i)=>{const pc=x.name.includes('%'), up=x.cur>=x.prev, sg=x.name.includes('구독');
+  const cur=pc?x.cur+'%':(sg&&x.cur>0?'+':'')+n(x.cur), prev=pc?x.prev+'%':(sg&&x.prev>0?'+':'')+n(x.prev);
+  return `<div class="${i==1?'on':''}"><span>${esc(x.name)}</span><b>${cur}</b><em class="${up?'up':'dn'}">${x.name.includes('평균')?esc(y.avg_long)+' · ':''}${x.name.includes('7일')?'전주':'이전'} ${prev}${sg||pc?'':' · '+ch(x.cur,x.prev)}</em></div>`}).join('');
+ const bars=y.daily.map(d=>`<div title="${esc(d[0])} 롱폼 ${d[1]} · 쇼츠 ${d[2]}" class="${d[0]==y.split?'cut':''}"><i class="s" style="height:${100*d[2]/mx}%"></i><i class="l" style="height:${100*d[1]/mx}%"></i></div>`).join('');
+ const src=y.sources.map(s=>`<tr><td>${esc(s[0])}</td><td class="ytb"><i class="p" style="width:${100*s[2]/ms}%"></i><i class="c" style="width:${100*s[1]/ms}%"></i></td><td><b>${n(s[1])}</b></td><td class="sub">${n(s[2])}</td></tr>`).join('');
+ const lt=y.top_long.map(r=>`<tr><td><a href="https://youtu.be/${r.id}" target="_blank">${esc(r.title)}</a></td><td>${n(r.views)}</td><td>${r.pct}%</td><td>${n(r.subs)}</td></tr>`).join('');
+ const st=y.top_short.map(r=>`<tr><td><a href="https://youtube.com/shorts/${r.id}" target="_blank">${esc(r.title)}</a></td><td>${n(r.views)}</td><td>${n(r.subs)}</td></tr>`).join('');
+ box.innerHTML=`<div class="box"><h2>① 전주 주간 콘텐츠 지표 — 유튜브 <span class="sub">(최근 28일 ${esc(y.label)} vs 이전 ${esc(y.prev_label)})</span>
+  ${Y.length>1?`<select id="ytSel">${Y.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${esc(x.label)}</option>`).join('')}</select>`:''}</h2>
+ <p class="sub">YouTube 분석 기준(1~3일 늦게 들어옴) · 롱폼 = 일반 영상, 쇼츠 = Shorts · 매주 월 09:50 자동 갱신</p>
+ <div class="wkk ytk">${kpi}</div>
+ <div class="grid2"><div><h3>하루 조회 56일 <span class="sub"><i class="lg l"></i>롱폼 <i class="lg s"></i>쇼츠 · 세로선 왼쪽 = 이전 28일</span></h3><div class="ytd">${bars}</div>
+  <p class="sub">${esc(y.daily[0][0])} ~ ${esc(y.daily[y.daily.length-1][0])} · 하루 최고 ${n(mx)}</p></div>
+  <div><h3>롱폼 조회는 어디서 오나 <span class="sub">진한 막대 = 최근 28일 · 회색 = 이전</span></h3><table><tr><th>경로</th><th></th><th>최근</th><th>이전</th></tr>${src}</table></div></div>
+ <div class="grid2" style="margin-top:14px"><div class="wkt"><h3>롱폼 상위 ${y.top_long.length}편</h3><table><tr><th>영상</th><th>조회</th><th>평균 시청</th><th>구독</th></tr>${lt}</table></div>
+  <div class="wkt"><h3>쇼츠 상위 ${y.top_short.length}편</h3><table><tr><th>영상</th><th>조회</th><th>구독</th></tr>${st}</table></div></div>
+ <ul>${y.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ const sel=document.getElementById('ytSel'); if(sel) sel.onchange=e=>draw(+e.target.value);
 };
 draw(0); box.hidden=false;
 })();
