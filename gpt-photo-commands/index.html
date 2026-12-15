@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>[221] 상품 사진 GPT 명령어</title>
+<!-- 릴스#221 댓글 정리본 v1(2026-12-15). 명령어 6가지 + 끝 한 줄. 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+</style></head><body>
+<!-- 1 표지 -->
+<section class="page cover">
+  <span class="chip">[221] 상품 사진 GPT 명령어</span>
+  <h1>상품 사진 GPT 명령어<br><span>쓰는 곳별 6가지</span></h1>
+  <p class="lead">GPT한테 "예쁘게 만들어 줘"만 쓰면 결과가 매번 달라져요.<br>쓰는 곳마다 넣어야 하는 말이 따로 있습니다.</p>
+  <div class="big">6</div>
+  <div class="list">· 시작 전 준비: 사진 올리는 법<br>· ① 스토어 소식 ② 대표 썸네일 ③ 소재 클로즈업<br>· ④ 연출 컷 ⑤ 상세 설명 그림 ⑥ 눈에 띄는 글자<br>· 반품 막는 끝 한 줄 · 쓰기 전 점검표</div>
+  <div class="by"><b>용감한 용팀장</b></div>
+</section>
+
+<!-- 2 한 장 요약 -->
+<section class="page">
+  <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>어디에 어떤 명령어</h2><div class="d">영상 「GPT 이미지 명령어, 상품 사진에 쓰는 것만」의 정리본</div></div>
+  <p class="lead2">상품 사진을 올리고 아래 명령어를 그대로 붙여 넣으세요. <b>[ ] 안만 내 상품에 맞게</b> 바꾸면 됩니다.</p>
+  <div class="q"><div class="qn">1</div><div><b>스토어 소식</b>신상품·할인 소식을 정사각형 이미지로</div><div class="qa">소식</div></div>
+  <div class="q"><div class="qn">2</div><div><b>대표 썸네일</b>흰 배경으로 깨끗하게 + 실제로 쓰는 장면</div><div class="qa">썸네일</div></div>
+  <div class="q"><div class="qn">3</div><div><b>소재 클로즈업</b>원단·나뭇결이 보이게 가까이 찍은 느낌</div><div class="qa">소재</div></div>
+  <div class="q"><div class="qn">4</div><div><b>연출 컷</b>빈방 사진에 상품을 실제로 둔 것처럼</div><div class="qa">연출</div></div>
+  <div class="q"><div class="qn">5</div><div><b>상세 설명 그림</b>사용 방법·구성품을 한눈에 보이는 그림으로</div><div class="qa">상세</div></div>
+  <div class="q"><div class="qn">6</div><div><b>눈에 띄는 글자</b>상세 첫 장 문구·할인 배너</div><div class="qa">배너</div></div>
+  <div class="q"><div class="qn">!</div><div><b>모든 명령어 끝에 한 줄</b>"상품 모양이랑 색깔은 절대 바꾸지 마."</div><div class="qa">반품</div></div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 3 준비 -->
+<section class="page">
+  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>사진 올리는 법</h2><div class="d">챗GPT 앱·웹 어디서든 같아요</div></div>
+  <h3><span class="num">1</span>순서</h3>
+  <table class="pl">
+    <tr><td><b>1 올리기</b></td><td class="p">입력창 왼쪽 <b>+</b> 버튼 → 상품 사진 올리기</td></tr>
+    <tr><td><b>2 붙여 넣기</b></td><td class="p">아래 쪽의 명령어를 복사해서 [ ]만 바꾸고 보내기</td></tr>
+    <tr><td><b>3 다듬기</b></td><td class="p">마음에 안 드는 곳만 "배경만 더 밝게"처럼 한 가지씩 다시 말하기</td></tr>
+  </table>
+  <h3><span class="num">2</span>원본 사진이 좋을수록 결과도 좋아요</h3>
+  <ul class="feat">
+    <li><b>밝은 곳에서</b> 그림자 진한 사진은 색이 틀어지기 쉬워요</li>
+    <li><b>한 장에 상품 하나</b> 여러 개면 엉뚱한 걸 바꿔요</li>
+    <li><b>정면이 다 보이게</b> 안 보이는 면은 GPT가 지어냅니다</li>
+  </ul>
+  <div class="warn"><b>한 번에 여러 개를 바꾸라고 하지 마세요.</b> 배경·글자·색을 한꺼번에 시키면 상품까지 바뀌기 쉬워요. 하나씩 고치는 게 빨라요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 스토어 소식 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 1</div><h2>스토어 소식<br>신상품·할인 안내</h2><div class="d">새로 들어온 상품이나 할인 소식을 올릴 때</div></div>
+  <p class="lead2">스토어 소식, 인스타 게시물, 단골 안내 문자에 쓰는 <b>정사각형 안내 이미지</b>예요.</p>
+  <h3><span class="num">1</span>신상품 안내</h3>
+  <div class="ask"><span>복사</span>올린 상품 사진으로 신상품 안내 이미지를 만들어 줘. 1:1 정사각형, 위쪽에 'NEW' 배지, 아래쪽에 '[신상품 입고]' 문구를 굵게 넣어 줘. 배경은 상품 색과 어울리는 깔끔한 단색. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <h3><span class="num">2</span>할인 소식으로 바꾸려면</h3>
+  <p class="lead2">문구 자리만 <b>'[이번 주말 20% 할인]'</b>처럼 바꾸고, "오른쪽 위에 동그란 할인 스티커도 넣어 줘"를 덧붙이세요.</p>
+  <div class="warn"><b>할인율·기간은 실제와 똑같이.</b> 이미지 속 숫자가 스토어 가격과 다르면 문의와 분쟁이 생겨요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 대표 썸네일 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 2</div><h2>대표 썸네일<br>흰 배경 + 사용 장면</h2><div class="d">검색 결과에서 제일 먼저 보이는 사진</div></div>
+  <h3><span class="num">1</span>배경 깨끗하게 지우기</h3>
+  <div class="ask"><span>복사</span>이 사진에서 배경만 흰색으로 깨끗하게 지워 줘. 상품은 가운데, 바닥에 옅은 그림자만 자연스럽게 남겨 줘. 1:1 비율. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <h3><span class="num">2</span>실제로 쓰는 장면에 넣기</h3>
+  <div class="ask"><span>복사</span>이 상품을 실제로 쓰는 장면에 자연스럽게 넣어 줘. 장소는 [주방 식탁 위], 밝은 자연광, 상품이 화면의 3분의 1 이상 크게 보이게. 사람 손은 나와도 되지만 얼굴은 빼 줘. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <div class="warn"><b>대표 이미지 규정은 마켓마다 달라요.</b> 흰 배경·글자 금지 같은 규정이 있는 곳은 흰 배경 컷을 대표로, 사용 장면은 추가 이미지로 쓰세요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 6 소재 클로즈업 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 3</div><h2>소재 클로즈업<br>결이 보이게</h2><div class="d">원단·나무·가죽처럼 소재가 장점일 때</div></div>
+  <p class="lead2">휴대폰으로 가까이 찍으면 초점이 안 맞기 쉬워요. 질감을 강조하는 <b>매크로 느낌 컷</b>을 만들어요.</p>
+  <h3><span class="num">1</span>붙여 넣기</h3>
+  <div class="ask"><span>복사</span>[원단] 결이 또렷하게 보이게 매크로 렌즈로 가까이 찍은 사진처럼 만들어 줘. 부드러운 옆 조명, 배경은 흐리게. 실제 소재보다 고급스럽게 바꾸지 말고 질감만 잘 보이게. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <h3><span class="num">2</span>[원단] 자리에 넣을 말</h3>
+  <table class="pl">
+    <tr><td><b>의류·침구</b></td><td class="p">원단, 니트 짜임, 기모</td></tr>
+    <tr><td><b>가구·소품</b></td><td class="p">나뭇결, 원목 단면</td></tr>
+    <tr><td><b>가방·잡화</b></td><td class="p">가죽 주름, 스티치</td></tr>
+  </table>
+  <div class="warn"><b>"실제 소재보다 고급스럽게 바꾸지 말고"는 빼지 마세요.</b> 빼면 면이 실크처럼, 합판이 원목처럼 나올 수 있어요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 연출 컷 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 4</div><h2>연출 컷<br>빈방에 상품 놓기</h2><div class="d">가구·생활용품처럼 놓인 모습이 중요할 때</div></div>
+  <p class="lead2">사진을 <b>두 장</b> 올려요. 첫 번째는 빈방(또는 놓을 공간), 두 번째는 상품 사진.</p>
+  <h3><span class="num">1</span>붙여 넣기</h3>
+  <div class="ask"><span>복사</span>첫 번째 사진(빈방)에 두 번째 사진(상품)을 놓아 줘. 놓을 자리는 [창가 벽 쪽]. 크기는 실제 크기 [가로 80cm]에 맞추고, 그림자와 빛 방향을 방에 맞춰서 실제로 둔 것처럼. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <h3><span class="num">2</span>실제 크기를 꼭 적는 이유</h3>
+  <p class="lead2">크기를 안 적으면 GPT가 방에 어울리게 상품을 <b>키우거나 줄여요</b>. 받은 상품이 사진보다 작아 보이면 바로 반품 사유가 됩니다.</p>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 상세 설명 그림 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 5</div><h2>상세 설명 그림<br>사용법·구성품</h2><div class="d">글로 길게 쓰던 걸 그림 한 장으로</div></div>
+  <h3><span class="num">1</span>사용 방법 3단계</h3>
+  <div class="ask"><span>복사</span>이 상품 사용 방법을 3단계 그림으로 만들어 줘. 단계마다 번호와 짧은 설명 한 줄: [1 뚜껑 열기 / 2 물 붓기 / 3 닫고 흔들기]. 흰 배경, 단순한 일러스트, 세로로 길게. 글자는 내가 쓴 한글 그대로, 오타 없이.</div>
+  <h3><span class="num">2</span>구성품 한 장</h3>
+  <div class="ask"><span>복사</span>이 상품의 구성품을 흰 배경에 한 장으로 펼쳐 놓은 그림을 만들어 줘. 하나마다 이름표를 달아 줘: [본체, 뚜껑, 빨대, 세척솔]. 없는 구성품은 절대 추가하지 마. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <div class="warn"><b>구성품 그림은 실제 박스 내용물과 하나씩 대조하세요.</b> 그림에 있는데 박스에 없으면 '구성품 누락' 문의가 들어와요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 9 눈에 띄는 글자 -->
+<section class="page">
+  <div class="head"><div class="en">COMMAND 6</div><h2>눈에 띄는 글자<br>첫 장 문구·할인 배너</h2><div class="d">글자를 크게 띄워야 할 때</div></div>
+  <h3><span class="num">1</span>할인 배너</h3>
+  <div class="ask"><span>복사</span>'[오늘만 30% 할인]' 문구를 크게 넣은 가로 배너를 만들어 줘. 굵은 고딕 글자, 배경은 [버건디] 단색, 상품 사진은 오른쪽에. 글자는 내가 쓴 한글 그대로, 오타·띄어쓰기 바꾸지 말고. 상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <h3><span class="num">2</span>상세 첫 장 문구</h3>
+  <p class="lead2">문구 자리에 <b>'[물 마시기 편해지는 텀블러]'</b>처럼 상품 한 줄 소개를 넣고, "세로로 긴 상세페이지 첫 장으로, 문구는 위쪽에 크게"를 덧붙이세요.</p>
+  <div class="warn"><b>한글은 짧을수록 정확해요.</b> 문구가 길면 글자가 깨지거나 받침이 틀리기 쉬워요. 한 줄 10자 안팎으로 쓰세요.</div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 끝 한 줄 · 점검표 -->
+<section class="page">
+  <div class="head"><div class="en">MUST</div><h2>반품 막는<br>끝 한 줄</h2><div class="d">어떤 명령어든 맨 끝에 붙이세요</div></div>
+  <div class="ask"><span>복사</span>상품 모양이랑 색깔은 절대 바꾸지 마.</div>
+  <p class="lead2">GPT는 사진을 '예쁘게' 만들면서 <b>색을 살짝 바꾸거나 모양을 다듬어요</b>. 받은 상품이 사진과 다르면 그게 바로 반품 사유입니다.</p>
+  <h3><span class="num">1</span>올리기 전 점검표</h3>
+  <div class="check"><div class="sq"></div><div><b>명령어 끝에 '모양·색 바꾸지 마'를 붙였다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>원본과 나란히 놓고 색을 비교했다</b>로고·단추·손잡이 같은 작은 부분까지</div></div>
+  <div class="check"><div class="sq"></div><div><b>크기를 실제와 같게 적었다</b>연출 컷</div></div>
+  <div class="check"><div class="sq"></div><div><b>이미지 속 글자 오타를 확인했다</b>할인율·기간 포함</div></div>
+  <div class="check"><div class="sq"></div><div><b>없는 구성품이 들어가지 않았다</b></div></div>
+  <div class="foot">[221] 상품 사진 GPT 명령어 · 용감한 용팀장</div>
+</section>
+
+<!-- 11 끝 -->
+<section class="page end">
+  <h2>"예쁘게 만들어 줘" 대신<br>쓰는 곳에 맞는 한 줄.</h2>
+  <p style="opacity:.85">소식·썸네일·소재·연출·상세·배너. 지금 제일 급한 사진 하나부터 바꿔 보세요.</p>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 내 상품에 맞는 명령어가 막히면 여기서 물어보세요</p>
+  <div class="fine">[221] 이 자료는 영상 댓글로 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+</section>
+
+</body></html>
