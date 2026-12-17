@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>[218] GPT 질문 앞에 붙이는 코드 10가지</title>
+<!-- 릴스#218 댓글 정리본 v1(2026-12-15). 코드 10개 = 편집본 v2 화면 머리글과 같음. 193·195·219편 정리본 스타일. 만들기: edit/make_dm.py -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+/* 218: 표 설명 줄바꿈·왼쪽 정렬, 복사 칸은 붙여 넣기 줄을 줄바꿈 그대로, 요약 10줄은 촘촘하게 */
+.ask { white-space:pre-line; }
+.q { margin:1.3mm 0; padding:2mm 3mm; }
+table.pl td.p { white-space:normal; text-align:left; }
+table.pl td:first-child { white-space:nowrap; width:26mm; vertical-align:top; }
+</style></head><body>
+<!-- 1 표지 -->
+<section class="page cover">
+  <span class="chip">[218] GPT 비밀 코드 10가지</span>
+  <h1>GPT 질문 앞에<br><span>붙이는 코드 10가지</span></h1>
+  <p class="lead">질문 앞에 코드 한 단어만 붙여도 답의 모양이 달라집니다.<br>스토어 일에 바로 붙여 쓰는 문장까지 정리했습니다.</p>
+  <div class="big">10</div>
+  <div class="list">· 한 장 요약: 코드 10개와 쓰는 때<br>· 붙이는 기본 틀<br>· 코드별 복사 문장 10개<br>· 두 개 섞어 쓰기<br>· 점검표</div>
+  <div class="by"><b>용감한 용팀장</b></div>
+</section>
+
+<!-- 2 한 장 요약 -->
+<section class="page">
+  <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>코드 10개와 쓰는 때</h2><div class="d">영상 「GPT 질문 앞에 붙이는 코드 10가지」의 정리본</div></div>
+  <div class="q"><div class="qn">1</div><div><b>First Principles</b>당연한 걸 다 빼고 원리부터 다시 따집니다</div><div class="qa">안 팔릴 때</div></div>
+  <div class="q"><div class="qn">2</div><div><b>5 Whys</b>왜를 다섯 번 물어 진짜 원인까지 내려갑니다</div><div class="qa">반품</div></div>
+  <div class="q"><div class="qn">3</div><div><b>SWOT</b>강점·약점·기회·위험 네 칸으로 나눕니다</div><div class="qa">경쟁 비교</div></div>
+  <div class="q"><div class="qn">4</div><div><b>MECE</b>빠짐 없이, 겹침 없이 묶어 줍니다</div><div class="qa">옵션명</div></div>
+  <div class="q"><div class="qn">5</div><div><b>TL;DR</b>긴 글을 핵심 몇 줄로 줄입니다</div><div class="qa">공지</div></div>
+  <div class="q"><div class="qn">6</div><div><b>Steelman</b>상대 입장을 가장 강하게 정리합니다</div><div class="qa">경쟁 상품</div></div>
+  <div class="q"><div class="qn">7</div><div><b>AIDA</b>눈길 → 관심 → 욕구 → 행동 네 단계로 글을 짭니다</div><div class="qa">상세 문구</div></div>
+  <div class="q"><div class="qn">8</div><div><b>JTBD</b>손님이 이 상품을 사는 진짜 이유를 찾습니다</div><div class="qa">상세 첫 장</div></div>
+  <div class="q"><div class="qn">9</div><div><b>Ogilvy</b>광고인 데이비드 오길비처럼 문구를 씁니다</div><div class="qa">썸네일</div></div>
+  <div class="q"><div class="qn">10</div><div><b>Kaizen</b>한 번에 다 말고 이번 주 고칠 것 하나만 고릅니다</div><div class="qa">광고 점검</div></div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 3 기본 틀 -->
+<section class="page">
+  <div class="head"><div class="en">HOW TO</div><h2>붙이는 기본 틀<br>코드 + 할 일 + 자료</h2><div class="d">이 세 칸만 채우면 됩니다</div></div>
+  <table class="pl">
+    <tr><td><b>코드</b></td><td class="p">맨 앞에 영어 이름 그대로. 예: "SWOT으로,"</td></tr>
+    <tr><td><b>할 일</b></td><td class="p">한 문장으로. 예: "내 상품이랑 경쟁 상품 비교해 줘"</td></tr>
+    <tr><td><b>자료</b></td><td class="p">상품명·상세 문구·리뷰·공지처럼 GPT가 볼 글을 아래에 붙여 넣기</td></tr>
+  </table>
+  <div class="ask"><span>복사</span>(코드)로, (할 일). 결과는 한국어로, 표나 번호 목록으로 보여 줘.
+---
+(여기에 상품명·상세 문구·리뷰 같은 자료 붙여 넣기)</div>
+  <h3><span class="num">1</span>잘 먹히는 세 가지</h3>
+  <p class="lead2"><b>자료를 붙이세요.</b> "이 상품"이라고만 하면 GPT는 아무 상품이나 상상해서 답합니다. 실제 상품명과 상세 문구를 붙여야 내 상품 이야기가 나와요.</p>
+  <p class="lead2"><b>한 번에 코드 하나.</b> 처음엔 하나씩 써 보고 익숙해지면 9장처럼 두 개를 섞으세요.</p>
+  <p class="lead2"><b>코드는 GPT 공식 기능이 아니에요.</b> 경영·광고에서 널리 쓰는 생각 틀 이름이라, GPT가 이름만 들어도 그 틀대로 답을 짭니다. 클로드·제미나이에서도 똑같이 됩니다.</p>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 코드 1~2 -->
+<section class="page">
+  <div class="head"><div class="en">CODE 1 · 2</div><h2>First Principles<br>5 Whys</h2><div class="d">원인을 찾는 코드 두 개</div></div>
+  <h3><span class="num">1</span>First Principles · 상품이 왜 안 팔리는지 처음부터</h3>
+  <p class="lead2">"가격이 비싸서겠지" 같은 짐작을 빼고, 손님이 사기까지 거치는 단계를 하나씩 다시 따집니다.</p>
+  <div class="ask"><span>복사</span>First Principles 모드로, 이 상품이 왜 안 팔리는지 따져 줘. 당연하게 여기는 가정은 전부 빼고, 손님이 검색해서 결제하기까지 단계별로 막히는 곳을 찾아 줘.
+---
+상품명: (붙여 넣기) / 가격: (붙여 넣기) / 상세 첫 장 문구: (붙여 넣기)</div>
+  <h3><span class="num">2</span>5 Whys · 같은 사유 반품이 계속 올 때</h3>
+  <p class="lead2">"사이즈가 작아요" 반품이면, 왜 작다고 느꼈는지 → 왜 그 사이즈를 골랐는지 … 다섯 번 내려가서 고칠 곳을 찾습니다.</p>
+  <div class="ask"><span>복사</span>5 Whys로, 같은 사유 반품이 계속 들어오는 원인을 찾아 줘. 왜를 다섯 번 물어서 내려가고, 마지막에 내가 상세페이지나 옵션에서 고칠 것 하나를 알려 줘.
+---
+반품 사유: (붙여 넣기) / 최근 반품 건수: (숫자) / 상세 사이즈 안내: (붙여 넣기)</div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 코드 3~4 -->
+<section class="page">
+  <div class="head"><div class="en">CODE 3 · 4</div><h2>SWOT<br>MECE</h2><div class="d">비교하고 정리하는 코드 두 개</div></div>
+  <h3><span class="num">3</span>SWOT · 경쟁 상품이랑 나란히</h3>
+  <p class="lead2">강점(S)·약점(W)은 내 상품 안의 것, 기회(O)·위험(T)은 시장 쪽 이야기예요. 경쟁 상품을 같이 붙여야 칸이 채워집니다.</p>
+  <div class="ask"><span>복사</span>SWOT으로, 내 상품이랑 경쟁 상품을 비교해 줘. 강점·약점·기회·위험 네 칸 표로 만들고, 표 아래에 내가 바로 바꿀 수 있는 것 세 개만 적어 줘.
+---
+내 상품: (상품명·가격·상세 요약) / 경쟁 상품: (상품명·가격·리뷰 수)</div>
+  <h3><span class="num">4</span>MECE · 옵션명이 서로 겹칠 때</h3>
+  <p class="lead2">"블랙 L", "검정 라지", "L 블랙"처럼 같은 옵션이 여러 이름으로 흩어져 있을 때, 빠짐도 겹침도 없게 다시 묶어 줍니다.</p>
+  <div class="ask"><span>복사</span>MECE로, 아래 옵션명을 정리해 줘. 색상과 사이즈를 나눠서 겹치는 이름은 하나로 합치고, 빠진 조합이 있으면 따로 알려 줘. 옵션명은 25자 안으로.
+---
+(지금 옵션명 목록 붙여 넣기)</div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 6 코드 5~6 -->
+<section class="page">
+  <div class="head"><div class="en">CODE 5 · 6</div><h2>TL;DR<br>Steelman</h2><div class="d">줄이고, 상대 편에서 보는 코드 두 개</div></div>
+  <h3><span class="num">5</span>TL;DR · 어려운 공지를 몇 줄로</h3>
+  <p class="lead2">'Too long; didn't read', 너무 길어서 안 읽었다는 뜻이에요. 관세청·플랫폼 공지처럼 긴 글을 붙이면 핵심만 남겨 줍니다.</p>
+  <div class="ask"><span>복사</span>TL;DR, 이 공지 핵심만 세 줄로. 무엇이 바뀌는지, 언제부터인지, 내가 할 일이 뭔지 순서로 써 줘.
+---
+(공지 전문 붙여 넣기)</div>
+  <h3><span class="num">6</span>Steelman · 잘 팔리는 경쟁 상품을 제대로 보기</h3>
+  <p class="lead2">허수아비처럼 약하게 깎아내리는 것의 반대예요. 경쟁 상품이 잘 팔리는 이유를 가장 강하게 정리하게 하면 내가 따라잡을 곳이 보입니다.</p>
+  <div class="ask"><span>복사</span>Steelman 모드로, 이 경쟁 상품이 왜 잘 팔리는지 가장 설득력 있게 정리해 줘. 사진·문구·가격·리뷰 쪽으로 나눠서 쓰고, 마지막에 내 상품에 없는 것만 따로 뽑아 줘.
+---
+경쟁 상품 상세 문구·리뷰: (붙여 넣기)</div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 코드 7~8 -->
+<section class="page">
+  <div class="head"><div class="en">CODE 7 · 8</div><h2>AIDA<br>JTBD</h2><div class="d">상세페이지 문구를 짜는 코드 두 개</div></div>
+  <h3><span class="num">7</span>AIDA · 상세페이지 문구 쓸 때</h3>
+  <p class="lead2">Attention(눈길) → Interest(관심) → Desire(욕구) → Action(행동). 상세페이지 위에서 아래로 이 네 칸을 채우면 됩니다.</p>
+  <div class="ask"><span>복사</span>AIDA로, 이 상품 상세페이지 문구 짜 줘. 눈길·관심·욕구·행동 네 칸으로 나눠서 칸마다 한두 줄씩, 짧은 말로.
+---
+상품명: (붙여 넣기) / 특징: (붙여 넣기) / 주 고객: (예: 아침이 바쁜 직장인)</div>
+  <h3><span class="num">8</span>JTBD · 상세 첫 장 문구 정할 때</h3>
+  <p class="lead2">'Jobs To Be Done', 손님이 이 상품을 '고용'해서 끝내려는 일이 뭔지 찾는 틀이에요. 영상 예시처럼 상품 기능 말고 "아침이 5분 빨라집니다" 같은 첫 장 문구가 나옵니다.</p>
+  <div class="ask"><span>복사</span>JTBD로, 손님이 이 상품을 왜 사는지 찾아 줘. 손님이 끝내고 싶은 일을 세 개 적고, 그중 하나로 상세 첫 장 문구 다섯 개를 써 줘.
+---
+상품명: (붙여 넣기) / 리뷰 10개: (붙여 넣기)</div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 코드 9~10 -->
+<section class="page">
+  <div class="head"><div class="en">CODE 9 · 10</div><h2>Ogilvy<br>Kaizen</h2><div class="d">문구 뽑고, 하나씩 고치는 코드 두 개</div></div>
+  <h3><span class="num">9</span>Ogilvy · 썸네일 문구 뽑을 때</h3>
+  <p class="lead2">데이비드 오길비는 "광고 카피의 전설"로 불리는 광고인이에요. 막연한 칭찬 대신 구체적인 사실을 앞에 두는 문구를 씁니다.</p>
+  <div class="ask"><span>복사</span>Ogilvy 모드로, 이 상품 썸네일 문구 10개 뽑아 줘. 한 줄 12자 안으로, '최고' 같은 막연한 말 대신 숫자나 구체적인 사실로.
+---
+상품명: (붙여 넣기) / 특징: (붙여 넣기)</div>
+  <h3><span class="num">10</span>Kaizen · 광고 주간 점검할 때</h3>
+  <p class="lead2">일본말로 '개선'. 한 번에 다 바꾸지 않고 작은 것 하나씩 고쳐 나가는 방식입니다. 한 주에 하나만 바꿔야 무엇이 효과였는지도 보여요.</p>
+  <div class="ask"><span>복사</span>Kaizen 모드로, 이번 주 광고를 점검해 줘. 고칠 수 있는 것을 다 적은 뒤, 이번 주에 바꿀 것 딱 하나만 골라서 이유랑 같이 알려 줘.
+---
+광고 지난주 결과: (노출·클릭·전환·광고비 붙여 넣기) / 키워드 목록: (붙여 넣기)</div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 9 섞어 쓰기 · 점검 -->
+<section class="page">
+  <div class="head"><div class="en">COMBO</div><h2>두 개 섞어 쓰기<br>그리고 점검표</h2><div class="d">익숙해지면 코드를 이어 붙입니다</div></div>
+  <table class="pl">
+    <tr><td><b>Steelman → AIDA</b></td><td class="p">경쟁 상품이 잘 팔리는 이유를 뽑고, 그걸 넘는 내 상세 문구를 네 단계로</td></tr>
+    <tr><td><b>5 Whys → Kaizen</b></td><td class="p">반품 원인을 찾고, 이번 주에 고칠 것 하나만</td></tr>
+    <tr><td><b>JTBD → Ogilvy</b></td><td class="p">손님이 사는 이유를 찾고, 그 이유로 썸네일 문구</td></tr>
+  </table>
+  <div class="ask"><span>복사</span>먼저 Steelman 모드로 이 경쟁 상품이 잘 팔리는 이유를 정리하고, 그다음 AIDA로 그걸 넘는 내 상품 상세 문구를 네 칸으로 써 줘.
+---
+경쟁 상품: (붙여 넣기) / 내 상품: (붙여 넣기)</div>
+  <h3><span class="num">1</span>쓰기 전 점검표</h3>
+  <div class="check"><div class="sq"></div><div><b>코드 이름을 질문 맨 앞에 붙였다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>할 일을 한 문장으로 적었다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>상품명·상세 문구·리뷰 같은 자료를 같이 붙였다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>표나 번호 목록으로 달라고 했다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>처음엔 코드 하나씩, 익숙해지면 두 개를 섞었다</b></div></div>
+  <div class="foot">[218] GPT 질문 앞에 붙이는 코드 10가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 끝 -->
+<section class="page end">
+  <h2>질문 앞에 한 단어만<br>붙여 보세요.</h2>
+  <p style="opacity:.85">오늘 제일 막히는 일 하나를 골라서, 맞는 코드 하나부터 붙여 보세요. 반품이면 5 Whys, 상세 문구면 AIDA입니다.</p>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 내 상품에 어떤 코드가 맞을지 막히면 여기서 물어보세요</p>
+  <div class="fine">[218] 코드 10개는 GPT 공식 기능이 아니라 경영·광고에서 널리 쓰는 생각 틀 이름입니다. 이 자료는 영상 댓글로 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+</section>
+
+</body></html>
