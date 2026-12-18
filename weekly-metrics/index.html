@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>용팀장 주간 지표</title>
+
+<style>
+/* 모양 정본 = yongteamjang.github.io/claude-store-series ① 전주 주간 콘텐츠 지표. 색만 브랜드별로 :root에서 바꾼다 */
+:root{--bg:#f3f2ee;--card:#fff;--ink:#222b25;--sub:#748074;--line:#e4e8df;--head:#294935;--accent:#2d513c;--add:#fff6dc;--addline:#e9c85c;--chip:#ecf3e6;--chipink:#3f5f41;--soft:#f7f8f5;--barlo:#cfdcc6;--bar:#e0b23a;--s1:#782724;--s2:#f2b705;--boxline:#dce2d8;--eyebrow:#64836a;--font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+header,.sec,footer{max-width:1500px;margin:auto;padding:28px 32px 0}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--eyebrow)}
+h1{font-size:28px;letter-spacing:-1px;margin:10px 0 8px} h2{font-size:20px;margin:0 0 12px} h3{font-size:15px;margin:16px 0 8px}
+p,li{font-size:13px;line-height:1.8} .sub{color:var(--sub);font-size:12px;font-weight:400}
+.box{background:var(--card);border:1px solid var(--boxline);border-radius:13px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px} td,th{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--head);color:#fff;font-size:12px} tr.on{background:var(--add)}
+td a{color:inherit} td .r,td.r,th.r{text-align:right;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;padding:5px 10px;border-radius:20px;background:var(--chip);color:var(--chipink);margin:0 6px 6px 0;text-decoration:none}
+td .chip{font-size:11px;padding:2px 8px;margin:0 0 0 4px}
+.wkk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.wkk.ytk{grid-template-columns:repeat(4,1fr)}
+.wkk div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.wkk div.on{background:var(--add);border-color:var(--addline)}
+.wkk span{display:block;font-size:12px;color:var(--sub)} .wkk b{display:block;font-size:26px;margin:4px 0;color:var(--head);font-variant-numeric:tabular-nums}
+.wkk em{font-style:normal;font-size:11px;color:var(--sub)} .wkk em.up{color:#1e8e3e} .wkk em.dn{color:#c0392b}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;background:var(--soft);border-radius:10px;padding:12px;margin-bottom:12px}
+.wkd div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.wkd span{color:var(--sub);font-size:11px} .wkd i{display:block;width:60%;background:var(--barlo);border-radius:4px 4px 0 0} .wkd i.top{background:var(--accent)}
+.wkt{overflow-x:auto}
+.wkb{height:5px;background:var(--line);border-radius:3px;margin-top:4px;min-width:60px} .wkb i{display:block;height:5px;background:var(--bar);border-radius:3px}
+.sec select{margin-left:8px;font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.ytd{display:flex;align-items:flex-end;gap:2px;height:150px;background:var(--soft);border-radius:10px;padding:10px}
+.ytd div{flex:1;height:100%;display:flex;flex-direction:column-reverse} .ytd div.cut{border-left:2px solid #8a8a8a}
+.ytd i,.lg{display:block} .ytd i.l,.lg.l{background:var(--s1)} .ytd i.s,.lg.s{background:var(--s2)}
+.lg{display:inline-block;width:10px;height:10px;margin:0 3px 0 8px;border-radius:2px}
+td.ytb{width:45%} .ytb i{display:block;height:6px;border-radius:3px;min-width:2px} .ytb i.p{background:#cfcfcf} .ytb i.c{background:var(--s1);margin-top:3px}
+.call{margin-top:12px;padding:12px 16px;border-left:4px solid var(--addline);background:var(--add);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.75}
+.lst h3{margin-top:4px} .lst ul{margin:0;padding-left:18px}
+details.sec>summary{cursor:pointer;font-size:15px;padding:14px 18px;background:var(--card);border:1px solid var(--boxline);border-radius:13px}
+details.sec[open]>summary{margin-bottom:12px}
+footer{padding-bottom:40px;font-size:12px;color:var(--sub);line-height:1.8}
+@media(max-width:900px){header,.sec,footer{padding-left:16px;padding-right:16px}.grid2{grid-template-columns:1fr}.wkk,.wkk.ytk{grid-template-columns:repeat(2,1fr)}.box{padding:16px}}
+</style></head><body>
+<header><div class="eyebrow" id="eb"></div><h1 id="h1"></h1><p class="sub" id="hd">불러오는 중…</p><p id="toc"></p></header>
+<div id="secs"></div>
+<footer id="ft"></footer>
+<script>
+(async()=>{
+let M; try{ M=await (await fetch('metrics.json?'+Date.now())).json(); }catch(e){ document.getElementById('hd').textContent='metrics.json을 못 읽었어요.'; return; }
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>v==null?'-':Number(v).toLocaleString();
+const cell=c=>{ if(c==null) return '-'; if(typeof c!=='object') return esc(c);
+ let h=c.href?`<a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.t)}</a>`:esc(c.t);
+ if(c.b) h=`<b>${h}</b>`; if(c.pre) h=`<b>${esc(c.pre)}</b> `+h; if(c.chip) h+=`<span class="chip">${esc(c.chip)}</span>`;
+ if(c.sub) h+=`<div class="sub">${esc(c.sub)}</div>`;
+ if(c.bar!=null) h+=`<div class="wkb"><i style="width:${Math.max(2,Math.round(c.bar))}%"></i></div>`;
+ if(c.bars) h=`<i class="p" style="width:${c.bars[1]}%"></i><i class="c" style="width:${c.bars[0]}%"></i>`;
+ return h; };
+const td=(c,i,r,tag)=>`<${tag} class="${[i>=r?'r':'',c&&c.cls||''].join(' ').trim()}">${tag=='th'?esc(c):cell(c)}</${tag}>`;
+const BL={
+ kpi:b=>`<div class="wkk ${b.cols==4?'ytk':''}">${b.items.map(x=>`<div class="${x.on?'on':''}"><span>${esc(x.name)}</span><b>${esc(x.value)}</b><em class="${x.dir||''}">${esc(x.note||'')}</em></div>`).join('')}</div>`,
+ daily:b=>{const mx=Math.max(...b.items.map(d=>d[1]),1);
+  return `<div class="wkd" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(d=>`<div title="${esc(d[2]||'')}"><span>${esc(d[0])}</span><i style="height:${Math.max(4,Math.round(70*d[1]/mx))}px" class="${d[1]==mx&&d[1]>0?'top':''}"></i><b>${n(d[1])}</b></div>`).join('')}</div>`;},
+ stack:b=>{const mx=Math.max(...b.items.map(d=>d[1]+d[2]),1);
+  return `<h3>${esc(b.title)} <span class="sub"><i class="lg l"></i>${esc(b.legend[0])} <i class="lg s"></i>${esc(b.legend[1])}${b.split?' · 세로선 왼쪽 = 이전':''}</span></h3>
+  <div class="ytd">${b.items.map(d=>`<div title="${esc(d[0])} ${esc(b.legend[0])} ${d[1]} · ${esc(b.legend[1])} ${d[2]}" class="${d[0]==b.split?'cut':''}"><i class="s" style="height:${100*d[2]/mx}%"></i><i class="l" style="height:${100*d[1]/mx}%"></i></div>`).join('')}</div>
+  <p class="sub">${esc(b.items[0][0])} ~ ${esc(b.items[b.items.length-1][0])} · 하루 최고 ${n(mx)}</p>`;},
+ table:b=>`${b.title?`<h3>${esc(b.title)}${b.note?` <span class="sub">${esc(b.note)}</span>`:''}</h3>`:''}<div class="wkt" ${b.max?`style="max-height:${b.max}px;overflow-y:auto"`:''}><table><tr>${b.cols.map((c,i)=>td(c,i,b.r??99,'th')).join('')}</tr>
+  ${b.rows.map(r=>`<tr class="${r.on?'on':''}">${r.c.map((c,i)=>td(c,i,b.r??99,'td')).join('')}</tr>`).join('')}</table></div>`,
+ grid2:b=>`<div class="grid2">${b.cols.map(col=>`<div class="${b.cls||''}">${col.map(blk).join('')}</div>`).join('')}</div>`,
+ list:b=>`<div class="lst">${b.title?`<h3>${esc(b.title)}</h3>`:''}<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`,
+ notes:b=>`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
+ sub:b=>`<p class="sub">${esc(b.text)}</p>`,
+ call:b=>`<div class="call"><b>${esc(b.title)}</b> · ${esc(b.text)}</div>`,
+};
+function blk(b){ return (BL[b.type]||(()=>''))(b); }
+const box=document.getElementById('secs');
+M.sections.forEach((s,si)=>{
+ const el=document.createElement(s.details?'details':'section'); el.className='sec'; el.id=s.id; box.appendChild(el);
+ const draw=k=>{ const w=s.weeks[k];
+  const head=`<h2>${esc(s.title)} ${w.label?`<span class="sub">(${esc(w.label)})</span>`:''}
+   ${s.weeks.length>1?`<select>${s.weeks.map((x,i)=>`<option value="${i}" ${i==k?'selected':''}>${esc(x.label)}</option>`).join('')}</select>`:''}</h2>`;
+  const body=`${w.sub?`<p class="sub">${esc(w.sub)}</p>`:''}${w.blocks.map(blk).join('')}${s.foot?`<p class="sub">${esc(s.foot)}</p>`:''}`;
+  el.innerHTML=s.details?`<summary><b>${esc(s.title)}</b> <span class="sub">${esc(w.label||'')}</span></summary><div class="box">${body}</div>`:`<div class="box">${head}${body}</div>`;
+  const sel=el.querySelector('h2 select'); if(sel) sel.onchange=e=>draw(+e.target.value); };
+ draw(0);
+});
+document.getElementById('eb').textContent=M.eyebrow; document.getElementById('h1').textContent=M.title;
+document.getElementById('hd').textContent=M.sub;
+document.getElementById('toc').innerHTML=M.sections.map(s=>`<a class="chip" href="#${esc(s.id)}">${esc(s.title)}</a>`).join('');
+document.getElementById('ft').innerHTML=(M.foot||[]).map(esc).join('<br>');
+})();
+</script>
+</body></html>
