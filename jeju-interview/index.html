@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>275 제주 수강생 인터뷰 · 촬영 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#e9ecf1;--mute:#9aa3b2;--acc:#ffb547;--ok:#4cc38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;margin:0 0 6px;line-height:1.35}
+h2{font-size:19px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:18px 0 6px;color:var(--acc)}
+.sub{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;background:rgba(15,17,21,.95);backdrop-filter:blur(6px);padding:10px 0;margin:16px 0 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--tx);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+nav a:hover{border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:#2a2f3a;color:var(--mute);margin-right:4px}
+.tag.hot{background:#3a2a10;color:var(--acc)}
+.big{font-size:20px;font-weight:800;line-height:1.4}
+.blank{color:var(--acc);font-weight:700}
+a.ref{display:block;color:var(--tx);text-decoration:none}
+a.ref:hover .ttl{text-decoration:underline}
+.ttl{font-weight:700;margin:6px 0 4px}
+.mute{color:var(--mute);font-size:14px}
+ol.q{padding-left:0;list-style:none;counter-reset:q;margin:0}
+ol.q li{counter-increment:q;padding:9px 0 9px 40px;position:relative;border-bottom:1px dashed var(--line)}
+ol.q li::before{content:counter(q);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:8px;background:#232833;color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center}
+ol.q li.key::before{background:var(--acc);color:#111;font-weight:800}
+ol.q li small{display:block;color:var(--mute);font-size:13px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+label.ck input{margin-top:6px;width:18px;height:18px;accent-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.shot{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+.frame{aspect-ratio:9/16;border:2px solid var(--line);border-radius:8px;position:relative;background:#11141a;overflow:hidden}
+.frame.h{aspect-ratio:16/9}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{display:flex;gap:6px;flex-wrap:wrap}
+.flow div{flex:1 1 150px;background:#1e222b;border-radius:10px;padding:10px 12px;font-size:14px}
+.flow b{display:block;color:var(--acc);font-size:12px}
+.warn{border-color:#5a4520;background:#1d1910}
+footer{margin-top:50px;color:var(--mute);font-size:12px}
+@media(max-width:520px){.shot{grid-template-columns:84px 1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag hot">용팀장 275</span><span class="tag">릴스 + 풀버전</span><span class="tag">무료강의 홍보</span>
+<h1>제주 수강생 인터뷰 · 전직 캐디 편<br><span class="sub">밥 먹으며 묻는 부업 인터뷰 촬영 대시보드</span></h1>
+<p class="sub">수강생: 원래 캐디 → 퇴직 후 부업으로 스토어 운영 · 촬영지 제주 · 2026-12-21 기획</p>
+
+<nav>
+<a href="#title">제목 틀</a><a href="#student">수강생</a><a href="#ref">레퍼런스</a><a href="#shots">샷 구도</a><a href="#flow">릴스 구성</a><a href="#must">꼭 받을 문장</a><a href="#q">질문지</a><a href="#check">확인할 것</a>
+</nav>
+
+<h2 id="title">제목 틀</h2>
+<div class="card">
+<div class="big">"<span class="blank">[수강생이 한 말]</span>" <span class="blank">[xx]</span>년생 전직 캐디 부업 인터뷰</div>
+<p class="mute">따옴표 안은 촬영 때 수강생이 실제로 한 말로 채운다.</p>
+</div>
+<div class="grid">
+<div class="card">"한 달 매출 <span class="blank">[N]</span>만 원 나와요" <span class="blank">[xx]</span>년생 전직 캐디 부업 인터뷰</div>
+<div class="card">"골프장 그만두고 <span class="blank">[N]</span>개월 만에 첫 주문 받았어요" <span class="blank">[xx]</span>년생 부업 인터뷰</div>
+<div class="card">"하루 <span class="blank">[N]</span>시간만 해요" <span class="blank">[xx]</span>년생 퇴직 캐디 부업 인터뷰</div>
+<div class="card">"컴퓨터도 잘 못 했어요" <span class="blank">[xx]</span>년생 전직 캐디 부업 인터뷰</div>
+<div class="card">"캐디 할 때보다 몸이 편해요" <span class="blank">[xx]</span>년생 부업 인터뷰</div>
+<div class="card">"<span class="blank">[N]</span>살에 시작했어요" 제주 전직 캐디 부업 인터뷰</div>
+</div>
+
+<h2 id="student">수강생</h2>
+<div class="card">
+<table>
+<tr><th style="width:120px">이전 일</th><td>캐디 (<span class="blank">[N]</span>년)</td></tr>
+<tr><th>지금</th><td>퇴직 후 부업으로 스토어 운영</td></tr>
+<tr><th>나이</th><td><span class="blank">[xx]년생 · 확인 필요</span></td></tr>
+<tr><th>스토어·SNS 링크</th><td><span class="blank">[링크 받기]</span> <span class="mute">· 화면 인서트로 쓸지, 공개 동의 받은 뒤에만</span></td></tr>
+<tr><th>공개 동의</th><td><span class="blank">얼굴 · 이름 · 매출 숫자 · 스토어 화면 각각 확인</span></td></tr>
+</table>
+</div>
+
+<h2 id="ref">레퍼런스 영상</h2>
+<p class="mute">부업·스토어 분야 수강생 인터뷰는 이번 리서치에서 터진 영상이 없었다(빈 자리). 아래는 인터뷰 형식으로 터진 영상 중 구조를 빌릴 것.</p>
+<div class="grid">
+<a class="ref card" href="https://www.tiktok.com/@user7481583271099/video/7716468610062994710" target="_blank" rel="noopener">
+<span class="tag hot">평소의 156배</span><span class="tag">틱톡 · 4.1만</span>
+<div class="ttl">"10초면 다 끝나요" 98년생 부업 인터뷰</div>
+<div class="mute">가져올 것: 인터뷰이 말을 그대로 따옴표 제목으로. 우리 제목 틀의 원형.</div></a>
+<a class="ref card" href="https://www.tiktok.com/@8282_korea/video/7719097159286525204" target="_blank" rel="noopener">
+<span class="tag hot">78배</span><span class="tag">틱톡 · 11.9만</span>
+<div class="ttl">8282 대학생 인터뷰</div>
+<div class="mute">가져올 것: 질문 하나 → 짧은 답 → 다음 질문, 빠른 컷 리듬.</div></a>
+<a class="ref card" href="https://www.instagram.com/reel/DgxGhvCTkDK/" target="_blank" rel="noopener">
+<span class="tag hot">50배</span><span class="tag">인스타 · 36.9만</span>
+<div class="ttl">@deug_nam 부업 5년·퇴사 3년, 깨달은 것 12가지</div>
+<div class="mute">가져올 것: 회사 밖으로 나온 사람의 경험 서사. 캐디 퇴직 → 지금으로 엮는 순서.</div></a>
+<a class="ref card" href="https://www.tiktok.com/@money.tglife/video/7716624732484930837" target="_blank" rel="noopener">
+<span class="tag hot">43배</span><span class="tag">틱톡 · 3.6만</span>
+<div class="ttl">탐구생활 "아파트 택배할 때 엘베 안 잡는 이유"</div>
+<div class="mute">가져올 것: 질문 하나 = 숏폼 한 편, 풀버전은 유튜브로. 한 번 찍고 여러 편 자르기.</div></a>
+</div>
+
+<h2 id="shots">샷 구도</h2>
+<div class="card warn"><b>원칙</b> · 릴스(9:16)가 메인이라 세로 기준으로 잡고, 풀버전은 가로 와이드 한 대로 같이 받는다. 카메라가 2대뿐이면 A+B만, 3대면 C까지.</div>
+
+<h3>자리 배치 (위에서 본 모습)</h3>
+<div class="card">
+<svg viewBox="0 0 520 260" style="width:100%;max-width:560px;display:block;margin:auto" font-family="Pretendard" font-size="13">
+<rect x="170" y="80" width="180" height="100" rx="12" fill="#232833" stroke="#3a4150"/>
+<text x="260" y="135" fill="#9aa3b2" text-anchor="middle">식탁 (음식은 화면 아래쪽에)</text>
+<circle cx="140" cy="130" r="22" fill="#ffb547"/><text x="140" y="135" text-anchor="middle" fill="#111" font-weight="800">수강생</text>
+<circle cx="380" cy="130" r="22" fill="#4cc38a"/><text x="380" y="135" text-anchor="middle" fill="#111" font-weight="800">용팀장</text>
+<rect x="455" y="95" width="34" height="22" rx="4" fill="#e9ecf1"/><text x="472" y="90" fill="#e9ecf1" text-anchor="middle">A</text>
+<line x1="455" y1="106" x2="165" y2="128" stroke="#ffb547" stroke-dasharray="4 4"/>
+<text x="472" y="135" fill="#9aa3b2" text-anchor="middle" font-size="11">용팀장 어깨 뒤</text>
+<rect x="30" y="140" width="34" height="22" rx="4" fill="#e9ecf1"/><text x="47" y="180" fill="#e9ecf1" text-anchor="middle">C</text>
+<line x1="64" y1="151" x2="356" y2="132" stroke="#4cc38a" stroke-dasharray="4 4"/>
+<text x="47" y="196" fill="#9aa3b2" text-anchor="middle" font-size="11">수강생 어깨 뒤</text>
+<rect x="243" y="215" width="34" height="22" rx="4" fill="#e9ecf1"/><text x="260" y="252" fill="#e9ecf1" text-anchor="middle">B · 투샷 와이드 (식탁 옆, 조금 높게)</text>
+<line x1="260" y1="215" x2="150" y2="150" stroke="#9aa3b2" stroke-dasharray="4 4"/><line x1="260" y1="215" x2="370" y2="150" stroke="#9aa3b2" stroke-dasharray="4 4"/>
+</svg>
+<p class="mute" style="text-align:center">수강생과 용팀장은 마주 앉거나 90도로 앉는다. 수강생 뒤 배경에 창 밖 제주 풍경이나 식당 분위기가 보이게.</p>
+</div>
+
+<div class="card shot">
+<div class="frame"><svg viewBox="0 0 90 160"><circle cx="45" cy="58" r="17" fill="#ffb547"/><path d="M15 160 Q45 80 75 160Z" fill="#ffb547"/><path d="M70 100 Q95 110 95 160 L70 160Z" fill="#4cc38a" opacity=".6"/><line x1="0" y1="53" x2="90" y2="53" stroke="#fff" stroke-opacity=".25"/></svg></div>
+<div><b>A · 수강생 메인 (세로 9:16)</b> <span class="tag hot">제일 중요</span><br>
+<span class="mute">용팀장 어깨 너머, 수강생 가슴 위 바스트. 눈높이는 화면 위 1/3. 용팀장 어깨가 오른쪽 가장자리에 살짝 걸리게. 훅 문장과 모든 답은 이 카메라 컷으로 쓴다. 렌즈 높이 = 수강생 눈높이.</span></div>
+</div>
+<div class="card shot">
+<div class="frame h"><svg viewBox="0 0 160 90"><rect x="40" y="55" width="80" height="20" rx="4" fill="#3a4150"/><circle cx="35" cy="40" r="11" fill="#ffb547"/><circle cx="125" cy="40" r="11" fill="#4cc38a"/><rect x="60" y="58" width="12" height="8" rx="2" fill="#9aa3b2"/><rect x="88" y="58" width="12" height="8" rx="2" fill="#9aa3b2"/></svg></div>
+<div><b>B · 투샷 와이드 (가로 16:9, 4K)</b><br>
+<span class="mute">식탁 옆에서 두 사람과 음식이 다 들어오게, 눈높이보다 조금 높게. 풀버전 기본 컷이고, 4K라 세로로 잘라 리액션·밥 먹는 장면으로도 쓴다. 카메라 하나뿐이면 이것만 켜 두고 A는 폰으로.</span></div>
+</div>
+<div class="card shot">
+<div class="frame"><svg viewBox="0 0 90 160"><circle cx="45" cy="58" r="17" fill="#4cc38a"/><path d="M15 160 Q45 80 75 160Z" fill="#4cc38a"/><path d="M0 100 Q-5 110 -5 160 L20 160 Q20 110 0 100Z" fill="#ffb547" opacity=".6"/></svg></div>
+<div><b>C · 용팀장 질문 (세로, 있으면)</b><br>
+<span class="mute">수강생 어깨 너머로 용팀장. 질문 장면과 듣는 리액션. 없으면 질문은 B 컷이나 화면 자막으로 대신한다.</span></div>
+</div>
+
+<h3>인서트 (밥 먹기 전·후에 따로)</h3>
+<div class="grid">
+<div class="card">🍚 음식 클로즈업, 수저 드는 손 <span class="mute">· 오프닝·전환</span></div>
+<div class="card">🌊 식당 외관, 제주 풍경 5초씩 <span class="mute">· 첫 장면·끝 장면</span></div>
+<div class="card">📱 수강생 폰 주문 알림 화면 <span class="mute">· 첫 주문 답 뒤, 동의 시</span></div>
+<div class="card">💻 수강생 스토어·작업 화면 <span class="mute">· 막힌 곳·지금 답 뒤, 동의 시</span></div>
+<div class="card">🚶 둘이 식당 들어가는 뒷모습 <span class="mute">· 풀버전 오프닝</span></div>
+</div>
+
+<h3>소리·빛</h3>
+<div class="card">
+<ul style="margin:0;padding-left:18px">
+<li>핀마이크 2개(수강생·용팀장 각각). 식당 음악은 끄거나 줄여 달라고 부탁.</li>
+<li>창가 자리면 창을 수강생 옆(45도)에 두기. 창을 등지면 얼굴이 어두워진다.</li>
+<li>훅 문장(꼭 받을 문장)은 답이 길게 나왔으면 "방금 거 한 문장으로 다시 한번요" 하고 한 번 더 받는다.</li>
+</ul>
+</div>
+
+<h2 id="flow">릴스 한 편 구성 (30~45초)</h2>
+<div class="flow">
+<div><b>0~2초 · 훅</b>수강생 육성 따옴표 문장 + 화면 제목 (A컷)</div>
+<div><b>2~8초 · 누구</b>캐디 몇 년, 왜 그만뒀는지</div>
+<div><b>본문</b>질문·답 2~3개<br>막힌 곳 → 첫 주문 → 지금</div>
+<div><b>끝</b>무료강의 안내<br><span class="mute">댓글 유도 없음</span></div>
+</div>
+<p class="mute">한 번 찍고 꼭 받을 문장마다 릴스 한 편씩 자른다. 풀버전은 B컷 기준으로 유튜브.</p>
+
+<h2 id="must">꼭 받아야 하는 문장</h2>
+<div class="card">
+<p class="mute" style="margin-top:0">촬영 전에 부탁: "질문을 넣어서 한 문장으로 답해 주세요." "천만 원이요" 대신 "한 달 매출은 천만 원 정도 나와요". 숫자는 정확한 것만, 매출과 순수익은 따로.</p>
+<label class="ck"><input type="checkbox">"한 달 매출은 [N]만 원 정도 나와요" <span class="mute">+ 몇 개월째인지</span></label>
+<label class="ck"><input type="checkbox">"골프장 그만두고 [N]개월 만에 첫 주문 받았어요"</label>
+<label class="ck"><input type="checkbox">"하루에 [N]시간 정도 해요"</label>
+<label class="ck"><input type="checkbox">"처음엔 컴퓨터도 잘 못 했어요" <span class="mute">· 실제로 그랬을 때만</span></label>
+<label class="ck"><input type="checkbox">"캐디 할 때보다 몸이 편해요" <span class="mute">· 실제로 그렇게 느낄 때만</span></label>
+<label class="ck"><input type="checkbox">"[N]살에 시작했어요"</label>
+</div>
+
+<h2 id="q">질문지 (25문항)</h2>
+<p class="mute">노란 번호 = 꼭 받을 문장이 나오는 질문</p>
+<div class="card">
+<h3>0. 밥 먹으며 가볍게 <span class="mute">(편집에서 거의 잘림)</span></h3>
+<ol class="q" start="1">
+<li>오늘 메뉴 여기로 고르신 이유가 있어요?</li>
+<li>요즘 하루를 어떻게 보내세요?</li>
+</ol>
+<h3>1. 누구인지</h3>
+<ol class="q" style="counter-reset:q 2">
+<li>캐디 일은 몇 년 하셨어요?</li>
+<li>왜 그만두셨어요?</li>
+<li>그만두고 나서 뭘 할지 고민 많으셨어요?</li>
+</ol>
+<h3>2. 왜 이 일을 골랐는지</h3>
+<ol class="q" style="counter-reset:q 5">
+<li>많은 부업 중에 왜 이걸 고르셨어요?</li>
+<li class="key">시작할 때 컴퓨터는 잘 다루셨어요?</li>
+<li class="key">나이 때문에 걱정되진 않으셨어요?</li>
+<li>처음에 저를 보고 강의 팔아서 버는 사람이라고 생각하진 않으셨어요?</li>
+</ol>
+<h3>3. 막혔던 순간</h3>
+<ol class="q" style="counter-reset:q 9">
+<li>처음에 제일 막혔던 게 뭐였어요?</li>
+<li>그건 어떻게 넘기셨어요?</li>
+<li>혼자 했으면 어디서 그만두셨을 것 같아요?</li>
+<li>클로드 처음 켰을 때 솔직히 어떠셨어요?</li>
+</ol>
+<h3>4. 숫자 <span class="mute">(조건까지 같이 받기)</span></h3>
+<ol class="q" style="counter-reset:q 13">
+<li class="key">첫 주문은 시작하고 얼마 만에 들어왔어요?</li>
+<li>그때 뭐 하고 계셨어요? 알림 받았을 때 기분 어떠셨어요?</li>
+<li class="key">요즘 한 달 매출은 얼마나 나와요?</li>
+<li>그건 시작한 지 몇 개월째 매출이에요?</li>
+<li class="key">하루에 몇 시간 정도 하세요? 주로 언제 하세요?</li>
+</ol>
+<h3>5. 캐디 일과 비교</h3>
+<ol class="q" style="counter-reset:q 18">
+<li class="key">캐디 할 때랑 지금, 뭐가 제일 달라요?</li>
+<li>몸은 어떠세요? 시간은요?</li>
+</ol>
+<h3>6. 용팀장에게 거꾸로 묻기</h3>
+<ol class="q" style="counter-reset:q 20">
+<li>강의 들으면서 제일 의외였던 게 뭐예요?</li>
+<li>솔직히 아쉬웠던 점 하나만 말씀해 주세요.</li>
+</ol>
+<h3>7. 마무리 <span class="mute">(무료강의 연결)</span></h3>
+<ol class="q" style="counter-reset:q 22">
+<li>퇴직하고 뭘 할지 고민하는 분께 한마디 해 주세요.</li>
+<li>처음으로 돌아가면 뭐부터 하시겠어요?</li>
+<li>무료강의에 오면 이것만은 꼭 들어 보라고 할 만한 게 있어요?</li>
+</ol>
+</div>
+<div class="card warn"><b>묻지 않을 것</b> · "누구나 할 수 있죠?", "쉬웠죠?" 같은 유도 질문 · 가족·사는 곳 같은 사생활(수강생이 먼저 꺼내고 공개에 동의한 것만)</div>
+
+<h2 id="check">촬영 전 확인할 것</h2>
+<div class="card">
+<label class="ck"><input type="checkbox">수강생 나이 ([xx]년생)</label>
+<label class="ck"><input type="checkbox">얼굴 · 이름 · 매출 숫자 · 스토어 화면 공개 동의</label>
+<label class="ck"><input type="checkbox">무료강의 날짜와 신청 경로 (끝 장면 안내용)</label>
+<label class="ck"><input type="checkbox">카메라 대수 (2대면 A+B, 3대면 C까지)</label>
+<label class="ck"><input type="checkbox">핀마이크 2개, 식당 음악 줄여 달라고 부탁</label>
+</div>
+
+<footer>용팀장 기획봇 · 오픈퍼널 용팀장 보드 275편 · 2026-12-21</footer>
+</div>
+</body>
+</html>
