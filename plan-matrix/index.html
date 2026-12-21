@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용팀장 기획 매트릭스 v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; word-break: keep-all; }
+  body { font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif; color: #2b2b33; background: #fbf9f5; }
+  .wrap { max-width: 1760px; margin: 0 auto; padding: 40px 36px 140px; }
+  .kicker { font-size: 14px; font-weight: 700; color: #9a93a6; }
+  h1 { font-size: 46px; font-weight: 900; letter-spacing: -1.5px; margin: 6px 0 6px; }
+  h2 { font-size: 26px; font-weight: 900; letter-spacing: -.6px; margin-bottom: 14px; }
+  .lead { font-size: 17px; font-weight: 600; color: #6b6676; }
+  section { margin-top: 36px; }
+
+  /* 계산기 */
+  .calc { background: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 8px 30px rgba(60,40,90,.06); display: grid; grid-template-columns: 1fr auto 1fr auto 1.4fr; gap: 20px; align-items: stretch; }
+  .pick h3 { font-size: 15px; font-weight: 800; color: #8b8597; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 800; padding: 9px 14px; border-radius: 999px; color: #2b2b33; background: var(--c); opacity: .55; transition: .15s; }
+  .chip:hover { opacity: .85; transform: translateY(-1px); }
+  .chip.on { opacity: 1; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--d); transform: translateY(-1px); }
+  .op { align-self: center; font-size: 46px; font-weight: 900; color: #c9c3d3; }
+  .result { border-radius: 24px; padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, var(--a, #eee), var(--b, #f5f5f5)); transition: background .25s; min-height: 220px; position: relative; }
+  .result .eq { font-size: 15px; font-weight: 800; color: rgba(43,43,51,.6); }
+  .result .t { font-size: 32px; font-weight: 900; letter-spacing: -1px; line-height: 1.25; margin-top: 10px; }
+  .result .row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.75); color: #2b2b33; }
+  .btn:hover { background: #fff; }
+  .btn.dark { background: #2b2b33; color: #fff; }
+
+  /* 툴바 */
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .bar .seg { display: flex; background: #efebf3; border-radius: 999px; padding: 4px; }
+  .bar .seg button { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 999px; color: #7a7486; }
+  .bar .seg button.on { background: #fff; color: #2b2b33; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .bar input { border: 0; background: #fff; border-radius: 999px; padding: 11px 18px; font: inherit; font-size: 15px; font-weight: 600; width: 260px; box-shadow: inset 0 0 0 1.5px #e7e2ec; }
+  .bar .count { margin-left: auto; font-size: 15px; font-weight: 800; color: #8b8597; }
+
+  /* 매트릭스 카드판 */
+  .grid { display: grid; grid-template-columns: 150px repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .hd { border-radius: 16px; padding: 12px 12px; cursor: pointer; background: var(--c); transition: .15s; border: 0; font: inherit; text-align: left; color: #2b2b33; }
+  .hd:hover { filter: brightness(.97); transform: translateY(-1px); }
+  .hd b { display: block; font-size: 16px; font-weight: 900; }
+  .hd small { font-size: 12px; font-weight: 700; color: rgba(43,43,51,.55); }
+  .hd.on { box-shadow: 0 0 0 3px #2b2b33; }
+  .corner { font-size: 12px; font-weight: 800; color: #a39cb0; padding: 10px 6px; line-height: 1.6; }
+  .fam { grid-column: span 3; font-size: 13px; font-weight: 900; color: #8b8597; padding: 2px 4px 0; letter-spacing: .3px; }
+  .card { position: relative; border-radius: 16px; padding: 12px 12px 30px; min-height: 104px; cursor: pointer; background: var(--bg); border: 0; font: inherit; text-align: left; color: #2b2b33; transition: transform .15s, box-shadow .15s, opacity .2s; }
+  .card:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 10px 22px rgba(60,40,90,.12); }
+  .card p { font-size: 14.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.3px; }
+  .card .ft { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; gap: 4px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--d); flex: none; }
+  .tag { font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,.7); color: #6b6676; }
+  .tag.chk { color: #d0483b; }
+  .card.pick { box-shadow: 0 0 0 3px #2b2b33; }
+  .card.pick::after { content: "✓"; position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #2b2b33; color: #fff; font-size: 13px; font-weight: 900; display: grid; place-items: center; }
+  .card.dim { opacity: .14; }
+  .card.flash { animation: flash .9s; }
+  @keyframes flash { 0%,100% { transform: none; } 30% { transform: scale(1.06); box-shadow: 0 0 0 4px #2b2b33; } }
+
+  /* 쓰는 법 · 선별 */
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tip { border-radius: 22px; padding: 22px; background: var(--c); }
+  .tip b { font-size: 36px; font-weight: 900; display: block; line-height: 1; color: rgba(43,43,51,.35); }
+  .tip h4 { font-size: 20px; font-weight: 900; margin: 10px 0 6px; }
+  .tip p { font-size: 15px; font-weight: 600; line-height: 1.55; color: #55505f; }
+  .bench { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .bc { border-radius: 22px; padding: 20px; background: #fff; box-shadow: 0 6px 20px rgba(60,40,90,.05); }
+  .bc .o { font-size: 14px; font-weight: 700; color: #8b8597; text-decoration: line-through; }
+  .bc .f { display: inline-block; margin: 10px 0; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 999px; background: var(--c); }
+  .bc .n { font-size: 18px; font-weight: 900; line-height: 1.4; }
+
+  /* 고른 카드 트레이 */
+  .tray { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(140%); transition: transform .25s; background: #2b2b33; color: #fff; border-radius: 22px; padding: 14px 16px 14px 22px; display: flex; gap: 14px; align-items: center; max-width: 1200px; width: calc(100% - 40px); box-shadow: 0 16px 40px rgba(0,0,0,.25); z-index: 10; }
+  .tray.show { transform: translateX(-50%); }
+  .tray .list { display: flex; gap: 8px; overflow-x: auto; flex: 1; }
+  .tray .it { flex: none; background: var(--bg); color: #2b2b33; border-radius: 12px; padding: 7px 10px; font-size: 13px; font-weight: 800; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .tray .btn { flex: none; }
+  .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: #2b2b33; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px; opacity: 0; transition: .2s; z-index: 11; }
+  .toast.show { opacity: 1; }
+  .foot { margin-top: 30px; font-size: 13px; color: #9a93a6; font-weight: 600; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">용팀장 기획 매트릭스 v2 · 2026-12-21 · 레퍼런스 광장 「'기획 천재' 변호사의 유튜버 전략」</div>
+  <h1>소재 × 포맷 = 새 기획</h1>
+  <p class="lead">소재 12개 × 포맷 9개 = 카드 108장. 곱할 때마다 두 색이 섞여서 카드마다 색이 다릅니다. 카드를 누르면 고르고, 아래에서 한 번에 복사합니다.</p>
+
+  <section>
+    <div class="calc">
+      <div class="pick"><h3>① 소재 고르기</h3><div class="chips" id="mChips"></div></div>
+      <div class="op">×</div>
+      <div class="pick"><h3>② 포맷 고르기</h3><div class="chips" id="fChips"></div></div>
+      <div class="op">=</div>
+      <div class="result" id="result">
+        <div class="eq" id="rEq">소재와 포맷을 하나씩 고르세요</div>
+        <div class="t" id="rT">?</div>
+        <div class="row">
+          <button class="btn" id="rand">🎲 아무거나 곱하기</button>
+          <button class="btn dark" id="rPick">이 카드 고르기</button>
+          <button class="btn" id="rFind">표에서 찾기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="bar">
+      <div class="seg" id="seg">
+        <button data-v="all" class="on">전체</button>
+        <button data-v="new">안 다룬 것만</button>
+        <button data-v="ok">바로 찍을 수 있는 것</button>
+        <button data-v="chk">확인 필요</button>
+      </div>
+      <input id="q" placeholder="키워드로 찾기 (예: 클로드, 반품)">
+      <button class="btn" id="reset" style="background:#efebf3">필터 풀기</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="foot">소재 이름을 누르면 그 줄만 남습니다(소재 고정). 포맷 이름을 누르면 그 칸만 남습니다(포맷 고정). <span class="tag">기존</span> 이미 만든 편과 겹침 → 포맷을 바꿔 쓴다 · <span class="tag chk">확인</span> 용팀장 실제 경험·숫자 확인 필요</p>
+  </section>
+
+  <section>
+    <h2>벤치마킹 — 소재만 빼고 용팀장 소재 끼우기</h2>
+    <div class="bench" id="bench"></div>
+  </section>
+
+  <section>
+    <h2>고른 카드는 세 질문으로 거른다</h2>
+    <div class="tips">
+      <div class="tip" style="--c:#cfe0ff"><b>1</b><h4>스토어 안 하는 사람도 볼까?</h4><p>훅은 클로드·챗GPT·돈·시간으로 넓게 연다. 셀러·구매대행·소싱 같은 말은 훅에 안 쓴다.</p></div>
+      <div class="tip" style="--c:#ffd6d1"><b>2</b><h4>용팀장이라서 잘 만드나?</h4><p>실제 스토어 화면, 실제 판매 중인 상품으로 보여 줄 수 있나. 못 보여 주면 탈락.</p></div>
+      <div class="tip" style="--c:#fff1b8"><b>3</b><h4>보고 나면 어떻게 기억할까?</h4><p>"저 사람 진짜 파는 사람이구나" → 자료 받으러 단톡방까지 오나.</p></div>
+    </div>
+    <p class="foot">출처: 용팀장 팩 01·02·04·08, 00-brand/stories.md, INDEX 회차 제목. 카드 문구는 기획 가제다. 제목·훅으로 쓸 땐 check_hook.py와 reel-title-blanks를 다시 거친다.</p>
+  </section>
+</div>
+
+<div class="tray" id="tray"><span style="font-weight:900;flex:none" id="trayN"></span><div class="list" id="trayList"></div><button class="btn" id="clear">비우기</button><button class="btn" id="copy" style="background:#fff1b8">고른 카드 복사</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 포맷 9개 — 포맷마다 파스텔 하나
+const FMT = [
+  ["반전","의외로","정보 가공","#ffc8c2"],["스토리텔링","실제 사건","정보 가공","#ffd9b3"],["상황극","재연","정보 가공","#fff0a8"],
+  ["실험","해 보기","직접 행동","#c9f0c4"],["대결","A vs B","직접 행동","#b9ece4"],["챌린지","전후·도전","직접 행동","#bfe3ff"],
+  ["비교","나란히","시청자 판단","#cdd3ff"],["퀴즈","맞혀 보기","시청자 판단","#e2cdfb"],["랭킹","티어·순위","시청자 판단","#ffcbe6"]
+];
+// 소재 12개 — 소재마다 파스텔 하나 (겹: 내 분야 / 인접 / 경계 밖)
+const MCOL = ["#ffd1dc","#ffe0c7","#fff4c1","#dff5d0","#c8f1ea","#cfe6ff","#dcd6ff","#f0d2ff","#ffd6ea","#d4f0ff","#e6f7c9","#ffe9d6"];
+const ROWS = [["상품명", "r", "아는 것", ["그럴듯한데 신고 들어오는 상품명 단어", "상품명 한 줄 고치고 생긴 일#", "검색창 앞 손님 눈으로 본 상품명", "챗GPT·클로드한테 같은 상품 상품명 짓게 해 보기", "챗GPT 상품명 vs 클로드 에이전트 상품명*", "상품명 100개 짓는 데 걸리는 시간#", "중국 원본 상품명 vs 고친 상품명", "이 중 실제로 팔린 상품명은?", "상품명에 넣는 단어 티어"]], ["카테고리·태그", "r", "아는 것", ["확신도 100%인데 틀린 카테고리", "카테고리 하나 틀려서 검색에 안 뜬 상품#", "네이버 검색 입장에서 본 내 상품", "평문 태그 vs 사전 태그 넣어 보기#", "사람 vs 클로드, 카테고리 누가 맞히나", "상품 50개 카테고리 한 번에 교정", "상위 상품 태그 vs 내 태그", "이 상품, 어느 카테고리일까?", "넣어도 효과 없는 태그 순위"]], ["배송비·마진", "r", "아는 것", ["팔수록 손해 보는 상품의 공통점", "배송비 잘못 잡아서 손해 본 주문#", "택배 상자 무게 재는 날", "같은 상품, 가격 세 가지로 올려 보기#", "최저가 vs 마진 붙인 가격", "한 달 동안 마진 40% 지키기#", "원가 vs 내 판매가*", "이 상품 팔면 얼마 남을까?", "배송비 무서운 상품 티어"]], ["옵션 정리", "r", "아는 것", ["옵션에 숨어 있는 사면 안 되는 줄", "옵션 하나 때문에 들어온 클레임#", "옵션 잘못 고른 손님 문의 재연", "옵션 원본 그대로 vs 정리본*", "손으로 정리 vs 클로드로 정리, 시간 대결", "옵션 100줄 정리, 타이머 켜고", "중국어 옵션 이미지 vs 한국어 옵션 이미지", "이 옵션 중 빼야 할 건?", "클레임 부르는 옵션 유형 순위"]], ["상세·썸네일", "r", "할 수 있는 것", ["AI 상세, 원본에 없는 말이 들어간 자리*", "반품 박스 열어 보니 사진 때문*", "3초 만에 뒤로 가는 손님 재연", "원본 썸네일 vs 바꾼 썸네일 클릭 차이#", "대량 모드 vs 정밀 모드 썸네일", "사진 한 장으로 상세 한 장*", "번역기 상세 vs 클로드 상세*", "어느 썸네일이 더 눌렸을까?", "클릭 안 되는 썸네일 유형"]], ["클로드 에이전트", "r", "할 수 있는 것", ["시키는 게 아니라 확인만 하는 하루", "에이전트 처음 만든 날#", "신입한테 메뉴얼 주듯 지침 주기", "지침 있을 때 vs 없을 때", "프롬프트 한 줄 vs 지침 4칸*", "클로드로 100만원 벌기 도전*", "챗GPT vs 클로드, 같은 일 시키기", "이건 사람이 했을까, 클로드가 했을까?", "클로드한테 맡길 일 티어"]], ["권리침해 신고", "r", "경험한 것", ["의외로 신고 들어오는 상품", "신고 들어온 날, 소명까지#", "신고 메일 받은 그날 밤", "클로드한테 소명서 쓰게 해 보기", "직접 쓴 소명 vs 클로드 소명#", "신고 들어오기 전에 거르는 검수", "신고 들어온 상품명 vs 고친 상품명#", "이 중 신고 들어올 상품은?", "신고 잘 들어오는 단어 순위"]], ["쿠팡 계정정지", "r", "경험한 것", ["정지 사유가 의외였던 경우#", "정지 20번 넘게 풀어 본 이야기*", "정지 알림 받은 아침", "클로드한테 해제 요청서 쓰게 하기", "처음 쓴 해제 요청 vs 다듬은 요청#", "정지 풀기까지 걸린 시간 기록#", "쿠팡에 올릴 상품 vs 올리면 안 되는 상품", "이 상품, 쿠팡에 올려도 될까?", "정지 부르는 실수 순위#"]], ["반품·CS", "r", "경험한 것", ["반품 이유 1위가 의외였던 것#", "반품 박스 속 이야기*", "“배송 언제 와요?” 문의 재연", "클로드로 문의 답장 하루 맡기기*", "직접 쓴 답장 vs 클로드 답장", "문의 50개 한 번에 답하기#", "화나게 하는 답장 vs 풀리는 답장", "이 문의, 어떻게 답할까?", "제일 많이 오는 문의 TOP5"]], ["클로드·챗GPT 새 기능", "b", "인접", ["다들 쓰는데 모르는 모드*", "새 기능 나온 날 바로 바뀐 일", "처음 써 보는 사람 옆자리", "새 기능으로 상품 하나 끝까지", "챗GPT 새 기능 vs 클로드 새 기능", "새 기능만으로 하루 일하기", "요금제별로 되는 것*", "이 결과, 어느 AI가 만들었을까?", "올해 AI 기능 티어"]], ["직구 앱·유행 상품", "b", "인접", ["직구 앱 있는데 왜 스토어에서 살까", "“직구 앱 때문에 늦었다”는 말*", "같은 상품, 두 앱 사이에서 고민하는 손님", "요즘 뜬 상품 하나 들여와 보기#", "직구 앱 가격 vs 스토어 가격#", "유행 상품 하나, 링크에서 판매까지", "직구 앱 상세 vs 한국 스토어 상세", "이거 어디서 산 걸까?", "올겨울 뜬 상품 티어#"]], ["업무 자동화 → 일상", "y", "경계 밖", ["쉬는 동안 컴퓨터가 하는 일*", "릴스 하나 올리면 쇼츠까지*", "하루 동안 클로드가 비서라면", "클로드한테 가계부 맡겨 보기#", "사람 대행사 vs 클로드*", "일주일 손 안 대고 채널 굴리기#", "자동화 전 하루 vs 후 하루", "이 중 자동으로 돌아간 일은?", "자동화하면 시간 제일 버는 일 순위"]]];
+const BENCH = [
+  ["가장 싼 호텔 vs 가장 비싼 호텔","가격이 극단인 두 대상 비교","무료 챗GPT vs 제일 비싼 클로드, 같은 상품명 맡기기","",6],
+  ["아마추어 vs 프로 요리사, 같은 요리","숙련도 다른 사람에게 같은 과제","처음 하는 분 · 수강생 · 용팀장, 같은 상품 등록해 보기","확인",4],
+  ["100일 동안 사기 광고 상품 사 보기","기간을 정한 체험","클로드로 100만원 벌기 도전 → 다음 시즌 주제","기존",5],
+  ["전 세계 교도소 음식 먹어 보기","익숙한 포맷 + 낯선 소재","반품 박스 다섯 개, 하나씩 열어 보기","확인",1]
+];
+
+// 두 파스텔 섞기 (+ 칸마다 살짝 다른 비율) → 곱하기마다 다른 색
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (a,b,t) => { const A=hex(a),B=hex(b); return "#"+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t).toString(16).padStart(2,"0")).join(""); };
+const deep = h => mix(h,"#55506a",.35);
+// 색상(hue)만 섞고 채도·밝기는 파스텔로 고정 → 보색끼리 섞여도 회색이 안 된다
+function hueOf(h){ const [r,g,b]=hex(h).map(v=>v/255), M=Math.max(r,g,b), m=Math.min(r,g,b), d=M-m; if(!d) return 0; let x = M===r ? ((g-b)/d)%6 : M===g ? (b-r)/d+2 : (r-g)/d+4; return (x*60+360)%360; }
+function pastel(a,b,t,i,j){ let h1=hueOf(a), h2=hueOf(b), dh=((h2-h1+540)%360)-180; const hh=(h1+dh*t+360)%360; return `hsl(${hh.toFixed(0)} ${72+(i*5+j)%4*5}% ${85+(i+j*2)%3}%)`; }
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const CARDS = [];
+ROWS.forEach(([m,lay,memo,cells],i) => cells.forEach((raw,j) => {
+  let t = raw, old = false, chk = false;
+  if (t.endsWith("*")) { old = true; t = t.slice(0,-1); }
+  if (t.endsWith("#")) { chk = true; t = t.slice(0,-1); }
+  const bg = pastel(MCOL[i], FMT[j][3], .45 + ((i*7 + j*3) % 5) * .04, i, j);
+  CARDS.push({ i, j, m, f: FMT[j][0], t, old, chk, bg, id: `${m} × ${FMT[j][0]}` });
+}));
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), picked = new Set();
+let fRow = null, fCol = null, seg = "all", q = "", selM = null, selF = null;
+
+// 표 그리기
+let h = '<div class="corner">소재 ↓<br>포맷 →</div>';
+["정보 가공","직접 행동","시청자 판단"].forEach(n => h += `<div class="fam">${n}</div>`);
+FMT.forEach(([n,s,,c],j) => h += `<button class="hd" data-col="${j}" style="--c:${c}"><b>${n}</b><small>${s}</small></button>`);
+ROWS.forEach(([m,lay,memo],i) => {
+  h += `<button class="hd" data-row="${i}" style="--c:${MCOL[i]}"><b>${m}</b><small>${memo}</small></button>`;
+  CARDS.filter(c => c.i === i).forEach(c => {
+    h += `<button class="card" data-k="${i}-${c.j}" style="--bg:${c.bg}" title="${esc(c.id)}"><p>${esc(c.t)}</p><span class="ft"><i class="dot" style="--d:${deep(MCOL[i])}"></i><i class="dot" style="--d:${deep(FMT[c.j][3])}"></i>${c.old?'<span class="tag">기존</span>':''}${c.chk?'<span class="tag chk">확인</span>':''}</span></button>`;
+  });
+});
+grid.innerHTML = h;
+// 맨 윗줄 정리: 모서리 칸 위 빈칸 + 가족 라벨 3개가 9칸을 덮도록
+grid.firstElementChild.style.gridRow = "span 2";
+
+const cardEl = c => grid.querySelector(`[data-k="${c.i}-${c.j}"]`);
+function visible(c) {
+  if (fRow !== null && c.i !== fRow) return false;
+  if (fCol !== null && c.j !== fCol) return false;
+  if (seg === "new" && c.old) return false;
+  if (seg === "ok" && (c.old || c.chk)) return false;
+  if (seg === "chk" && !c.chk) return false;
+  if (q && !(c.t + c.m + c.f).includes(q)) return false;
+  return true;
+}
+function render() {
+  let n = 0;
+  CARDS.forEach(c => { const v = visible(c); n += v; const el = cardEl(c); el.classList.toggle("dim", !v); el.classList.toggle("pick", picked.has(c)); });
+  grid.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", +e.dataset.row === fRow));
+  grid.querySelectorAll("[data-col]").forEach(e => e.classList.toggle("on", +e.dataset.col === fCol));
+  $("#count").textContent = `카드 ${n}장`;
+  const list = [...picked];
+  $("#tray").classList.toggle("show", list.length > 0);
+  $("#trayN").textContent = `고른 카드 ${list.length}`;
+  $("#trayList").innerHTML = list.map((c,k) => `<span class="it" data-x="${k}" style="--bg:${c.bg}">${esc(c.id)} · ${esc(c.t)}</span>`).join("");
+}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400); }
+
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".card"), hd = e.target.closest(".hd");
+  if (card) { const [i,j] = card.dataset.k.split("-").map(Number); const c = CARDS.find(x => x.i===i && x.j===j); picked.has(c) ? picked.delete(c) : picked.add(c); setCalc(i,j); render(); }
+  else if (hd) {
+    if (hd.dataset.row !== undefined) { const r = +hd.dataset.row; fRow = fRow === r ? null : r; }
+    else { const c = +hd.dataset.col; fCol = fCol === c ? null : c; }
+    render();
+  }
+});
+$("#seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; seg = b.dataset.v; $("#seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+$("#q").addEventListener("input", e => { q = e.target.value.trim(); render(); });
+$("#reset").onclick = () => { fRow = fCol = null; seg = "all"; q = ""; $("#q").value = ""; $("#seg").querySelectorAll("button").forEach((x,k) => x.classList.toggle("on", k===0)); render(); };
+$("#trayList").addEventListener("click", e => { const it = e.target.closest(".it"); if (!it) return; picked.delete([...picked][+it.dataset.x]); render(); });
+$("#clear").onclick = () => { picked.clear(); render(); };
+$("#copy").onclick = () => {
+  const txt = [...picked].map(c => `${c.id} — ${c.t}${c.chk ? " [용팀장 확인]" : ""}${c.old ? " (기존 편과 겹침)" : ""}`).join("\n");
+  const done = () => toast(`${picked.size}장 복사했어요`);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  function fallback() { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+};
+
+// 계산기
+$("#mChips").innerHTML = ROWS.map(([m],i) => `<button class="chip" data-m="${i}" style="--c:${MCOL[i]};--d:${deep(MCOL[i])}">${m}</button>`).join("");
+$("#fChips").innerHTML = FMT.map(([n],j) => `<button class="chip" data-f="${j}" style="--c:${FMT[j][3]};--d:${deep(FMT[j][3])}">${n}</button>`).join("");
+function setCalc(i,j) {
+  if (i !== undefined) selM = i; if (j !== undefined) selF = j;
+  document.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", +b.dataset.m === selM));
+  document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", +b.dataset.f === selF));
+  const r = $("#result");
+  r.style.setProperty("--a", selM !== null ? MCOL[selM] : "#eee");
+  r.style.setProperty("--b", selF !== null ? FMT[selF][3] : "#f5f5f5");
+  if (selM !== null && selF !== null) {
+    const c = CARDS.find(x => x.i === selM && x.j === selF);
+    $("#rEq").textContent = `${c.m} × ${c.f} =` + (c.old ? "  · 기존 편과 겹침" : "") + (c.chk ? "  · 용팀장 확인 필요" : "");
+    $("#rT").textContent = c.t;
+    $("#rPick").textContent = picked.has(c) ? "고른 카드 ✓" : "이 카드 고르기";
+  } else {
+    $("#rEq").textContent = selM !== null ? `${ROWS[selM][0]} × ?` : selF !== null ? `? × ${FMT[selF][0]}` : "소재와 포맷을 하나씩 고르세요";
+    $("#rT").textContent = "?";
+  }
+}
+document.querySelector(".calc").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  b.dataset.m !== undefined ? setCalc(+b.dataset.m, undefined) : setCalc(undefined, +b.dataset.f);
+});
+$("#rand").onclick = () => setCalc(Math.floor(Math.random()*ROWS.length), Math.floor(Math.random()*FMT.length));
+$("#rPick").onclick = () => { if (selM===null||selF===null) return; const c = CARDS.find(x => x.i===selM && x.j===selF); picked.has(c) ? picked.delete(c) : picked.add(c); setCalc(); render(); };
+$("#rFind").onclick = () => { if (selM===null||selF===null) return; const el = cardEl(CARDS.find(x => x.i===selM && x.j===selF)); el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
+
+// 벤치마킹 카드
+$("#bench").innerHTML = BENCH.map(([o,f,n,tag,k]) => `<div class="bc"><div class="o">${esc(o)}</div><span class="f" style="--c:${FMT[k][3]}">${esc(f)}</span><div class="n">${esc(n)} ${tag?`<span class="tag ${tag==="확인"?"chk":""}" style="background:#f3f0f6">${tag}</span>`:""}</div></div>`).join("");
+
+setCalc(0, 7);
+render();
+</script>
+</body>
+</html>
