@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[257] AI 용어 10개 + 스토어에서 쓰는 곳</title>
+<meta name="description" content="AI 용어 10개를 쉬운 말로. 토큰, MCP, 에이전트, 터미널부터 바이브 코딩까지 스토어에서 쓰는 곳과 붙여 넣을 문장">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+
+/* 화면용: 휴대폰 폭 대응 + 눌리는 복사 버튼 (인쇄는 기존 A5 그대로) */
+.head { padding:6mm 7mm 5mm; margin-bottom:4mm; }
+.page { word-break:keep-all; overflow-wrap:break-word; }
+.combo .t { gap:3mm; } .combo .t span { white-space:nowrap; }
+.ask { position:relative; }
+.ask button { font:800 6.8pt Pretendard,sans-serif; background:var(--o); color:#fff; border:0; border-radius:3pt; padding:2pt 8pt; cursor:pointer; float:right; margin:0 0 1mm 2mm; }
+.ask button:focus-visible, a:focus-visible { outline:2px solid var(--g); outline-offset:2px; }
+.ask .w { font-size:6.8pt; font-weight:800; color:var(--g); margin-bottom:1mm; }
+.ask .t { white-space:pre-line; overflow-wrap:anywhere; }
+.steps { margin:1mm 0 3mm; padding:0 0 0 5mm; } .steps li { margin:0 0 1.4mm; padding-left:1mm; } .steps li::marker { color:var(--o); font-weight:800; }
+table.kv { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; }
+table.kv th { background:var(--g); color:#fff; text-align:left; padding:1.6mm 2mm; }
+table.kv td { border-bottom:1px solid #e4e4e0; padding:1.7mm 2mm; vertical-align:top; line-height:1.5; overflow-wrap:anywhere; }
+table.kv td:first-child { font-weight:800; color:var(--g); width:30%; }
+.end .srcs { font-size:6.8pt; line-height:1.6; opacity:.85; margin-top:6mm; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.end .srcs a { overflow-wrap:anywhere; } .end .srcs li { margin-bottom:1mm; } .end .srcs ul { padding-left:4mm; margin:1mm 0; }
+@media print { .ask button { display:none; } }
+@media screen {
+  body { background:#e9e9e4; }
+  .page:not(.cover):not(.end) { background:#fff; }
+  .page { zoom:1.35; margin:0 auto 4mm; height:auto; min-height:209mm; padding-bottom:15mm; }
+  .end .fine { position:static; margin-top:8mm; }
+}
+@media screen and (max-width:760px) {
+  .page { zoom:1.28; width:auto; min-height:0; margin:0 0 3mm; padding:7mm 5mm 14mm; }
+  .head { padding:6mm 5mm 5mm; margin-bottom:5mm; }
+  .foot { left:5mm; right:5mm; bottom:4mm; }
+  .cover { padding:10mm 6mm 12mm; }
+  .cover h1 { font-size:21pt; margin:12mm 0 5mm; }
+  .cover .big { font-size:140pt; top:20mm; }
+  .cover .list, .cover .by { position:static; margin-top:8mm; }
+  .ask button { padding:4pt 11pt; font-size:7.6pt; }
+  .q .qa { font-size:7.4pt; padding:1mm 2mm; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+  table.pl td.p { white-space:normal; }
+}
+</style></head><body>
+<section class="page cover"><span class="chip">[257] AI 용어 10개 + 스토어에서 쓰는 곳</span><h1>이 말 알면<br>AI랑 대화가 됩니다<br><span>AI 용어 10개 +<br>스토어에서 쓰는 곳</span></h1><p class="lead">쉬운 뜻 한 줄, 쓰는 곳 한 줄,<br>바로 써 보는 문장까지.</p><div class="big">10</div><div class="list">· 한 장 요약표<br>· 토큰 · MCP · 에이전트 · 터미널 · 컨텍스트<br>· 깃허브 · 커밋 · 스킬 · API 키 · 바이브 코딩<br>· 열 개를 이어서 이해하기 · 오늘 해 보기</div><div class="by"><b>용감한 용팀장</b></div></section>
+
+<section class="page"><div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>용어 10개</h2><div class="d">영상 「AI 쓰면 꼭 나오는 말 10개」의 정리본</div></div><table class="kv"><tr><th>용어</th><th>한 줄 뜻</th><th>스토어에서 쓰는 곳</th></tr><tr><td>1 토큰</td><td>AI가 글을 쓰는 단위</td><td>상세페이지 이미지 줄여 넣기</td></tr><tr><td>2 MCP</td><td>AI에 프로그램을 꽂는 USB</td><td>클로드에 드라이브, 크롬 연결</td></tr><tr><td>3 에이전트</td><td>손발이 달린 AI</td><td>옵션 정리까지 직접</td></tr><tr><td>4 터미널</td><td>컴퓨터랑 글자로 대화하는 창</td><td>AI 도구 설치 한 줄</td></tr><tr><td>5 컨텍스트</td><td>한 번에 기억하는 분량</td><td>상품마다 새 대화</td></tr><tr><td>6 깃허브</td><td>코드용 웹하드</td><td>무료 AI 도구 내려받기</td></tr><tr><td>7 커밋</td><td>게임의 세이브 포인트</td><td>상품 파일 되돌리기</td></tr><tr><td>8 스킬</td><td>일하는 방법 설명서</td><td>상품명 짓는 법 저장</td></tr><tr><td>9 API 키</td><td>AI 비밀 열쇠</td><td>프로그램에 AI 붙이기</td></tr><tr><td>10 바이브 코딩</td><td>말로 프로그램 만들기</td><td>배송비 계산기</td></tr></table><p class="lead2">다음 쪽부터 하나씩 <b>쉬운 뜻, 스토어에서 쓰는 곳, 바로 써 보는 문장</b>을 적었어요.</p><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TERM 1 · 2</div><h2>토큰과<br>MCP</h2><div class="d">AI가 쓰는 양, AI에 꽂는 통로</div></div><div class="combo"><div class="t"><b>1. 토큰 (Token)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">AI가 글을 쓰는 단위</div><div class="s">글자, 단어 조각마다 토큰으로 세요. 이미지도 토큰을 써요. 클로드는 가로세로 28픽셀짜리 조각 하나를 토큰 하나로 세서, 1000×1000 사진 한 장이 1,296토큰이에요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 상세페이지처럼 긴 이미지를 통째로 넣으면 빨리 닳아요. 필요한 부분만 잘라 넣으세요.</p><div class="ask"><button type="button" aria-label="클로드에 (자른 이미지와 같이) 문장 복사">복사</button><div class="w">클로드에 (자른 이미지와 같이)</div><div class="t">상세페이지에서 상품 정보가 있는 부분만 잘라서 올렸어. 이 이미지에서 확인되는 소재, 크기, 구성품만 글로 정리해 줘. 다음부터는 이미지 대신 이 글을 보고 일할 거야.</div></div><div class="combo"><div class="t"><b>2. MCP (Model Context Protocol)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">AI에 프로그램을 꽂는 USB 연결 통로</div><div class="s">공식 문서도 "AI용 USB-C 단자"라고 설명해요. 한 번 꽂아 두면 클로드가 그 프로그램을 직접 열어 봐요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 클로드 앱 Settings → Connectors에서 구글 드라이브 같은 프로그램을 연결해요. 크롬 확장을 켜면 사이트도 직접 열어요.</p><div class="ask"><button type="button" aria-label="드라이브를 연결한 다음, 클로드에 문장 복사">복사</button><div class="w">드라이브를 연결한 다음, 클로드에</div><div class="t">구글 드라이브에서 &#x27;[상품 목록 파일 이름]&#x27;을 찾아서 열어 줘. 가격이 비어 있는 상품만 표로 뽑아 줘. 파일은 고치지 마.</div></div><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TERM 3 · 4</div><h2>에이전트와<br>터미널</h2><div class="d">직접 일하는 AI, 글자로 시키는 창</div></div><div class="combo"><div class="t"><b>3. 에이전트 (Agent)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">손발이 달린 AI</div><div class="s">파일을 열고 고치고 저장하는 일까지 해요. 클로드 코드와 코워크가 여기에 들어가요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 내 스토어 상품의 옵션 정리까지 직접 해 줘요.</p><div class="ask"><button type="button" aria-label="클로드 코드에 문장 복사">복사</button><div class="w">클로드 코드에</div><div class="t">options.xlsx에서 사이즈표, 보증금, 배송비, 부속품 단독 줄은 빼고, 옵션명은 25자 안쪽 한국어로 바꿔 줘. 원본은 두고 새 파일로 저장해 줘.</div></div><div class="combo"><div class="t"><b>4. 터미널 (Terminal)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">컴퓨터랑 글자로 대화하는 창</div><div class="s">버튼 대신 명령어 한 줄을 붙여 넣고 엔터를 눌러요. 맥은 Terminal, 윈도우는 PowerShell을 찾아 열어요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · AI 도구를 설치할 때 써요. 아래는 클로드 코드 공식 설치 명령이에요.</p><div class="ask"><button type="button" aria-label="맥 터미널에 문장 복사">복사</button><div class="w">맥 터미널에</div><div class="t">curl -fsSL https://claude.ai/install.sh | bash</div></div><div class="ask"><button type="button" aria-label="윈도우 PowerShell에 문장 복사">복사</button><div class="w">윈도우 PowerShell에</div><div class="t">irm https://claude.ai/install.ps1 | iex</div></div><p><b>모르는 사람이 준 명령어는 붙여 넣지 마세요.</b></p><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TERM 5 · 6</div><h2>컨텍스트와<br>깃허브</h2><div class="d">AI의 기억 분량, 무료 도구 창고</div></div><div class="combo"><div class="t"><b>5. 컨텍스트 (Context)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">AI가 한 번에 기억하는 분량</div><div class="s">대화, 올린 파일, 이미지가 전부 이 안에 들어가요. 넘치면 앞에서 한 말을 잊고 멍청한 대답이 돌아와요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 상품이 바뀌면 새 대화를 열어요. 계속 지켜야 할 규칙은 대화가 아니라 파일에 적어 둬요.</p><div class="ask"><button type="button" aria-label="대화가 길어졌을 때 문장 복사">복사</button><div class="w">대화가 길어졌을 때</div><div class="t">지금까지 정한 규칙과 끝낸 일, 남은 일을 새 대화에 붙여 넣을 수 있게 10줄 안쪽으로 정리해 줘. 상품명 규칙은 빠뜨리지 마.</div></div><p>클로드 코드에서는 <b>/context</b>로 얼마나 찼는지 보고, <b>/clear</b>로 새로 시작해요.</p><div class="combo"><div class="t"><b>6. 깃허브 (GitHub)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">코드용 웹하드</div><div class="s">개발자들이 만든 프로그램을 올려 두고 나누는 사이트예요. 무료로 공개된 AI 도구도 여기에 많아요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 초록색 Code 버튼 → ZIP 다운로드로 받아요. 받기 전에 먼저 물어보세요.</p><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">이 깃허브 주소가 어떤 도구인지 쉬운 말로 알려 줘: [주소]
+- 뭘 해 주는지, 무료인지, 최근에 업데이트됐는지
+- 내 컴퓨터에서 어떤 파일과 권한을 쓰는지
+- 스마트스토어 하는 사람한테 쓸 데가 있는지</div></div><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TERM 7 · 8</div><h2>커밋과<br>스킬</h2><div class="d">되돌리는 지점, 일하는 방법 설명서</div></div><div class="combo"><div class="t"><b>7. 커밋 (Commit)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">게임으로 치면 세이브 포인트</div><div class="s">잘못 고쳐도 커밋했던 지점으로 되돌릴 수 있어요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 상품 파일을 고치기 전에 저장해 두세요.</p><div class="ask"><button type="button" aria-label="클로드 코드에 (고치기 전) 문장 복사">복사</button><div class="w">클로드 코드에 (고치기 전)</div><div class="t">지금 상태를 &#x27;상품명 고치기 전&#x27;이라는 이름으로 커밋해 줘. 비밀번호나 API 키가 든 파일은 빼고 알려 줘.</div></div><div class="ask"><button type="button" aria-label="마음에 안 들 때 문장 복사">복사</button><div class="w">마음에 안 들 때</div><div class="t">&#x27;상품명 고치기 전&#x27;으로 되돌려 줘. 사라지는 내용을 먼저 보여 줘.</div></div><div class="combo"><div class="t"><b>8. 스킬 (Skill)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">일하는 방법 설명서</div><div class="s">한 번 만들어 두면 매번 같은 설명을 안 해도 돼요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 상품명 짓는 법을 넣어 두면 늘 동일한 기준으로 지어요.</p><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">&#x27;상품명 짓기&#x27; 스킬을 만들어 줘.
+- 사진에서 확인된 정보만, 키워드 2개는 맨 앞에, 브랜드 이름은 빼기
+내가 &quot;상품명 지어 줘&quot;라고 하면 이 스킬을 써 줘.</div></div><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TERM 9 · 10</div><h2>API 키와<br>바이브 코딩</h2><div class="d">비밀 열쇠, 말로 만드는 프로그램</div></div><div class="combo"><div class="t"><b>9. API 키 (API Key)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">AI 비밀 열쇠</div><div class="s">내 프로그램이 AI를 쓸 때 보여 주는 열쇠예요. 남이 쓰면 내 돈이 나갈 수 있어요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 직접 만든 프로그램에 AI를 붙일 때 써요. 채팅만 하면 필요 없어요.</p><div class="box"><span class="tag">키 지키는 법</span><br>· 카톡, 단톡방, 화면 캡처, 깃허브에 올리지 않기<br>· 자동 충전 한도는 낮게, 새어 나갔으면 끄고 새로 만들기</div><div class="combo"><div class="t"><b>10. 바이브 코딩 (Vibe Coding)</b></div><div class="s" style="font-size:8.6pt;color:var(--ink);font-weight:700">말로 프로그램 만들기</div><div class="s">원하는 걸 말하면 AI가 코드를 써요.</div></div><p style="margin:0 0 2mm"><b class="o">스토어에서 쓰는 곳</b> · 배송비 계산기도 만들어요. 대괄호 안을 내 숫자로 바꾸세요.</p><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">휴대폰에서도 보이는 배송비 계산기를 만들어 줘.
+- 넣는 칸: 무게(kg), 지역
+- 계산: 기본 [3,000]원, [2]kg 넘으면 1kg마다 [1,000]원 추가, 제주 [3,000]원 추가, 도서산간 [5,000]원 추가
+- 결과: 총 배송비와 계산 과정. 무게가 비었거나 0보다 작으면 안내 문구
+2kg 제주를 계산해서 보여 줘.</div></div><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">IN ONE LINE</div><h2>한 번에 이어서<br>이해하기</h2><div class="d">열 개가 이렇게 만납니다</div></div><p class="lead2">상품 100개의 상품명을 고친다고 해 볼게요.</p><ol class="steps"><li><b>터미널</b>에 한 줄 붙여 넣어 클로드 코드를 설치해요</li><li>클로드 코드는 파일을 직접 고치는 <b>에이전트</b>예요</li><li><b>MCP</b>로 상품 목록이 있는 드라이브를 연결해요</li><li><b>스킬</b>에 상품명 짓는 법을 넣어 둬요</li><li>고치기 전에 <b>커밋</b>으로 저장해 둬요</li><li>100개를 한 번에 넣으면 <b>컨텍스트</b>가 차니까 20개씩 나눠요</li><li>사진은 필요한 것만 넣어 <b>토큰</b>을 아껴요</li><li>쓸 만한 무료 도구는 <b>깃허브</b>에서 찾아요</li><li>계산기 같은 작은 도구는 <b>바이브 코딩</b>으로 만들고, 거기에 AI를 붙일 때만 <b>API 키</b>를 써요</li></ol><h3><span class="num">?</span>자주 헷갈리는 것</h3><table class="kv"><tr><th>이 둘</th><th>다른 점</th></tr><tr><td>토큰과 컨텍스트</td><td>토큰은 세는 단위, 컨텍스트는 한 번에 담을 수 있는 양</td></tr><tr><td>스킬과 MCP</td><td>스킬은 일하는 방법, MCP는 프로그램에 연결하는 통로</td></tr><tr><td>깃허브와 커밋</td><td>깃허브는 올려 두는 곳, 커밋은 저장한 지점</td></tr><tr><td>요금제와 API 키</td><td>앱 구독료와 API 사용료는 따로 나가요</td></tr></table><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">CHECKLIST</div><h2>오늘 하나씩<br>해 보기</h2><div class="d">전부 할 필요 없어요. 위에서부터 하나씩</div></div><div class="check"><div class="sq"></div><div><b>상세페이지 이미지를 잘라서 넣어 봤다</b>토큰</div></div><div class="check"><div class="sq"></div><div><b>상품이 바뀔 때 새 대화를 열었다</b>컨텍스트</div></div><div class="check"><div class="sq"></div><div><b>상품명 짓는 법을 스킬로 만들었다</b>스킬</div></div><div class="check"><div class="sq"></div><div><b>Connectors에서 프로그램 하나를 연결했다</b>MCP</div></div><div class="check"><div class="sq"></div><div><b>고치기 전에 커밋해 달라고 해 봤다</b>커밋</div></div><div class="check"><div class="sq"></div><div><b>배송비 계산기를 말로 만들어 봤다</b>바이브 코딩</div></div><div class="check"><div class="sq"></div><div><b>API 키를 메신저나 캡처로 보낸 적이 없는지 봤다</b>있으면 그 키는 끄고 새로 만들기</div></div><div class="foot">[257] AI 용어 10개 + 스토어에서 쓰는 곳 · 용감한 용팀장</div></section>
+
+<section class="page end"><h2>용어를 알면<br>시키는 말이 늘어납니다.</h2><p style="opacity:.85">열 개를 외우지 않아도 돼요. 모르는 말이 나올 때 요약표만 다시 열어 보세요.</p><p style="margin-top:6mm"><b>용팀장 단톡방</b> · 여기 없는 용어가 나오면 여기서 물어보세요</p><div class="srcs"><b>출처 (2026-12-22 확인)</b><ul><li>토큰, 컨텍스트, MCP 뜻: <a href="https://platform.claude.com/docs/en/about-claude/glossary">https://platform.claude.com/docs/en/about-claude/glossary</a></li><li>이미지 토큰 계산: <a href="https://platform.claude.com/docs/en/build-with-claude/vision">https://platform.claude.com/docs/en/build-with-claude/vision</a></li><li>MCP 소개: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">https://modelcontextprotocol.io/docs/getting-started/intro</a></li><li>클로드 코드 설치 명령: <a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></li><li>클로드 코드 용어: <a href="https://code.claude.com/docs/en/glossary">https://code.claude.com/docs/en/glossary</a></li><li>깃허브란: <a href="https://docs.github.com/ko/get-started/start-your-journey/about-github-and-git">https://docs.github.com/ko/get-started/start-your-journey/about-github-and-git</a></li><li>커밋: <a href="https://docs.github.com/ko/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/about-commits">https://docs.github.com/ko/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/about-commits</a></li><li>스킬이란: <a href="https://support.claude.com/en/articles/12512176-what-are-skills">https://support.claude.com/en/articles/12512176-what-are-skills</a></li><li>API 키 지키는 법: <a href="https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure">https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure</a></li></ul>메뉴 이름과 요금제 조건은 바뀔 수 있어요.</div><div class="fine">[257] 이 자료는 영상 댓글로 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div></section>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('.t'),s=t.innerText;
+  function done(ok){b.textContent=ok?'복사됨':'길게 눌러 복사';setTimeout(function(){b.textContent='복사'},1800)}
+  function old(){var r=document.createRange();r.selectNodeContents(t);var g=getSelection();g.removeAllRanges();g.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(function(){done(true)},old);else old();
+})});
+</script>
+</body></html>
