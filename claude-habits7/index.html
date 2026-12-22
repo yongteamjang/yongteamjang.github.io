@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[242] 클로드 습관 7가지 지시문</title>
+<meta name="description" content="클로드 매일 쓰는 사람들의 습관 7가지. 일 나눠 맡기기부터 고친 내용 기억까지, 그대로 붙여 넣는 지시문">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+
+/* 화면용: 휴대폰 폭 대응 + 눌리는 복사 버튼 (인쇄는 기존 A5 그대로) */
+.head { padding:6mm 7mm 5mm; margin-bottom:4mm; }
+.page { word-break:keep-all; overflow-wrap:break-word; }
+.combo .t { gap:3mm; } .combo .t span { white-space:nowrap; }
+.ask { position:relative; }
+.ask button { font:800 6.8pt Pretendard,sans-serif; background:var(--o); color:#fff; border:0; border-radius:3pt; padding:2pt 8pt; cursor:pointer; float:right; margin:0 0 1mm 2mm; }
+.ask button:focus-visible, a:focus-visible { outline:2px solid var(--g); outline-offset:2px; }
+.ask .w { font-size:6.8pt; font-weight:800; color:var(--g); margin-bottom:1mm; }
+.ask .t { white-space:pre-line; overflow-wrap:anywhere; }
+.steps { margin:1mm 0 3mm; padding:0 0 0 5mm; } .steps li { margin:0 0 1.4mm; padding-left:1mm; } .steps li::marker { color:var(--o); font-weight:800; }
+table.kv { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; }
+table.kv th { background:var(--g); color:#fff; text-align:left; padding:1.6mm 2mm; }
+table.kv td { border-bottom:1px solid #e4e4e0; padding:1.7mm 2mm; vertical-align:top; line-height:1.5; overflow-wrap:anywhere; }
+table.kv td:first-child { font-weight:800; color:var(--g); width:30%; }
+.end .srcs { font-size:6.8pt; line-height:1.6; opacity:.85; margin-top:6mm; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.end .srcs a { overflow-wrap:anywhere; } .end .srcs li { margin-bottom:1mm; } .end .srcs ul { padding-left:4mm; margin:1mm 0; }
+@media print { .ask button { display:none; } }
+@media screen {
+  body { background:#e9e9e4; }
+  .page:not(.cover):not(.end) { background:#fff; }
+  .page { zoom:1.35; margin:0 auto 4mm; height:auto; min-height:209mm; padding-bottom:15mm; }
+  .end .fine { position:static; margin-top:8mm; }
+}
+@media screen and (max-width:760px) {
+  .page { zoom:1.28; width:auto; min-height:0; margin:0 0 3mm; padding:7mm 5mm 14mm; }
+  .head { padding:6mm 5mm 5mm; margin-bottom:5mm; }
+  .foot { left:5mm; right:5mm; bottom:4mm; }
+  .cover { padding:10mm 6mm 12mm; }
+  .cover h1 { font-size:21pt; margin:12mm 0 5mm; }
+  .cover .big { font-size:140pt; top:20mm; }
+  .cover .list, .cover .by { position:static; margin-top:8mm; }
+  .ask button { padding:4pt 11pt; font-size:7.6pt; }
+  .q .qa { font-size:7.4pt; padding:1mm 2mm; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+  table.pl td.p { white-space:normal; }
+}
+</style></head><body>
+<section class="page cover"><span class="chip">[242] 클로드 습관 7가지 지시문</span><h1>클로드 매일 쓰는<br>사람들의<br><span>습관 7가지 지시문</span></h1><p class="lead">습관마다 클로드에 그대로<br>붙여 넣는 문장을 적었어요.</p><div class="big">7</div><div class="list">· 한 장 요약 · 먼저 준비할 폴더<br>· ① 일 나누기 ② 창 두 개 ③ 절대 ④ 두 AI로 검토<br>· ⑤ 폴더 먼저 ⑥ 2차 검수 ⑦ 기억에 쌓기<br>· 막힐 때 · 점검표</div><div class="by"><b>용감한 용팀장</b></div></section>
+
+<section class="page"><div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>습관 7가지</h2><div class="d">영상 「클로드 매일 쓰는 사람 특징 7가지」의 정리본</div></div><table class="kv"><tr><th>습관</th><th>하는 일</th></tr><tr><td>1 일 나눠 맡기기</td><td>상품명, 옵션, 썸네일, 태그를 에이전트마다 하나씩</td></tr><tr><td>2 창 두 개</td><td>한쪽이 상품명을 다 지으면 다른 쪽이 옵션 정리</td></tr><tr><td>3 '절대'로 못 박기</td><td>모양이랑 색깔은 절대 바꾸지 마</td></tr><tr><td>4 두 AI로 검토</td><td>GPT가 쓴 문구에서 근거 없는 문장을 표로</td></tr><tr><td>5 폴더부터 준비</td><td>가게 소개, 예전 답변, 이번 주 문의</td></tr><tr><td>6 2차 검수</td><td>원본 사진이랑 찾아온 상품을 한 번 더 비교</td></tr><tr><td>7 고친 내용 기억</td><td>내가 고친 답변을 다음 답변에 쓰기</td></tr></table><p class="lead2">처음이면 <b>5번 폴더</b>부터 만드세요. 나머지 지시문이 이 폴더 안의 파일을 보고 일합니다.</p><p class="lead2">지시문의 <b>[대괄호]</b> 안은 내 가게에 맞게 바꿔서 쓰세요.</p><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">READY</div><h2>먼저 준비할 것<br>앱 1개 + 폴더 1개</h2><div class="d">처음 한 번만 하면 됩니다</div></div><table class="kv"><tr><td>클로드 데스크톱 앱</td><td>유료 요금제(Pro 이상). 앱 안의 <b>Code</b> 탭을 써요</td></tr><tr><td>작업 폴더</td><td>컴퓨터에 새 폴더 하나. 이름은 <b>my-store</b>처럼 짧게</td></tr></table><ol class="steps"><li>Code 탭에서 <b>+ New</b>를 눌러 새 세션을 열어요</li><li>프롬프트 칸 옆 <b>폴더 선택</b>에서 my-store를 골라요</li><li>아래 문장을 붙여 넣어요</li></ol><div class="ask"><button type="button" aria-label="클로드 Code 탭에 문장 복사">복사</button><div class="w">클로드 Code 탭에</div><div class="t">이 폴더를 내 온라인 가게 작업 폴더로 만들어 줘.
+- shop: 가게 소개, 예전에 쓴 답변, 이번 주 문의를 넣을 폴더
+- products: 상품마다 폴더 하나. 원본 사진과 상품 정보를 넣을 곳
+- work: 네가 만든 결과를 저장할 곳
+- CLAUDE.md: 앞으로 정하는 규칙을 적을 파일
+폴더와 빈 파일만 만들고, 예시 상품은 넣지 마.</div></div><h3><span class="num">?</span>CLAUDE.md가 뭐예요</h3><p class="lead2">클로드가 <b>새로 시작할 때마다 먼저 읽는 규칙 파일</b>이에요. 매번 말하던 걸 여기에 한 번 적어 두면 됩니다.</p><div class="warn"><b>채팅만 쓰는 분은</b> 3, 4번 지시문을 그대로 쓰시면 돼요. 5번은 채팅의 <b>Projects</b>에 파일을 올려 두는 방법으로 대신할 수 있어요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 1</div><h2>한 명한테<br>다 시키지 않기</h2><div class="d">상품명, 옵션, 썸네일, 태그를 따로</div></div><p class="lead2">한 대화에 전부 시키면 앞에서 한 일이 뒤에 섞여요. 에이전트는 <b>각자 자기 대화창과 자기 지침</b>을 따로 가집니다. 그래서 한 명이 한 가지만 봅니다.</p><div class="ask"><button type="button" aria-label="클로드 Code 탭에 (처음 한 번) 문장 복사">복사</button><div class="w">클로드 Code 탭에 (처음 한 번)</div><div class="t">이 폴더의 .claude/agents/ 에 에이전트 네 명을 만들어 줘. 한 명은 한 가지 일만 해.
+1. name-maker: 상품명. 사진과 상품 정보에서 확인된 내용만 쓰고, 핵심 키워드 2개를 맨 앞에 둔다.
+2. option-cleaner: 옵션. 사이즈표, 보증금, 배송비 줄은 빼고 옵션명은 25자 이내 한국어로 바꾼다.
+3. thumb-planner: 썸네일. 원본 사진에서 바꿀 점과 그대로 둘 점을 나눠 적는다.
+4. tag-picker: 태그. 내가 준 태그 목록 안에서만 고른다.
+넷 다 원본 파일은 고치지 않고, 결과는 work 폴더에 상품별로 저장한다.
+만든 다음 네 명의 역할을 표로 보여 줘.</div></div><div class="ask"><button type="button" aria-label="상품이 생길 때마다 문장 복사">복사</button><div class="w">상품이 생길 때마다</div><div class="t">products/[상품 폴더]를 name-maker, option-cleaner, thumb-planner, tag-picker 에이전트에게 각각 맡겨 줘.
+네 명이 다 끝나면 결과를 표 하나로 모아 줘.</div></div><div class="warn"><b>처음엔 한 명만 만들어도 됩니다.</b> 여러 명이 같이 일하면 사용량도 그만큼 빨리 닳아요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 2</div><h2>창을<br>두 개 열어 놓기</h2><div class="d">한쪽이 끝나면 다른 쪽이 받아서</div></div><h3><span class="num">1</span>창 두 개 나란히 놓기</h3><ol class="steps"><li><b>+ New</b>로 세션을 두 개 만들고, 둘 다 my-store 폴더를 골라요 (맥 <b>Cmd+N</b>, 윈도우 <b>Ctrl+N</b>)</li><li>왼쪽 목록에서 두 번째 세션을 <b>Option 누른 채 클릭</b> (윈도우는 <b>Alt</b>)</li><li>한 화면에 창 두 개가 나란히 보여요</li></ol><p class="lead2">두 창은 서로의 대화를 모릅니다. 그래서 <b>파일 하나</b>를 사이에 두고 넘겨받게 해요.</p><div class="ask"><button type="button" aria-label="창 1에 (상품명) 문장 복사">복사</button><div class="w">창 1에 (상품명)</div><div class="t">products 폴더의 상품을 하나씩 보고 상품명을 지어 줘.
+하나 끝날 때마다 work/names.csv에 상품 폴더 이름, 상품명, 상태를 한 줄씩 적어 줘. 상태는 &#x27;상품명 완료&#x27;로.</div></div><div class="ask"><button type="button" aria-label="창 2에 (옵션 정리) 문장 복사">복사</button><div class="w">창 2에 (옵션 정리)</div><div class="t">work/names.csv에서 상태가 &#x27;상품명 완료&#x27;인 상품만 골라 옵션을 정리해 줘.
+- 상품명은 바꾸지 마.
+- 결과는 work/options.csv에 저장해 줘. names.csv는 읽기만 해.
+- options.csv에 이미 있는 상품은 건너뛰어.
+다 하면 몇 개 했고 몇 개 남았는지 알려 줘.</div></div><div class="warn"><b>한 파일을 두 창이 같이 고치면 내용이 덮일 수 있어요.</b> 그래서 창마다 저장하는 파일을 다르게 했어요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 3</div><h2>꼭 지킬 건<br>'절대'로 못 박기</h2><div class="d">바꿀 것과 바꾸면 안 되는 것을 나눠서</div></div><p class="lead2">"예쁘게 만들어 줘"라고만 하면 상품 색까지 바뀌어서 나올 때가 있어요. 손님이 받는 상품이랑 사진이 달라지는 거죠.</p><div class="ask"><button type="button" aria-label="상품 사진 만드는 AI에 (원본 사진과 같이) 문장 복사">복사</button><div class="w">상품 사진 만드는 AI에 (원본 사진과 같이)</div><div class="t">올린 사진의 상품으로 대표 사진을 만들어 줘.
+상품 모양이랑 색깔은 절대 바꾸지 마.
+상품에 없는 글자, 로고, 부속품은 절대 넣지 마.
+바꿔도 되는 것: 배경, 조명, 그림자.
+이유: 손님이 받는 상품이랑 사진이 다르면 반품이 들어와.</div></div><h3><span class="num">3</span>'절대' 줄을 쓰는 틀</h3><table class="kv"><tr><td>절대 안 되는 것</td><td>2~3개만. 모양, 색깔, 가격처럼 틀리면 문제가 되는 것</td></tr><tr><td>바꿔도 되는 것</td><td>배경, 말투처럼 맡겨도 되는 것</td></tr><tr><td>이유 한 줄</td><td>이유를 같이 적으면 클로드가 뜻을 더 잘 알아들어요</td></tr></table><div class="ask"><button type="button" aria-label="매번 지킬 규칙은 Code 탭에 문장 복사">복사</button><div class="w">매번 지킬 규칙은 Code 탭에</div><div class="t">CLAUDE.md에 &#x27;절대 하지 말 것&#x27; 칸을 만들고 이 세 줄을 넣어 줘.
+- products 폴더의 원본 사진과 파일은 절대 고치거나 지우지 마.
+- 상품 정보에 없는 기능은 절대 쓰지 마.
+- 가격은 절대 바꾸지 마.</div></div><div class="warn"><b>'절대'라고 써도 가끔 어길 때가 있어요.</b> 원본 사진은 다른 곳에 한 벌 더 복사해 두세요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 4</div><h2>한 AI 말만<br>믿지 않기</h2><div class="d">GPT가 쓴 문구를 클로드한테</div></div><p class="lead2">쓴 AI한테 "맞아?"라고 물으면 자기 글을 그대로 두는 경우가 많아요. <b>다른 AI한테 원본 정보랑 같이</b> 보여 주세요.</p><ol class="steps"><li>GPT가 쓴 상세 문구를 복사해요</li><li>클로드에 새 대화를 열고 <b>상품 원본 정보</b>를 같이 붙여요</li><li>아래 문장을 보내요</li></ol><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">아래 상세 문구에서 근거 없는 문장만 골라서 표로 보여 줘.
+표 칸: 문장 / 원본 정보에 있는 근거 / 없으면 &#x27;근거 없음&#x27; / 고친 문장
+- 근거는 원본 정보에 있는 글을 그대로 옮겨 적어.
+- 원본 정보에 없으면 짐작하지 말고 &#x27;근거 없음&#x27;이라고 적어.
+- 문제없는 문장은 표에 넣지 마.
+
+[상품 원본 정보]
+여기에 붙여 넣기
+
+[GPT가 쓴 상세 문구]
+여기에 붙여 넣기</div></div><h3><span class="num">!</span>이런 문장이 자주 걸려요</h3><table class="kv"><tr><th>설명용 예시</th><th>걸리는 이유</th></tr><tr><td>"국내 1위"</td><td>순위 자료가 원본에 없음</td></tr><tr><td>"완벽 방수"</td><td>원본엔 생활방수라고만 있음</td></tr></table><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 5</div><h2>질문 다듬기 전에<br>폴더부터 만들기</h2><div class="d">가게 소개, 예전 답변, 이번 주 문의</div></div><p class="lead2">질문을 아무리 잘 써도 클로드는 내 가게를 몰라요. <b>파일 세 개</b>만 넣어 두면 답변이 내 가게 이야기로 나옵니다.</p><table class="kv"><tr><th>shop 폴더에</th><th>넣을 내용</th></tr><tr><td>가게 소개.txt</td><td>뭘 파는지, 배송 기간, 교환과 반품 기준</td></tr><tr><td>예전에 쓴 답변.txt</td><td>내가 직접 쓴 답변 중 마음에 드는 것 10개쯤</td></tr><tr><td>이번 주 문의.txt</td><td>아직 답 안 한 문의</td></tr></table><div class="ask"><button type="button" aria-label="가게 소개가 없으면 문장 복사">복사</button><div class="w">가게 소개가 없으면</div><div class="t">shop/가게 소개.txt를 같이 만들자.
+나한테 한 번에 하나씩 질문해 줘. 파는 상품, 배송 기간, 교환과 반품 기준, 말투를 물어봐.
+내가 답한 내용만 적고, 모르는 칸은 비워 둬.</div></div><div class="ask"><button type="button" aria-label="파일 세 개를 넣은 다음 문장 복사">복사</button><div class="w">파일 세 개를 넣은 다음</div><div class="t">shop 폴더의 파일 세 개를 먼저 읽어 줘.
+&#x27;이번 주 문의.txt&#x27;의 문의마다 답변을 써 줘.
+- 말투는 &#x27;예전에 쓴 답변.txt&#x27;를 따라 해.
+- 배송과 반품 내용은 &#x27;가게 소개.txt&#x27;에 있는 것만 써.
+- 파일에 없는 내용이면 답을 짓지 말고 &#x27;확인 필요&#x27;라고 적어.
+결과는 work/답변.txt에 저장해 줘.</div></div><div class="warn"><b>손님 이름, 전화번호, 주소는 지우고 넣으세요.</b> 답변을 쓰는 데 필요 없는 정보예요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 6</div><h2>다 했다는 보고만<br>믿지 않기</h2><div class="d">2차 검수 에이전트가 한 번 더 비교</div></div><p class="lead2">일한 에이전트 말고 <b>검수만 하는 에이전트</b>를 따로 둬요. 원본 사진이랑 찾아온 상품을 나란히 놓고 다른 점을 찾게 합니다.</p><div class="ask"><button type="button" aria-label="클로드 Code 탭에 (처음 한 번) 문장 복사">복사</button><div class="w">클로드 Code 탭에 (처음 한 번)</div><div class="t">.claude/agents/ 에 second-checker 에이전트를 만들어 줘.
+- 하는 일: 원본 사진과 찾아온 상품 사진을 직접 열어서 비교한다.
+- 보는 것: 모양, 색깔, 무늬, 버튼과 구멍 위치, 구성품 개수.
+- 결과: 같음 / 다름 / 확인 불가 중 하나와 이유 한 줄.
+- 사진이 흐리거나 가려져 있으면 &#x27;같음&#x27;이라고 하지 말고 &#x27;확인 불가&#x27;로 적는다.
+- 파일을 고치지 못하게 읽는 도구만 준다.</div></div><div class="ask"><button type="button" aria-label="찾기가 끝날 때마다 문장 복사">복사</button><div class="w">찾기가 끝날 때마다</div><div class="t">방금 &#x27;다 했다&#x27;고 한 상품들을 second-checker 에이전트에게 맡겨 줘.
+앞에서 한 설명은 넘기지 말고, 원본 사진 위치와 찾아온 상품 사진 위치만 알려 줘.
+&#x27;다름&#x27;과 &#x27;확인 불가&#x27;만 표로 보여 줘.</div></div><h3><span class="num">?</span>왜 읽는 도구만 주나요</h3><p class="lead2">검수하면서 결과까지 고쳐 버리면 뭐가 틀렸었는지 안 남아요. 도구를 <b>Read, Grep, Glob</b>으로 묶으면 보고만 합니다.</p><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">HABIT 7</div><h2>고친 내용은<br>기억에 쌓기</h2><div class="d">쓸수록 내 답변이랑 닮아가게</div></div><p class="lead2">클로드가 쓴 답변을 내가 고쳤다면, <b>고친 답변을 다시 보여 주세요.</b> 달라진 점을 규칙으로 남겨 두는 거예요.</p><div class="ask"><button type="button" aria-label="답변을 고친 다음 Code 탭에 문장 복사">복사</button><div class="w">답변을 고친 다음 Code 탭에</div><div class="t">내가 답변을 이렇게 고쳤어.
+
+[네가 쓴 답변] 여기에 붙여 넣기
+[내가 고친 답변] 여기에 붙여 넣기
+
+두 개를 비교해서 다음에도 쓸 규칙만 세 줄 안쪽으로 뽑아 줘.
+이번 손님한테만 맞는 내용은 빼.
+내가 좋다고 하면 CLAUDE.md의 &#x27;답변 규칙&#x27; 칸에 넣어 줘.</div></div><table class="kv"><tr><th>남는 곳</th><th>무엇이 들어가나</th></tr><tr><td>규칙 파일</td><td>CLAUDE.md. "CLAUDE.md에 넣어 줘"라고 말하면 적어요</td></tr><tr><td>자동 메모리</td><td>"기억해 줘"라고 말하면 클로드가 따로 적는 메모</td></tr><tr><td>고치는 곳</td><td>세션 정보의 <b>Environment</b> 카드 → <b>Instructions</b>(규칙), <b>Memory</b>(메모)</td></tr></table><div class="ask"><button type="button" aria-label="한 달에 한 번 문장 복사">복사</button><div class="w">한 달에 한 번</div><div class="t">CLAUDE.md를 읽고 겹치는 규칙, 서로 반대인 규칙, 이제 안 쓰는 규칙을 표로 보여 줘.
+내가 고르면 그것만 정리해 줘.</div></div><div class="warn"><b>CLAUDE.md는 200줄 아래로.</b> 길어질수록 규칙을 덜 지켜요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TROUBLE</div><h2>막힐 때<br>이렇게 하세요</h2><div class="d">증상별로 찾아보세요</div></div><div class="qa2"><b>만든 에이전트를 못 찾아요</b>my-store 폴더로 연 세션인지 먼저 보세요. 맞는데도 못 찾으면 앱을 껐다 켜세요.</div><div class="qa2"><b>에이전트한테 안 맡기고 혼자 해요</b>문장에 에이전트 이름을 그대로 적으세요. "name-maker 에이전트로 해 줘"처럼요. <b>@</b>를 눌러 목록에서 고르면 그 에이전트가 맡습니다.</div><div class="qa2"><b>CLAUDE.md에 적은 규칙을 안 지켜요</b>짧고 분명하게 바꾸세요. "깔끔하게"보다 "옵션명 25자 이내"가 잘 지켜져요. 세션 정보의 <b>Environment</b> 카드에서 <b>Instructions</b>를 누르면 적힌 규칙이 보여요.</div><div class="qa2"><b>근거 없는 문장이 너무 많이 나와요</b>원본 정보를 덜 붙인 경우가 많아요. 소재, 크기, 구성품까지 넣고 다시 시키세요.</div><div class="qa2"><b>사진을 '같음'이라고 했는데 달라요</b>사진이 작으면 잘 못 봐요. 가로세로 1000픽셀 이상으로 올리고, 다른 부분을 짚어서 second-checker 기준에 한 줄 더하세요.</div><div class="qa2"><b>사용량이 빨리 닳아요</b>에이전트 네 명을 한꺼번에 돌리지 말고 상품명과 옵션 두 명부터 쓰세요.</div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">CHECKLIST</div><h2>나는 몇 개나<br>해당될까</h2><div class="d">오늘은 안 되는 것 하나만 골라서 해 보세요</div></div><div class="check"><div class="sq"></div><div><b>상품명과 옵션을 다른 에이전트가 한다</b>습관 1</div></div><div class="check"><div class="sq"></div><div><b>창 두 개가 파일 하나로 일을 넘겨받는다</b>습관 2</div></div><div class="check"><div class="sq"></div><div><b>'절대' 줄이 두세 개 있고 이유가 붙어 있다</b>습관 3</div></div><div class="check"><div class="sq"></div><div><b>GPT가 쓴 문구를 클로드로 한 번 걸렀다</b>습관 4</div></div><div class="check"><div class="sq"></div><div><b>shop 폴더에 파일 세 개가 들어 있다</b>습관 5. 처음이면 여기부터</div></div><div class="check"><div class="sq"></div><div><b>검수만 하는 에이전트가 있다</b>습관 6</div></div><div class="check"><div class="sq"></div><div><b>고친 답변에서 뽑은 규칙이 CLAUDE.md에 있다</b>습관 7</div></div><div class="foot">[242] 클로드 습관 7가지 지시문 · 용감한 용팀장</div></section>
+
+<section class="page end"><h2>일곱 개 중에<br>하나만 먼저.</h2><p style="opacity:.85">폴더 하나 만들고 파일 세 개 넣는 것부터 해 보세요. 다음 지시문이 전부 거기서 시작합니다.</p><p style="margin-top:6mm"><b>용팀장 단톡방</b> · 지시문 쓰다가 막히면 여기서 물어보세요</p><div class="srcs"><b>출처 (2026-12-22 확인)</b><ul><li>에이전트 만들기, 읽는 도구만 주기, 이름으로 부르기: <a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></li><li>Code 탭 새 세션, 창 나란히 놓기, 폴더 고르기: <a href="https://code.claude.com/docs/en/desktop">https://code.claude.com/docs/en/desktop</a></li><li>CLAUDE.md, 자동 메모리, 200줄: <a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></li><li>이유를 같이 적으면 좋은 까닭: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></li><li>근거를 옮겨 적게 하고, 모르면 모른다고 하게 하기: <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</a></li><li>파일 올리기, 사진 크기 1000픽셀: <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">https://support.claude.com/en/articles/8241126-upload-files-to-claude</a></li><li>채팅 Projects에 파일 올리기: <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects</a></li></ul>메뉴 이름과 요금제 조건은 바뀔 수 있어요.</div><div class="fine">[242] 이 자료는 영상 댓글로 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div></section>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('.t'),s=t.innerText;
+  function done(ok){b.textContent=ok?'복사됨':'길게 눌러 복사';setTimeout(function(){b.textContent='복사'},1800)}
+  function old(){var r=document.createRange();r.selectNodeContents(t);var g=getSelection();g.removeAllRanges();g.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(function(){done(true)},old);else old();
+})});
+</script>
+</body></html>
