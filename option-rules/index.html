@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[254] 옵션 정리하는 기준 4가지</title>
+<meta name="description" content="옵션 정리하는 기준 4가지. 뺄 옵션, 25자 옵션명, 대표 옵션 1.5배, 가격 정렬과 클로드에 붙여 넣을 문장">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+
+/* 화면용: 휴대폰 폭 대응 + 눌리는 복사 버튼 (인쇄는 기존 A5 그대로) */
+.page { word-break:keep-all; overflow-wrap:break-word; }
+.combo .t { gap:3mm; } .combo .t span { white-space:nowrap; }
+.ask { position:relative; }
+.ask button { font:800 6.8pt Pretendard,sans-serif; background:var(--o); color:#fff; border:0; border-radius:3pt; padding:2pt 8pt; cursor:pointer; float:right; margin:0 0 1mm 2mm; }
+.ask button:focus-visible, a:focus-visible { outline:2px solid var(--g); outline-offset:2px; }
+.ask .w { font-size:6.8pt; font-weight:800; color:var(--g); margin-bottom:1mm; }
+.ask .t { white-space:pre-line; overflow-wrap:anywhere; }
+.steps { margin:1mm 0 3mm; padding:0 0 0 5mm; } .steps li { margin:0 0 1.4mm; padding-left:1mm; } .steps li::marker { color:var(--o); font-weight:800; }
+table.kv { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; }
+table.kv th { background:var(--g); color:#fff; text-align:left; padding:1.6mm 2mm; }
+table.kv td { border-bottom:1px solid #e4e4e0; padding:1.7mm 2mm; vertical-align:top; line-height:1.5; overflow-wrap:anywhere; }
+table.kv td:first-child { font-weight:800; color:var(--g); width:30%; }
+.end .srcs { font-size:6.8pt; line-height:1.6; opacity:.85; margin-top:6mm; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.end .srcs a { overflow-wrap:anywhere; } .end .srcs li { margin-bottom:1mm; } .end .srcs ul { padding-left:4mm; margin:1mm 0; }
+@media print { .ask button { display:none; } }
+@media screen {
+  body { background:#e9e9e4; }
+  .page:not(.cover):not(.end) { background:#fff; }
+  .page { zoom:1.35; margin:0 auto 4mm; height:auto; min-height:209mm; padding-bottom:15mm; }
+  .end .fine { position:static; margin-top:8mm; }
+}
+@media screen and (max-width:760px) {
+  .page { zoom:1.28; width:auto; min-height:0; margin:0 0 3mm; padding:7mm 5mm 14mm; }
+  .head { padding:6mm 5mm 5mm; margin-bottom:5mm; }
+  .foot { left:5mm; right:5mm; bottom:4mm; }
+  .cover { padding:10mm 6mm 12mm; }
+  .cover h1 { font-size:21pt; margin:12mm 0 5mm; }
+  .cover .big { font-size:140pt; top:20mm; }
+  .cover .list, .cover .by { position:static; margin-top:8mm; }
+  .ask button { padding:4pt 11pt; font-size:7.6pt; }
+  .q .qa { font-size:7.4pt; padding:1mm 2mm; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+  table.pl td.p { white-space:normal; }
+}
+</style></head><body>
+<section class="page cover"><span class="chip">[254] 옵션 정리하는 기준 4가지</span><h1>클릭은 오는데 안 팔릴 때<br><span>옵션 정리하는<br>기준 4가지</span></h1><p class="lead">그대로 쓰는 기준과 붙여 넣을 문장,<br>정리 전후 예시까지 넣었어요.</p><div class="big">4</div><div class="list">· 언제 옵션을 다시 보나요<br>· ① 빼기 ② 옵션명 ③ 대표와 가격 범위 ④ 정렬<br>· 정리 전후 예시<br>· 옵션 정리 에이전트 만드는 문장<br>· 막힐 때 · 점검표</div><div class="by"><b>용감한 용팀장</b></div></section>
+
+<section class="page"><div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>기준 4가지</h2><div class="d">영상 「광고비 쓰고 계시면 옵션부터 보세요」의 정리본</div></div><p class="lead2">해외 상품은 원본 옵션을 그대로 가져오는 경우가 많아요. 다 들어 있어서 괜찮아 보이지만, 손님은 고르다가 나가게 됩니다. 올리기 전에 이 네 가지로 정리하세요.</p><div class="q"><div class="qn">1</div><div><b>판매하면 안 되는 옵션 빼기</b>구매금지 안내, 사이즈표, 보증금, 배송비, 부속품 단독, 다른 모델</div><div class="qa">빼기</div></div><div class="q"><div class="qn">2</div><div><b>옵션명 한국어로 바꾸기</b>25자 안쪽, 서로 겹치지 않게</div><div class="qa">이름</div></div><div class="q"><div class="qn">3</div><div><b>대표 옵션과 판매 가격 범위</b>제일 싼 옵션이 대표, 그 1.5배까지만</div><div class="qa">가격</div></div><div class="q"><div class="qn">4</div><div><b>가격 정렬</b>낮은 것부터</div><div class="qa">정렬</div></div><div class="quote">1번을 먼저 하세요. 제일 싼 줄이 상품이 아니라 부속품이나 보증금일 때가 있어서, 안 빼고 대표를 정하면 뒤가 전부 틀어져요.</div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">WHEN</div><h2>언제 옵션을<br>다시 보나요</h2><div class="d">광고비 쓰고 계시면 꼭 한번 보세요</div></div><p class="lead2">저는 <b>클릭을 30번 이상 받았는데 구매가 한 번도 없으면</b> 상세페이지랑 옵션부터 다시 봅니다. 클릭은 됐으니 썸네일과 상품명은 할 일을 한 거고, 들어온 다음에 막힌 거예요.</p><h3><span class="num">1</span>손님 화면으로 열어 보기</h3><ol class="steps"><li>휴대폰으로 내 상품을 열고 <b>옵션 선택</b>을 눌러요</li><li>중국어, 사이즈표, 보증금 같은 줄이 있는지 봐요</li><li>이름만 보고 옵션끼리 무엇이 다른지 말해 봐요</li><li>제일 위 옵션을 골랐을 때와 다른 옵션을 골랐을 때 가격 차이를 봐요</li></ol><h3><span class="num">2</span>이런 문제가 생깁니다</h3><table class="kv"><tr><th>옵션에 있는 것</th><th>손님 쪽에서 생기는 일</th></tr><tr><td>사이즈표, 보증금 줄</td><td>무엇을 골라야 하는지 몰라서 나가요</td></tr><tr><td>비슷비슷한 이름</td><td>잘못 고르고, 클레임으로 돌아와요</td></tr><tr><td>가격이 확 뛰는 옵션</td><td>겨우 골랐는데 비싸져서 뒤로 가요</td></tr></table><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">RULE 1</div><h2>판매하면 안 되는<br>옵션 빼기</h2><div class="d">제일 먼저 할 일</div></div><table class="kv"><tr><th>뺄 것</th><th>원본에서 이렇게 보여요</th></tr><tr><td>구매금지 안내</td><td>"이 옵션은 주문하지 마세요", 拍下不发货(주문해도 발송 안 함)</td></tr><tr><td>사이즈표</td><td>치수만 적힌 줄, 尺寸表(치수표)</td></tr><tr><td>보증금</td><td>定金(계약금), 押金(보증금)</td></tr><tr><td>배송비</td><td>运费(운송비), 差价(차액)</td></tr><tr><td>부속품 단독</td><td>본품 없이 나사, 커버, 리필만 파는 줄</td></tr><tr><td>다른 모델</td><td>대표 사진과 다른 상품이 섞인 줄</td></tr></table><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">아래는 해외 상품의 원본 옵션 목록이야. 판매하면 안 되는 줄을 골라 줘.
+빼는 기준: 구매금지 안내, 사이즈표, 보증금, 배송비나 차액 결제, 부속품 단독, 대표 상품과 다른 모델.
+- 표로 줘: 원본 이름 / 한국어 뜻 / 남김 또는 뺌 / 이유
+- 뺄지 말지 애매하면 빼지 말고 &#x27;확인 필요&#x27;로 표시해.
+대표 상품: [예: 3단 수납장]
+[여기에 원본 옵션 이름과 가격 붙여 넣기]</div></div><div class="warn"><b>뺀 줄도 목록으로 받아 두세요.</b> 팔 수 있는 옵션이 잘못 빠졌을 때 바로 되돌릴 수 있어요.</div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">RULE 2</div><h2>옵션명<br>한국어로 바꾸기</h2><div class="d">25자 안쪽, 서로 겹치지 않게</div></div><p class="lead2">옵션명 하나에는 <b>손님이 고를 때 필요한 차이</b>만 넣어요. 색, 크기, 단수, 수량처럼 옵션끼리 다른 것만 남기고 공통된 말은 뺍니다.</p><table class="kv"><tr><th>이런 이름</th><th>이렇게 바꿔요</th></tr><tr><td>白色 三层</td><td>화이트 3단</td></tr><tr><td>화이트 3단 / 화이트 3단 A / 화이트 3단 신형</td><td>화이트 3단 폭 40cm / 화이트 3단 폭 60cm처럼 <b>실제로 다른 점</b>으로</td></tr><tr><td>고급스러운 북유럽 감성 화이트 3단 수납장</td><td>화이트 3단</td></tr></table><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">남긴 옵션의 이름을 한국어로 바꿔 줘.
+- 공백 포함 25자 안쪽
+- 색, 크기, 단수, 수량처럼 옵션끼리 다른 점만 쓴다
+- 같은 이름이나 헷갈리는 이름이 두 개 나오지 않게 한다
+- 원본에 없는 색, 크기, 소재는 만들지 않는다
+- 무엇이 다른지 원본만 보고 알 수 없으면 &#x27;확인 필요&#x27;라고 쓴다
+표로 줘: 원본 이름 / 새 옵션명 / 글자 수</div></div><div class="warn"><b>A, B, 신형 같은 이름은 손님이 구분을 못 해요.</b> 원본 사진이나 치수에서 다른 점을 찾아 넣고, 못 찾으면 판매자에게 물어본 뒤 올리세요.</div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">RULE 3 · 4</div><h2>대표 옵션과 가격 범위<br>그리고 가격 정렬</h2><div class="d">제일 싼 옵션 × 1.5</div></div><ol class="steps"><li>빼고 남은 옵션 중 <b>제일 싼 것</b>을 대표 옵션으로 둬요</li><li>그 가격에 <b>1.5를 곱해요</b>. 거기까지만 판매해요</li><li>넘는 옵션은 이 상품에서 빼요. 꼭 팔고 싶으면 따로 올려요</li><li>남은 옵션을 <b>가격 낮은 것부터</b> 정렬해요</li></ol><table class="kv"><tr><th>대표 옵션 가격</th><th>여기까지 판매</th></tr><tr><td>10,000원</td><td>15,000원</td></tr><tr><td>20,000원</td><td>30,000원</td></tr><tr><td>35,000원</td><td>52,500원</td></tr><tr><td>50,000원</td><td>75,000원</td></tr></table><p class="lead2">엑셀에서는 대표 가격이 B2 칸에 있을 때 <b>=B2*1.5</b>를 넣으면 돼요.</p><div class="ask"><button type="button" aria-label="클로드에 문장 복사">복사</button><div class="w">클로드에</div><div class="t">이름을 바꾼 옵션으로 이어서 해 줘.
+1. 판매 가격이 제일 낮은 옵션을 대표 옵션으로 정한다.
+2. 대표 가격의 1.5배를 계산해서 적고, 넘는 옵션은 뺀다.
+3. 남은 옵션을 가격 낮은 것부터 정렬한다.
+4. 대표 옵션이 대표 썸네일 속 상품과 같은지 물어본다.
+표 두 개로 줘: 남긴 옵션(번호 / 옵션명 / 가격) · 뺀 옵션(원본 이름 / 가격 / 뺀 이유)</div></div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">EXAMPLE</div><h2>예시로 보는<br>정리 전과 후</h2><div class="d">설명하려고 만든 예시 상품이에요</div></div><table class="kv"><tr><th>정리 전 (3단 수납장)</th><th>가격</th><th>처리</th></tr><tr><td>구매 금지 안내</td><td>1,000원</td><td>뺌: 안내 줄</td></tr><tr><td>사이즈표</td><td>1,000원</td><td>뺌: 안내 줄</td></tr><tr><td>보증금</td><td>5,000원</td><td>뺌: 상품 아님</td></tr><tr><td>白色 四层</td><td>26,000원</td><td>화이트 4단</td></tr><tr><td>白色 三层</td><td>20,000원</td><td>화이트 3단 (대표)</td></tr><tr><td>木色 三层</td><td>23,000원</td><td>우드 3단</td></tr><tr><td>白色 五层 套装</td><td>49,900원</td><td>뺌: 30,000원 넘음</td></tr></table><div class="vs"><div><b>정리 전 7줄</b>제일 싼 줄이 "구매 금지 안내"<br>중국어, 뒤섞인 가격</div><div class="ar">→</div><div class="hl"><b>정리 후 3줄</b>1. 화이트 3단 20,000원<br>2. 우드 3단 23,000원<br>3. 화이트 4단 26,000원</div></div><p class="lead2">대표가 20,000원이니까 <b>20,000 × 1.5 = 30,000원</b>까지만 남겼어요. 1번을 건너뛰었다면 1,000원짜리 안내 줄이 대표가 됐을 거예요.</p><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">AGENT</div><h2>상품마다 손으로<br>안 하는 방법</h2><div class="d">저는 옵션 정리 에이전트한테 맡겨 놨습니다</div></div><p class="lead2">클로드 코드에서 아래 문장을 한 번 넣으면, 네 가지 기준을 아는 <b>옵션 정리 에이전트</b>가 만들어져요. 다음부터는 목록만 주면 됩니다.</p><div class="ask"><button type="button" aria-label="클로드 코드에 (처음 한 번) 문장 복사">복사</button><div class="w">클로드 코드에 (처음 한 번)</div><div class="t">이 폴더에 &#x27;option-cleaner&#x27;라는 서브에이전트를 만들어 줘.
+[역할] 원본 옵션 목록을 팔 수 있는 옵션으로 정리하는 일만 한다.
+[기준]
+1. 먼저 뺀다: 구매금지 안내, 사이즈표, 보증금, 배송비나 차액, 부속품 단독, 다른 모델.
+2. 옵션명은 공백 포함 25자 안쪽 한국어로, 서로 겹치지 않게.
+3. 남은 것 중 제일 싼 옵션이 대표. 대표 가격의 1.5배까지만 남긴다.
+4. 가격 낮은 것부터 정렬한다.
+[하면 안 되는 것] 원본에 없는 색, 크기, 소재를 만들지 않는다. 뺀 줄을 말없이 버리지 않는다. 원본 파일을 덮어쓰지 않는다.
+[결과] 새 엑셀 파일 하나. 시트 1은 남긴 옵션, 시트 2는 뺀 옵션과 이유, &#x27;확인 필요&#x27;는 노란색.</div></div><div class="ask"><button type="button" aria-label="그다음부터는 이 한마디 문장 복사">복사</button><div class="w">그다음부터는 이 한마디</div><div class="t">option-cleaner로 options 폴더에 있는 상품들 옵션 정리해 줘. 상품마다 몇 줄 남기고 몇 줄 뺐는지 마지막에 표로 알려 줘.</div></div><div class="warn"><b>주문자 정보가 들어 있는 엑셀은 넣지 마세요.</b> 옵션 이름과 가격만 있으면 됩니다.</div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">TROUBLE</div><h2>막힐 때<br>이렇게 하세요</h2><div class="d">자주 걸리는 다섯 가지</div></div><div class="qa2"><b>1.5배로 자르니 옵션이 하나만 남아요</b>제일 싼 줄이 부속품이나 안내 줄일 가능성이 커요. 1번 기준으로 다시 거른 뒤 계산하세요.</div><div class="qa2"><b>비싼 옵션이 잘 팔릴 것 같아서 빼기 아까워요</b>따로 상품을 하나 더 만들어서 그 옵션을 대표로 올리세요. 썸네일도 그 옵션 사진으로 맞춥니다.</div><div class="qa2"><b>옵션명이 25자를 넘어요</b>상품명에 이미 있는 말부터 빼세요. "수납장", "북유럽" 같은 말은 옵션에 또 쓸 필요가 없어요.</div><div class="qa2"><b>색 이름이 애매해요</b>번역 말고 실제 옵션 사진을 클로드에 같이 넣고 "사진 색을 보고 한국 손님이 알아듣는 색 이름으로 바꿔 줘"라고 하세요.</div><div class="qa2"><b>이미 팔린 상품인데 옵션을 바꿔도 되나요</b>진행 중인 주문이 있는 옵션은 발송이 끝난 다음에 바꾸세요. 바꾸기 전 옵션 목록은 엑셀로 남겨 둡니다.</div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page"><div class="head"><div class="en">CHECKLIST</div><h2>올리기 전<br>점검표</h2><div class="d">상품마다 1분이면 됩니다</div></div><div class="check"><div class="sq"></div><div><b>안내, 사이즈표, 보증금, 배송비 줄이 하나도 없다</b></div></div><div class="check"><div class="sq"></div><div><b>부속품 단독과 다른 모델을 뺐다</b></div></div><div class="check"><div class="sq"></div><div><b>모든 옵션명이 한국어고 25자 안쪽이다</b></div></div><div class="check"><div class="sq"></div><div><b>이름만 봐도 옵션끼리 무엇이 다른지 보인다</b>A, B, 신형 같은 이름 없음</div></div><div class="check"><div class="sq"></div><div><b>제일 싼 옵션이 대표다</b>대표 썸네일 속 상품과 같은 것</div></div><div class="check"><div class="sq"></div><div><b>제일 비싼 옵션이 대표 가격의 1.5배 안쪽이다</b></div></div><div class="check"><div class="sq"></div><div><b>가격이 낮은 것부터 정렬돼 있다</b></div></div><div class="check"><div class="sq"></div><div><b>뺀 옵션 목록을 따로 남겨 뒀다</b></div></div><div class="foot">[254] 옵션 정리하는 기준 4가지 · 용감한 용팀장</div></section>
+
+<section class="page end"><h2>같은 상품이라도<br>고르기 쉬워야 삽니다.</h2><p style="opacity:.85">광고를 쓰고 있는 상품 하나부터 휴대폰으로 열어서 옵션을 눌러 보세요.</p><p style="margin-top:6mm"><b>용팀장 단톡방</b> · 옵션 정리하다 애매한 줄이 있으면 여기서 물어보세요</p><div class="srcs"><b>출처 (2026-12-22 확인)</b><ul><li>클로드 코드 서브에이전트 만들기: <a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></li></ul>메뉴 이름과 요금제 조건은 바뀔 수 있어요.</div><div class="fine">[254] 이 자료는 영상 댓글로 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div></section>
+<script>
+document.querySelectorAll('.ask button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.parentNode.querySelector('.t'),s=t.innerText;
+  function done(ok){b.textContent=ok?'복사됨':'길게 눌러 복사';setTimeout(function(){b.textContent='복사'},1800)}
+  function old(){var r=document.createRange();r.selectNodeContents(t);var g=getSelection();g.removeAllRanges();g.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(function(){done(true)},old);else old();
+})});
+</script>
+</body></html>
