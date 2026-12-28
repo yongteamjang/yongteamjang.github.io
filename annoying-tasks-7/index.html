@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>[265] 귀찮은 일 7가지 요청문</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 릴스#265 정리본 v1(2026-12-28). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<!-- 릴스#265 정리본 v2(2026-12-28, v1은 깃 0fd5e96). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 
@@ -121,6 +121,26 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
 .src b { margin-right:4pt; }
 .check { margin:1.8mm 0; padding:2.8mm 4mm; }
 
+/* 정리본 v2 추가 스타일(2026-12-28, 265·266·267 공용). 공용 195 CSS는 건드리지 않음 */
+.res { background:#f2f5f1; border-radius:6pt; padding:2.6mm 3.5mm; margin:2mm 0 2.6mm; font-size:7.8pt; line-height:1.58; }
+.res .tag { margin-bottom:1.2mm; }
+.res .tag.ex { background:#8a8a84; }
+.res .mini { margin:0 0 1.2mm; }
+.res table.pl { margin:1mm 0 1.5mm; font-size:7.8pt; }
+.res table.pl td { padding:1.2mm 1mm; }
+.res table.pl td.p, table.pl.w td.p { white-space:normal; }
+.ask.s { font-size:7.6pt; padding:1.6mm 3mm; margin:1.4mm 0; }
+@media screen and (max-width:640px) {
+  body { background:#e9ebe7; }
+  .page { width:auto; height:auto; overflow:visible; zoom:1.22; padding:7mm 6mm 6mm; margin:0 0 3mm; background:#fff; page-break-after:auto; }
+  .cover, .end { background:var(--g); }
+  .cover .big { display:none; }
+  .cover h1 { margin-top:6mm; font-size:22pt; }
+  .cover .list, .cover .by, .fine, .foot { position:static; margin-top:5mm; }
+  table.pl td.p { white-space:normal; text-align:left; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+}
+
 </style></head><body>
 <!-- 1 표지 -->
 <section class="page cover">
@@ -128,14 +148,14 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
   <h1>귀찮은 일 7가지<br><span>AI한테 이렇게 말하세요</span></h1>
   <p class="lead">AI로 뭘 해야 할지 모르겠다면,<br>평소에 귀찮았던 일부터 시켜 보세요.</p>
   <div class="big">7</div>
-  <div class="list">· 시작 전 준비: 어디에 붙여 넣나<br>· ① 거절 메일 ② 냉장고 사진 ③ 엑셀 수식<br>· ④ 회의 메모 ⑤ 여행 짐 ⑥ 면접 연습 ⑦ 약관<br>· 오늘 하나 고르기 점검표</div>
+  <div class="list">· 시작 전 준비: 붙여 넣는 곳과 다시 말하는 법<br>· ① 거절 메일 ② 냉장고 사진 ③ 엑셀 수식 ④ 회의 메모<br>· ⑤ 여행 짐 ⑥ 면접 연습 ⑦ 어려운 약관<br>· 일마다: 요청문 · 실제 결과 · 다시 말하기 · 바꿔 쓰기<br>· 자주 하는 실수 · 점검표</div>
   <div class="by"><b>용감한 용팀장</b></div>
 </section>
 
 <!-- 2 한 장 요약 -->
 <section class="page">
   <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>무엇을 시키는지</h2><div class="d">영상 「귀찮은 일 7가지, AI한테 이렇게 말하세요」의 정리본</div></div>
-  <p class="lead2">아래 요청문을 그대로 복사해서 <b>[ ] 안만 내 상황으로</b> 바꾸면 됩니다.</p>
+  <p class="lead2">아래 요청문을 그대로 복사해서 <b>[ ] 안만 내 상황으로</b> 바꾸면 됩니다. 냉장고 사진을 뺀 여섯 가지는 클로드에 실제로 넣어 본 결과도 붙여 뒀어요.</p>
   <div class="q"><div class="qn">1</div><div><b>거절 메일</b>기분 나쁘지 않게 거절하는 답장 써 줘</div><div class="qa">메일</div></div>
   <div class="q"><div class="qn">2</div><div><b>냉장고 사진</b>이걸로 저녁 뭐 해 먹지?</div><div class="qa">요리</div></div>
   <div class="q"><div class="qn">3</div><div><b>엑셀</b>두 칸을 더해서 평균 내는 수식 알려 줘</div><div class="qa">수식</div></div>
@@ -148,74 +168,154 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
 
 <!-- 3 준비 -->
 <section class="page">
-  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>어디에 붙여 넣나</h2><div class="d">챗GPT, 클로드, 제미나이 어디서든 똑같이 됩니다</div></div>
-  <h3><span class="num">1</span>쓰는 법</h3>
-  <table class="pl">
+  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>붙여 넣고, 다시 말하기</h2><div class="d">챗GPT, 클로드, 제미나이 어디서든 같은 요청문을 쓰면 돼요</div></div>
+  <table class="pl w">
     <tr><td><b>1 복사</b></td><td class="p">이 자료의 요청문을 복사</td></tr>
-    <tr><td><b>2 바꾸기</b></td><td class="p">[ ] 안만 내 상황으로 바꾸기</td></tr>
-    <tr><td><b>3 보내기</b></td><td class="p">AI 입력창에 붙여 넣고 보내기</td></tr>
+    <tr><td><b>2 바꾸기</b></td><td class="p">[ ] 안만 바꾸고 대괄호는 지우기</td></tr>
+    <tr><td><b>3 올리기</b></td><td class="p">사진·파일은 입력창 왼쪽 + 버튼</td></tr>
+    <tr><td><b>4 보내기</b></td><td class="p">붙여 넣고 보내기</td></tr>
   </table>
-  <h3><span class="num">2</span>사진·파일 올리는 법</h3>
-  <p class="lead2">냉장고 사진이나 약관 파일은 입력창 왼쪽 <b>+ 버튼</b>(또는 클립 모양)을 눌러 올린 다음 요청문을 보내요.</p>
-  <h3><span class="num">3</span>마음에 안 들면</h3>
-  <p class="lead2">처음부터 다시 쓰지 말고 <b>"더 짧게"</b>, <b>"존댓말로"</b>처럼 고칠 곳 하나만 다시 말하세요.</p>
+  <h3><span class="num">+</span>마음에 안 들 때 다시 말하는 문장</h3>
+  <p class="lead2">처음부터 다시 쓰지 말고 <b>고칠 곳 하나만</b> 이어서 말하세요. 아래 문장은 일곱 가지 어디에나 붙여 쓸 수 있어요.</p>
+  <div class="ask s"><span>복사</span>더 짧게. 핵심만 세 줄로 다시 써 줘.</div>
+  <div class="ask s"><span>복사</span>말투를 더 부드럽게, 존댓말로 바꿔 줘.</div>
+  <div class="ask s"><span>복사</span>표로 다시 정리해 줘.</div>
+  <div class="ask s"><span>복사</span>답하기 전에 나한테 필요한 걸 먼저 물어봐 줘.</div>
   <div class="warn"><b>개인정보는 지우고 붙여 넣으세요.</b> 주민번호, 계좌번호, 남의 전화번호는 빼도 답이 똑같이 나와요.</div>
   <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
 </section>
 
-<!-- 4 1·2 -->
+<!-- 4 거절 메일 -->
 <section class="page">
-  <div class="head"><div class="en">TASK 1 · 2</div><h2>거절 메일<br>냉장고 사진</h2><div class="d">쓰기 싫은 답장, 매일 하는 저녁 고민</div></div>
-  <h3><span class="num">1</span>거절 메일</h3>
+  <div class="head"><div class="en">TASK 1</div><h2>거절 메일<br>기분 나쁘지 않게</h2><div class="d">쓰기 싫은 답장을 세 문장으로</div></div>
   <div class="ask"><span>복사</span>아래 부탁을 기분 나쁘지 않게 거절하는 답장을 써 줘. 받는 사람은 [거래처 담당자]이고, 거절하는 이유는 [이번 달 일정이 꽉 차서]야. 다음에 다시 연락하고 싶다는 말도 넣어서 세 문장 안으로. 받은 메일: [받은 메일 붙여 넣기]</div>
-  <h3><span class="num">2</span>냉장고 사진 (사진 먼저 올리기)</h3>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28</span><p class="mini">넣은 메일(예시): "다음 주 수요일까지 상세페이지 10건 추가 작업 가능하실까요?"</p>안녕하세요, 담당자님. 다시 맡겨 주셔서 감사하지만, 이번 달은 일정이 꽉 차 있어 다음 주 수요일까지 상세페이지 10건 추가 작업은 어려울 것 같습니다. 다음에 일정이 맞을 때 꼭 함께하고 싶으니 다시 연락드리겠습니다.</div>
+  <h3><span class="num">↺</span>상황별로 바꿔 쓰기</h3>
+  <table class="pl w">
+    <tr><td><b>모임·약속</b></td><td class="p">받는 사람 [친구], 이유 [그날 집안일]</td></tr>
+    <tr><td><b>대신 제안</b></td><td class="p">"대신 [2월 둘째 주]는 된다고 넣어 줘"</td></tr>
+    <tr><td><b>단호하게</b></td><td class="p">"앞으로도 어렵다는 뜻이 분명하게"</td></tr>
+  </table>
+  <div class="warn"><b>자주 하는 실수: 이유를 안 적는 것.</b> 이유가 없으면 "사정상 어렵습니다" 같은 뻔한 답장이 나와요. 진짜 이유를 한 줄 적어 주세요.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 냉장고 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 2</div><h2>냉장고 사진<br>저녁 메뉴 고르기</h2><div class="d">사진 먼저 올리고 요청문 보내기</div></div>
   <div class="ask"><span>복사</span>우리 집 냉장고 사진이야. 이걸로 30분 안에 만들 수 있는 저녁 메뉴 3개 알려 줘. 사진에 없는 재료는 소금, 간장 같은 기본 양념만 써 주고, 메뉴마다 만드는 법은 다섯 줄로.</div>
-  <div class="warn"><b>냉장고 문 안쪽 칸까지 찍으세요.</b> 사진에 안 보이는 재료는 AI도 몰라요. 여러 장이면 한 번에 같이 올려도 됩니다.</div>
+  <h3><span class="num">1</span>사진 잘 찍는 법</h3>
+  <ul class="feat">
+    <li><b>문 안쪽 칸까지</b> 사진에 안 보이는 재료는 AI도 몰라요</li>
+    <li><b>여러 장 한 번에</b> 냉장실, 냉동실, 문 쪽을 같이 올려도 돼요</li>
+    <li><b>봉지 속 재료는 글로</b> "검은 봉지는 시금치야"처럼 덧붙이기</li>
+  </ul>
+  <h3><span class="num">↺</span>결과가 별로일 때</h3>
+  <div class="ask s"><span>복사</span>사진에서 알아본 재료 목록부터 먼저 보여 줘. 틀린 건 내가 고쳐 줄게.</div>
+  <div class="ask s"><span>복사</span>아이도 먹을 수 있게 안 맵게, 프라이팬 하나로만 다시 골라 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 재료를 잘못 알아본 채로 진행.</b> AI가 두부를 치즈로 읽는 식으로 틀릴 수 있어요. 재료 목록을 먼저 확인하면 엉뚱한 메뉴가 줄어요.</div>
   <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
 </section>
 
-<!-- 5 3·4 -->
+<!-- 6 엑셀 -->
 <section class="page">
-  <div class="head"><div class="en">TASK 3 · 4</div><h2>엑셀 수식<br>회의 메모</h2><div class="d">검색해도 안 나오는 수식, 막 적은 메모 정리</div></div>
-  <h3><span class="num">3</span>엑셀 수식</h3>
-  <div class="ask"><span>복사</span>엑셀에서 [B열]과 [C열]을 더한 값을 [D열]에 넣고, 맨 아래 칸에 D열 평균을 내는 수식 알려 줘. 어느 칸에 무엇을 붙여 넣는지 차례대로 적어 줘.</div>
-  <p class="lead2">표 윗부분 몇 줄을 복사해서 같이 붙이면 <b>내 표에 맞는 칸 이름</b>으로 알려 줘요.</p>
-  <h3><span class="num">4</span>회의 메모</h3>
+  <div class="head"><div class="en">TASK 3</div><h2>엑셀 수식<br>어느 칸에 무엇을</h2><div class="d">검색해도 안 나오는 수식</div></div>
+  <div class="ask"><span>복사</span>엑셀에서 [B열]과 [C열]을 더한 값을 [D열]에 넣고, 맨 아래 칸에 [D열] 평균을 내는 수식 알려 줘. 어느 칸에 무엇을 붙여 넣는지 차례대로 적어 줘. 표는 [2행부터 11행]까지 있어.</div>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28</span>
+    <table class="pl w">
+      <tr><td><b>D2</b></td><td class="p">D2 칸을 누르고 =B2+C2 입력 후 Enter</td></tr>
+      <tr><td><b>D2~D11</b></td><td class="p">D2 칸 오른쪽 아래 작은 네모를 D11까지 끌기</td></tr>
+      <tr><td><b>D12</b></td><td class="p">=AVERAGE(D2:D11) 입력 후 Enter</td></tr>
+    </table></div>
+  <p class="lead2"><b>몇 행까지 있는지</b>를 같이 적으면 위처럼 내 표에 맞는 칸 번호로 알려 줘요. 표 윗부분 몇 줄을 복사해서 붙여도 됩니다.</p>
+  <h3><span class="num">↺</span>바꿔 쓰기</h3>
+  <div class="ask s"><span>복사</span>구글 시트에서 쓰는 수식으로 알려 줘.</div>
+  <div class="ask s"><span>복사</span>빈칸이 있으면 0으로 계산되지 않게 고쳐 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 수식이 글자로 들어가기.</b> 칸에 넣은 수식은 =로 시작해야 계산돼요. = 앞에 띄어쓰기가 있으면 계산 결과 대신 수식 글자가 그대로 보여요.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 회의 메모 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 4</div><h2>회의 메모<br>누가 뭘 할지 표로</h2><div class="d">막 적은 메모 그대로 붙여 넣기</div></div>
   <div class="ask"><span>복사</span>아래는 회의 때 막 적은 메모야. 누가, 무엇을, 언제까지 하는지 표로 만들어 줘. 정해지지 않은 건 '미정'으로 적고, 다음 회의 전에 확인할 것만 맨 아래에 따로 뽑아 줘. 메모: [메모 붙여 넣기]</div>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28 · 일부</span><p class="mini">넣은 메모(예시): "1월 신상품 3개 / 사진은 민지가? / 상세 문구는 내가 수요일까지 / 가격 아직 / 배송비 무료 고민 / 다음 회의 금요일 오전"</p>
+    <table class="pl w">
+      <tr><td><b>나</b></td><td class="p">상세 문구 작성 · 수요일</td></tr>
+      <tr><td><b>미정 (민지 후보)</b></td><td class="p">신상품 사진 · 미정</td></tr>
+      <tr><td><b>미정</b></td><td class="p">가격 정하기 · 미정</td></tr>
+    </table>
+    다음 회의 전에 확인할 것: 사진을 민지가 맡는지, 가격을 누가 언제까지 정할지, 배송비를 무료로 할지</div>
+  <p class="lead2">메모에 물음표로 적은 것(민지가?)을 <b>확정으로 바꾸지 않고 '후보'로</b> 남겼어요. 안 정해진 일은 '미정'으로 적어 달라고 해야 헷갈리지 않아요.</p>
+  <div class="ask s"><span>복사</span>이 표를 팀 단톡방에 올릴 공지 글로 바꿔 줘. 다섯 줄 안으로.</div>
   <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
 </section>
 
-<!-- 6 5·6 -->
+<!-- 8 여행 -->
 <section class="page">
-  <div class="head"><div class="en">TASK 5 · 6</div><h2>여행 짐 목록<br>면접 연습</h2><div class="d">빠뜨리기 쉬운 짐, 혼자 하기 어려운 연습</div></div>
-  <h3><span class="num">5</span>여행 짐 목록</h3>
+  <div class="head"><div class="en">TASK 5</div><h2>여행 짐 목록<br>날짜와 장소만</h2><div class="d">빠뜨리기 쉬운 짐을 체크리스트로</div></div>
   <div class="ask"><span>복사</span>[1월 10일]부터 [2박 3일] [제주도] 여행 짐 목록 뽑아 줘. 같이 가는 사람은 [어른 2명]이야. 날씨에 맞는 옷, 꼭 챙길 것, 있으면 좋은 것으로 나눠서 체크리스트로 만들어 줘.</div>
-  <h3><span class="num">6</span>면접 연습</h3>
-  <div class="ask"><span>복사</span>너는 [마케팅 신입] 면접관이야. 질문은 한 번에 하나씩만 해 줘. 내가 답하면 좋은 점 하나, 고칠 점 하나를 말해 주고 다음 질문으로 넘어가. 질문은 모두 [5개]. 내 경력: [간단히 적기]</div>
-  <div class="warn"><b>면접은 말로 연습하면 더 좋아요.</b> 챗GPT 앱의 음성 대화로 같은 요청문을 쓰면 실제 면접처럼 주고받을 수 있어요.</div>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28 · 일부</span>
+    <b>날씨에 맞는 옷</b> 바람 막는 두꺼운 겉옷, 발열내의 2벌, 목도리·장갑·모자 …<br>
+    <b>꼭 챙길 것</b> 신분증, 예약 내역, 운전면허증(렌터카), 보조배터리는 부치는 짐 말고 기내로 …<br>
+    <b>있으면 좋은 것</b> 핫팩, 차량용 거치대, 기념품 담을 여분 가방 …</div>
+  <p class="lead2">결과 맨 위에 "1월 제주는 낮 8~10도"처럼 <b>날씨 숫자</b>도 적어 줬어요. 이건 AI가 예년 날씨를 보고 쓴 거라, 출발 2~3일 전에 날씨 앱 예보로 다시 보세요.</p>
+  <h3><span class="num">↺</span>바꿔 쓰기</h3>
+  <table class="pl w">
+    <tr><td><b>아이와 함께</b></td><td class="p">같이 가는 사람에 [5살 아이 1명] 추가</td></tr>
+    <tr><td><b>출장</b></td><td class="p">"노트북 챙길 것, 정장 기준으로"</td></tr>
+    <tr><td><b>해외</b></td><td class="p">"여권·환전·어댑터 칸 따로"</td></tr>
+  </table>
   <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
 </section>
 
-<!-- 7 7 + 점검 -->
+<!-- 9 면접 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 6</div><h2>면접 연습<br>하나씩 묻고 고쳐 주기</h2><div class="d">혼자 하기 어려운 연습</div></div>
+  <div class="ask"><span>복사</span>너는 [마케팅 신입] 면접관이야. 질문은 한 번에 하나씩만 해 줘. 내가 답하면 좋은 점 하나, 고칠 점 하나를 말해 주고 다음 질문으로 넘어가. 질문은 모두 [5개]. 내 경력: [간단히 적기]</div>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28 · 첫 질문</span><p class="mini">넣은 경력(예시): "동네 카페 인스타그램 1년 운영, 팔로워 300명에서 3천 명까지"</p><b>질문 1 / 5</b> 팔로워를 300명에서 3천 명까지 늘리셨네요. 가장 효과가 컸던 시도 하나를 골라, 왜 그렇게 해 보기로 했고 결과가 어땠는지 말씀해 주세요.</div>
+  <p class="lead2">경력을 적어 주면 <b>그 경력을 파고드는 질문</b>이 나와요. 경력 칸을 비우면 "자기소개 해 주세요" 같은 흔한 질문부터 시작해요.</p>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>방금 내 답을 1분 안에 말할 수 있게 고쳐서 보여 줘.</div>
+  <div class="ask s"><span>복사</span>이번엔 압박 면접처럼 꼬리 질문을 두 번씩 해 줘.</div>
+  <div class="warn"><b>말로 연습하면 더 좋아요.</b> 챗GPT 앱의 음성 대화에 같은 요청문을 쓰면 실제 면접처럼 주고받을 수 있어요.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 약관 -->
 <section class="page">
   <div class="head"><div class="en">TASK 7</div><h2>어려운 약관<br>불리한 것만 뽑기</h2><div class="d">가입·계약 전에 한 번</div></div>
   <div class="ask"><span>복사</span>아래 약관에서 나한테 불리한 내용만 뽑아 줘. 위약금, 자동 결제와 자동 연장, 해지 조건, 개인정보를 어디에 주는지 위주로. 항목마다 약관 원래 문장도 같이 붙여 줘. 약관: [약관 붙여 넣기 또는 파일 올리기]</div>
-  <div class="warn"><b>원래 문장을 같이 달라고 하세요.</b> 그래야 약관에 없는 말이 섞였는지 바로 찾을 수 있어요.</div>
-  <h3><span class="num">+</span>오늘 하나 고르기 점검표</h3>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28 · 일부</span><p class="mini">넣은 약관은 연습용으로 만든 예시 약관 다섯 줄이에요.</p>
+    <b>자동 연장 (제3조)</b> "만료 7일 전까지 해지 의사를 밝히지 않으면 … 12개월 자동 연장된다"<br>7일 전을 놓치면 다시 1년이 묶여요.<br>
+    <b>해지·위약금 (제7조)</b> "고객센터 전화로만 해지 … 남은 기간 요금의 30%"<br>예를 들어 월 3만 원에 10개월이 남았으면 위약금이 9만 원이에요.<br>
+    <b>개인정보 (제9조)</b> "이름, 연락처, 이용 기록을 제휴사에 제공"<br>어느 회사인지, 얼마나 보관하는지가 없어요.</div>
+  <p class="lead2">원래 문장을 같이 달라고 했더니 <b>조항 번호와 문장</b>이 붙어 나왔어요. 약관 원문에서 그 조항 번호를 찾아 같은 문장이 있는지 보면, AI가 없는 말을 지어냈는지 바로 알 수 있어요.</p>
+  <div class="ask s"><span>복사</span>이 중에 가입 전에 회사에 물어볼 질문을 세 개로 정리해 줘.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 11 실수·점검 -->
+<section class="page">
+  <div class="head"><div class="en">CHECK</div><h2>자주 하는 실수와<br>오늘 하나 고르기</h2><div class="d">일곱 가지 공통</div></div>
+  <div class="sig"><b><span class="x">✕</span>한 번에 다 시키기</b>"메일 쓰고 표도 만들고 요약도 해 줘"보다 하나씩 보내는 게 결과가 좋아요.</div>
+  <div class="sig"><b><span class="x">✕</span>[ ] 안을 안 바꾸고 보내기</b>"[거래처 담당자]"가 그대로 답장에 들어가요. 보내기 전에 대괄호가 남았는지 보세요.</div>
+  <div class="sig"><b><span class="x">✕</span>첫 답에서 멈추기</b>마음에 안 들면 새로 쓰지 말고 "더 짧게"처럼 이어서 한 줄만 말하세요.</div>
+  <h3><span class="num">✓</span>점검표</h3>
   <div class="check"><div class="sq"></div><div><b>이번 주에 제일 귀찮은 일 하나를 골랐다</b></div></div>
   <div class="check"><div class="sq"></div><div><b>[ ] 안을 내 상황으로 바꿨다</b></div></div>
   <div class="check"><div class="sq"></div><div><b>개인정보는 지우고 붙여 넣었다</b></div></div>
   <div class="check"><div class="sq"></div><div><b>마음에 안 드는 곳은 하나씩 다시 말했다</b></div></div>
-  <div class="check"><div class="sq"></div><div><b>잘 된 요청문은 메모장에 저장해 뒀다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>잘된 요청문은 메모장에 저장해 뒀다</b></div></div>
   <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
 </section>
 
-<!-- 8 끝 -->
+<!-- 12 끝 -->
 <section class="page end">
   <h2>오늘 귀찮은 일<br>하나부터 시켜 보세요.</h2>
   <p style="opacity:.85">거절 메일, 저녁 메뉴, 엑셀, 회의 메모, 여행 짐, 면접, 약관. 일곱 개 중 오늘 제일 하기 싫은 것 하나면 충분해요.</p>
-  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 내 일에 맞는 요청문이 막히면 여기서 물어보세요</p>
-  <div class="fine">[265] 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 내 일에 맞게 쓰다가 막히면 여기서 물어보세요</p>
+  <div class="fine">[265] 결과 예시는 2026-12-28 클로드에 요청문을 그대로 넣어 받은 답을 줄인 것입니다. 넣은 메일·메모·경력·약관은 연습용 예시입니다. 같은 요청문이어도 답은 매번 조금씩 달라요. 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
 </section>
 
 </body></html>

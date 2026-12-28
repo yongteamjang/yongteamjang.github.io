@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>[267] 할 일별 AI 8개</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 릴스#267 정리본 v1(2026-12-28). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<!-- 릴스#267 정리본 v2(2026-12-28, v1은 깃 0fd5e96). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 
@@ -121,6 +121,26 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
 .src b { margin-right:4pt; }
 .check { margin:1.8mm 0; padding:2.8mm 4mm; }
 
+/* 정리본 v2 추가 스타일(2026-12-28, 265·266·267 공용). 공용 195 CSS는 건드리지 않음 */
+.res { background:#f2f5f1; border-radius:6pt; padding:2.6mm 3.5mm; margin:2mm 0 2.6mm; font-size:7.8pt; line-height:1.58; }
+.res .tag { margin-bottom:1.2mm; }
+.res .tag.ex { background:#8a8a84; }
+.res .mini { margin:0 0 1.2mm; }
+.res table.pl { margin:1mm 0 1.5mm; font-size:7.8pt; }
+.res table.pl td { padding:1.2mm 1mm; }
+.res table.pl td.p, table.pl.w td.p { white-space:normal; }
+.ask.s { font-size:7.6pt; padding:1.6mm 3mm; margin:1.4mm 0; }
+@media screen and (max-width:640px) {
+  body { background:#e9ebe7; }
+  .page { width:auto; height:auto; overflow:visible; zoom:1.22; padding:7mm 6mm 6mm; margin:0 0 3mm; background:#fff; page-break-after:auto; }
+  .cover, .end { background:var(--g); }
+  .cover .big { display:none; }
+  .cover h1 { margin-top:6mm; font-size:22pt; }
+  .cover .list, .cover .by, .fine, .foot { position:static; margin-top:5mm; }
+  table.pl td.p { white-space:normal; text-align:left; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+}
+
 </style></head><body>
 <!-- 1 표지 -->
 <section class="page cover">
@@ -128,7 +148,7 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
   <h1>할 일별로 골라 쓰는<br><span>AI 8개</span></h1>
   <p class="lead">챗GPT 하나로 다 하고 계셨다면,<br>일마다 잘하는 AI가 따로 있어요.</p>
   <div class="big">8</div>
-  <div class="list">· 한 장 요약: 이 일엔 이 AI<br>· ① 클로드 ② 챗GPT ③ 제미나이 노트북 ④ 퍼플렉시티<br>· ⑤ 감마 ⑥ 클로바노트 ⑦ 힉스필드 ⑧ 수노<br>· 이번 주 하나 고르기 점검표</div>
+  <div class="list">· 한 장 요약: 이 일엔 이 AI<br>· ① 클로드 ② 챗GPT ③ 제미나이 노트북 ④ 퍼플렉시티<br>· ⑤ 감마 ⑥ 클로바노트 ⑦ 힉스필드 ⑧ 수노<br>· AI마다: 이럴 때 · 요청문 · 다시 말하기 · 자주 하는 실수<br>· 이번 주 하나 고르기 점검표</div>
   <div class="by"><b>용감한 용팀장</b></div>
 </section>
 
@@ -146,83 +166,163 @@ table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 3 클로드·챗GPT -->
+<!-- 3 클로드 -->
 <section class="page">
-  <div class="head"><div class="en">AI 1 · 2</div><h2>클로드<br>챗GPT</h2><div class="d">긴 글 다듬기 · 이미지 만들기</div></div>
-  <h3><span class="num">1</span>클로드 · claude.ai</h3>
-  <p class="lead2">보고서, 공지문, 상세 설명처럼 <b>긴 글을 읽고 다듬을 때</b> 써요.</p>
+  <div class="head"><div class="en">AI 1 · claude.ai</div><h2>클로드<br>긴 글 다듬기</h2><div class="d">보고서, 공지문, 상세 설명</div></div>
+  <p class="lead2"><b>이럴 때</b> 써 놓은 글이 길고 딱딱할 때, 문장을 줄이고 싶은데 내용은 그대로 두고 싶을 때.</p>
   <div class="ask"><span>복사</span>아래 글을 읽기 쉽게 다듬어 줘. 내용은 빼지 말고 문장만 짧게. 바꾼 곳은 원래 문장과 바꾼 문장을 표로 보여 줘. 글: [글 붙여 넣기]</div>
-  <h3><span class="num">2</span>챗GPT · chatgpt.com</h3>
-  <p class="lead2">홍보 이미지, 썸네일, 안내 그림처럼 <b>이미지를 만들 때</b> 써요.</p>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-28 · 일부</span><p class="mini">넣은 글(예시): "저희 매장은 고객님들의 편의를 위하여 1월 2일부터 영업시간을 기존 오전 10시에서 오전 9시로 변경하여 운영하게 되었으며 이에 따라 주말의 경우에도 동일하게 적용될 예정이오니 이용에 참고하여 주시기 바랍니다."</p>고객님의 편의를 위해 1월 2일부터 영업시간을 바꿉니다. 여는 시간이 오전 10시에서 오전 9시로 바뀝니다. 주말에도 똑같이 적용합니다. 이용에 참고해 주세요.</div>
+  <p class="lead2">한 문장에 몰려 있던 내용이 <b>네 문장</b>으로 나뉘었고, 바꾼 곳을 비교하는 표도 같이 나왔는데, 여기엔 다듬은 문장만 옮겼어요.</p>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>존댓말은 그대로 두고, 더 친근한 말투로 바꿔 줘.</div>
+  <div class="ask s"><span>복사</span>문자 한 통에 들어가게 두 줄로 줄여 줘.</div>
+  <div class="warn"><b>자주 하는 실수: "좋게 써 줘"만 보내기.</b> 무엇을 지키고 무엇을 바꿀지 말해야 해요. "내용은 빼지 말고"를 넣지 않으면 중요한 숫자가 빠질 수 있어요.</div>
+  <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 챗GPT -->
+<section class="page">
+  <div class="head"><div class="en">AI 2 · chatgpt.com</div><h2>챗GPT<br>이미지 만들기</h2><div class="d">홍보 이미지, 썸네일, 안내 그림</div></div>
+  <p class="lead2"><b>이럴 때</b> 가게 신메뉴 홍보 그림, 단톡방 공지에 붙일 안내 그림, 블로그 대표 그림이 필요할 때. 채팅창에 말로 부탁하면 그림이 나와요.</p>
   <div class="ask"><span>복사</span>[우리 가게 신메뉴 딸기 라떼] 홍보 이미지를 만들어 줘. 1:1 정사각형, 밝은 카페 배경, 위쪽에 '[신메뉴 출시]' 글자를 크게 넣어 줘.</div>
+  <h3><span class="num">1</span>요청문에 꼭 넣을 네 가지</h3>
+  <table class="pl w">
+    <tr><td><b>무엇을</b></td><td class="p">딸기 라떼, 텀블러처럼 주인공 하나</td></tr>
+    <tr><td><b>모양</b></td><td class="p">1:1 정사각형, 9:16 세로</td></tr>
+    <tr><td><b>배경·분위기</b></td><td class="p">밝은 카페, 흰 배경, 따뜻한 조명</td></tr>
+    <tr><td><b>글자</b></td><td class="p">넣을 글자는 작은따옴표로 정확히</td></tr>
+  </table>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>다른 건 그대로 두고, 글자만 더 크게 바꿔 줘.</div>
+  <div class="ask s"><span>복사</span>내가 올린 우리 메뉴 사진을 바탕으로 다시 만들어 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 글자를 그대로 믿기.</b> 그림 속 한글이 틀리게 나올 때가 있어요. 올리기 전에 글자를 한 자씩 확인하세요.</div>
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 4 제미나이 노트북·퍼플렉시티 -->
+<!-- 5 제미나이 노트북 -->
 <section class="page">
-  <div class="head"><div class="en">AI 3 · 4</div><h2>제미나이 노트북<br>퍼플렉시티</h2><div class="d">내 자료 안에서 답 찾기 · 출처 달린 검색</div></div>
-  <h3><span class="num">3</span>제미나이 노트북 · 예전 이름 노트북LM</h3>
+  <div class="head"><div class="en">AI 3 · notebooklm.google.com</div><h2>제미나이 노트북<br>내 자료 안에서 답 찾기</h2><div class="d">예전 이름 노트북LM</div></div>
   <p class="lead2">2026년 7월에 이름이 바뀌었어요. 예전 주소 <b>notebooklm.google.com</b>도 그대로 열려요. PDF, 구글 문서, 웹 주소를 <b>자료로 올린 뒤</b> 물어보면 그 자료 안에서만 답해요.</p>
+  <p class="lead2"><b>이럴 때</b> 회사 규정집, 두꺼운 매뉴얼, 강의 자료에서 필요한 한 줄만 찾고 싶을 때.</p>
+  <table class="pl w">
+    <tr><td><b>1 새 노트북</b></td><td class="p">새로 만들기를 누르기</td></tr>
+    <tr><td><b>2 자료 올리기</b></td><td class="p">PDF, 구글 문서, 웹 주소를 넣기</td></tr>
+    <tr><td><b>3 묻기</b></td><td class="p">아래 요청문을 채팅창에 붙여 넣기</td></tr>
+  </table>
   <div class="ask"><span>복사</span>올린 자료 안에서만 답해 줘. [우리 회사 휴가 규정에서 반차는 몇 번까지 쓸 수 있어?] 답마다 어느 자료에서 나온 내용인지 같이 알려 줘.</div>
-  <h3><span class="num">4</span>퍼플렉시티 · perplexity.ai</h3>
-  <p class="lead2">답 문장마다 <b>출처 링크</b>가 붙어서, 어디서 나온 말인지 눌러 볼 수 있어요.</p>
-  <div class="ask"><span>복사</span>[2026년 바뀐 연말정산 공제 항목] 알려 줘. 최근 1년 안 자료로만 답하고, 문장마다 출처 링크를 달아 줘.</div>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>자료에 없는 내용이면 없다고만 말해 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 자료를 안 올리고 묻기.</b> 그러면 내 자료가 아닌 일반적인 답이 나와요. 답 옆에 붙는 출처 번호를 눌러 원래 문장을 꼭 보세요.</div>
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 5 감마·클로바노트 -->
+<!-- 6 퍼플렉시티 -->
 <section class="page">
-  <div class="head"><div class="en">AI 5 · 6</div><h2>감마<br>클로바노트</h2><div class="d">발표 자료 · 회의 녹음을 글로</div></div>
-  <h3><span class="num">5</span>감마 · gamma.app</h3>
+  <div class="head"><div class="en">AI 4 · perplexity.ai</div><h2>퍼플렉시티<br>출처가 달린 검색</h2><div class="d">어디서 나온 말인지 눌러 보기</div></div>
+  <p class="lead2">답 문장마다 <b>출처 링크</b>가 붙어서, 어디서 나온 말인지 눌러 볼 수 있어요.</p>
+  <p class="lead2"><b>이럴 때</b> 올해 바뀐 제도, 새로 나온 정책처럼 최신 정보를 찾을 때. 블로그 글보다 공식 자료를 먼저 보고 싶을 때.</p>
+  <div class="ask"><span>복사</span>[2026년 바뀐 연말정산 공제 항목] 알려 줘. 최근 1년 안 자료로만 답하고, 문장마다 출처 링크를 달아 줘.</div>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>정부나 공공기관 사이트 자료만 출처로 써서 다시 알려 줘.</div>
+  <div class="ask s"><span>복사</span>출처끼리 말이 다른 곳이 있으면 따로 표시해 줘.</div>
+  <h3><span class="num">+</span>출처 확인하는 법</h3>
+  <ul class="feat">
+    <li><b>번호를 눌러 보기</b> 답에 붙은 번호를 누르면 그 글로 가요</li>
+    <li><b>날짜 보기</b> 몇 년 전 글이면 지금과 다를 수 있어요</li>
+    <li><b>돈·세금은 한 번 더</b> 국세청 같은 공식 사이트에서 확인</li>
+  </ul>
+  <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 감마 -->
+<section class="page">
+  <div class="head"><div class="en">AI 5 · gamma.app</div><h2>감마<br>발표 자료</h2><div class="d">주제만 주면 장 단위로</div></div>
   <p class="lead2">주제만 주면 <b>발표 자료를 장 단위로</b> 만들어 줘요. 만든 다음 글자만 고쳐도 됩니다.</p>
+  <p class="lead2"><b>이럴 때</b> 교육, 회의 보고, 가게 소개처럼 빈 화면부터 시작하기 막막할 때.</p>
   <div class="ask"><span>복사</span>[신입 교육 첫날] 발표 자료 10장 만들어 줘. 듣는 사람은 [신입 3명]. 장마다 제목 한 줄과 핵심 세 줄, 마지막 장은 질문받는 장으로.</div>
-  <h3><span class="num">6</span>클로바노트 · clovanote.naver.com</h3>
-  <p class="lead2">네이버가 만든 <b>녹음 → 글</b> 도구예요. 말한 사람별로 나눠서 적어 줘요.</p>
-  <table class="pl">
-    <tr><td><b>1 녹음</b></td><td class="p">앱에서 녹음 버튼, 또는 녹음 파일 올리기</td></tr>
+  <h3><span class="num">↺</span>바꿔 쓰기</h3>
+  <table class="pl w">
+    <tr><td><b>내 글이 있을 때</b></td><td class="p">"아래 글로 발표 자료 만들어 줘" 뒤에 글 붙여 넣기</td></tr>
+    <tr><td><b>장 수 줄이기</b></td><td class="p">"10장" 대신 "5장, 5분 발표용"</td></tr>
+    <tr><td><b>말할 내용까지</b></td><td class="p">"장마다 말할 대본 두 줄도 따로"</td></tr>
+  </table>
+  <div class="warn"><b>자주 하는 실수: 나온 그대로 발표하기.</b> 숫자와 회사 이름은 AI가 채운 것일 수 있어요. 장마다 내 자료와 맞는지 보고 고치세요.</div>
+  <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 클로바노트 -->
+<section class="page">
+  <div class="head"><div class="en">AI 6 · clovanote.naver.com</div><h2>클로바노트<br>회의 녹음을 글로</h2><div class="d">네이버가 만든 녹음 정리 도구</div></div>
+  <p class="lead2">녹음을 <b>글로 바꿔 주고</b>, 말한 사람별로 나눠서 적어 줘요.</p>
+  <p class="lead2"><b>이럴 때</b> 회의, 상담, 강의를 받아 적을 시간이 없을 때.</p>
+  <table class="pl w">
+    <tr><td><b>1 녹음</b></td><td class="p">클로바노트 앱에서 녹음 버튼, 또는 녹음 파일 올리기</td></tr>
     <tr><td><b>2 글로</b></td><td class="p">끝나면 말한 내용이 글로 바뀜</td></tr>
     <tr><td><b>3 요약</b></td><td class="p">요약을 보거나, 글을 복사해 클로드한테 정리시키기</td></tr>
   </table>
+  <h3><span class="num">+</span>글을 받은 다음 클로드에 붙여 넣기</h3>
+  <div class="ask"><span>복사</span>아래는 회의 녹음을 글로 바꾼 거야. 누가, 무엇을, 언제까지 하는지 표로 만들어 줘. 정해지지 않은 건 '미정'으로 적어 줘. 글: [클로바노트 글 붙여 넣기]</div>
+  <div class="warn"><b>녹음 전에 같이 있는 사람에게 먼저 말하세요.</b> 그리고 마이크에서 먼 사람 말은 틀리게 적힐 수 있어요. 휴대폰을 테이블 가운데에 두면 덜 틀려요.</div>
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 6 힉스필드·수노 -->
+<!-- 9 힉스필드 -->
 <section class="page">
-  <div class="head"><div class="en">AI 7 · 8</div><h2>힉스필드<br>수노</h2><div class="d">영상 만들기 · 노래 만들기</div></div>
-  <h3><span class="num">7</span>힉스필드 · higgsfield.ai</h3>
+  <div class="head"><div class="en">AI 7 · higgsfield.ai</div><h2>힉스필드<br>영상 만들기</h2><div class="d">사진 한 장으로 짧은 영상</div></div>
   <p class="lead2">사진 한 장이나 글로 <b>짧은 영상</b>을 만들어요. 카메라가 움직이는 느낌을 고를 수 있어요.</p>
+  <p class="lead2"><b>이럴 때</b> 상품 사진은 있는데 영상이 없을 때, 릴스에 쓸 몇 초짜리 장면이 필요할 때.</p>
   <div class="ask"><span>복사</span>올린 사진 속 [텀블러]가 천천히 한 바퀴 돌아가는 5초 영상. 밝은 스튜디오 조명, 배경은 흰색, 제품 모양과 색은 바꾸지 마.</div>
-  <h3><span class="num">8</span>수노 · suno.com</h3>
+  <h3><span class="num">1</span>사진 고르는 법</h3>
+  <ul class="feat">
+    <li><b>밝고 선명한 사진</b> 흐린 사진은 영상에서 더 흐려져요</li>
+    <li><b>배경이 단순한 사진</b> 물건이 많으면 엉뚱한 게 움직여요</li>
+  </ul>
+  <h3><span class="num">↺</span>다시 말하기</h3>
+  <div class="ask s"><span>복사</span>더 천천히, 카메라만 앞으로 다가가게 다시 만들어 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 로고와 글자가 바뀐 걸 못 보기.</b> 영상 속 상품 로고가 찌그러질 수 있어요. 중간중간 멈춰서 끝까지 확인한 뒤 쓰세요. 가게 홍보에 쓸 거면 상업적 사용이 되는 요금제인지도 먼저 보세요.</div>
+  <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 수노 -->
+<section class="page">
+  <div class="head"><div class="en">AI 8 · suno.com</div><h2>수노<br>노래 만들기</h2><div class="d">가사와 분위기만 적으면 한 곡</div></div>
   <p class="lead2">가사와 분위기만 적으면 <b>노래 한 곡</b>을 만들어요. 한국어 가사도 됩니다.</p>
+  <p class="lead2"><b>이럴 때</b> 가족 생일, 모임 축하, 가게 짧은 로고송처럼 세상에 하나뿐인 노래가 필요할 때.</p>
   <div class="ask"><span>복사</span>[딸의 다섯 살 생일]을 축하하는 밝은 동요 느낌 노래. 한국어 가사, 후렴에 이름 '[지우]'를 넣어 줘. 길이는 1분 정도.</div>
+  <h3><span class="num">↺</span>바꿔 쓰기</h3>
+  <table class="pl w">
+    <tr><td><b>부모님 생신</b></td><td class="p">"트로트 느낌, 가사에 '[칠순 축하해요]'"</td></tr>
+    <tr><td><b>가게 로고송</b></td><td class="p">"15초, 가게 이름 '[OO떡집]'이 세 번 나오게"</td></tr>
+  </table>
+  <div class="ask s"><span>복사</span>가사는 그대로 두고, 더 느리고 잔잔한 분위기로 다시 만들어 줘.</div>
   <div class="warn"><b>영상·노래를 가게 홍보에 쓸 거면</b> 그 사이트 요금제에서 상업적 사용이 되는지 먼저 보세요. 무료 요금제는 막혀 있는 곳이 있어요.</div>
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 7 고르기·점검 -->
+<!-- 11 고르기·점검 -->
 <section class="page">
   <div class="head"><div class="en">CHECK</div><h2>처음부터 8개<br>다 깔지 마세요</h2><div class="d">이번 주에 할 일 하나에 맞는 것만</div></div>
   <h3><span class="num">1</span>이렇게 고르세요</h3>
-  <table class="pl">
+  <table class="pl w">
     <tr><td><b>1 할 일</b></td><td class="p">이번 주에 꼭 해야 하는 일 하나 적기</td></tr>
     <tr><td><b>2 고르기</b></td><td class="p">한 장 요약에서 그 일에 맞는 AI 하나</td></tr>
-    <tr><td><b>3 써 보기</b></td><td class="p">이 자료의 요청문을 [ ]만 바꿔 붙여 넣기</td></tr>
+    <tr><td><b>3 써 보기</b></td><td class="p">요청문의 [ ] 안만 바꾸고 대괄호는 지워서 붙여 넣기</td></tr>
   </table>
   <h3><span class="num">2</span>점검표</h3>
   <div class="check"><div class="sq"></div><div><b>이번 주 할 일 하나를 정했다</b></div></div>
   <div class="check"><div class="sq"></div><div><b>그 일에 맞는 AI 하나만 골랐다</b></div></div>
   <div class="check"><div class="sq"></div><div><b>무료로 되는 범위를 사이트에서 확인했다</b>요금은 자주 바뀌어요</div></div>
   <div class="check"><div class="sq"></div><div><b>개인정보·회사 기밀은 빼고 올렸다</b></div></div>
-  <div class="check"><div class="sq"></div><div><b>잘 된 요청문은 저장해 뒀다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>잘된 요청문은 저장해 뒀다</b></div></div>
   <div class="foot">[267] 할 일별 AI 8개 · 용감한 용팀장</div>
 </section>
 
-<!-- 8 끝 -->
+<!-- 12 끝 -->
 <section class="page end">
   <h2>일마다 잘하는 AI가<br>따로 있어요.</h2>
   <p style="opacity:.85">글은 클로드, 이미지는 챗GPT, 자료는 제미나이 노트북, 검색은 퍼플렉시티, 발표는 감마, 녹음은 클로바노트, 영상은 힉스필드, 노래는 수노.</p>
   <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 어떤 AI를 써야 할지 막히면 여기서 물어보세요</p>
-  <div class="fine">[267] 근거: 각 서비스 공식 사이트, Google 블로그 'NotebookLM is now Gemini Notebook'(2026-07-16) (2026-12-28 확인). 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+  <div class="fine">[267] 근거: 각 서비스 공식 사이트, Google 블로그 'NotebookLM is now Gemini Notebook'(2026-07-16) (2026-12-28 확인). 클로드 결과는 2026-12-28 요청문을 그대로 넣어 받은 답을 줄인 것이고, 넣은 글은 예시입니다. 버튼 이름과 요금은 서비스마다 자주 바뀌어요. 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
 </section>
 
 </body></html>
