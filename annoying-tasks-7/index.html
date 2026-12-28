@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>[265] 귀찮은 일 7가지 요청문</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 릴스#265 정리본 v1(2026-12-28). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+</style></head><body>
+<!-- 1 표지 -->
+<section class="page cover">
+  <span class="chip">[265] 귀찮은 일 7가지 요청문</span>
+  <h1>귀찮은 일 7가지<br><span>AI한테 이렇게 말하세요</span></h1>
+  <p class="lead">AI로 뭘 해야 할지 모르겠다면,<br>평소에 귀찮았던 일부터 시켜 보세요.</p>
+  <div class="big">7</div>
+  <div class="list">· 시작 전 준비: 어디에 붙여 넣나<br>· ① 거절 메일 ② 냉장고 사진 ③ 엑셀 수식<br>· ④ 회의 메모 ⑤ 여행 짐 ⑥ 면접 연습 ⑦ 약관<br>· 오늘 하나 고르기 점검표</div>
+  <div class="by"><b>용감한 용팀장</b></div>
+</section>
+
+<!-- 2 한 장 요약 -->
+<section class="page">
+  <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>무엇을 시키는지</h2><div class="d">영상 「귀찮은 일 7가지, AI한테 이렇게 말하세요」의 정리본</div></div>
+  <p class="lead2">아래 요청문을 그대로 복사해서 <b>[ ] 안만 내 상황으로</b> 바꾸면 됩니다.</p>
+  <div class="q"><div class="qn">1</div><div><b>거절 메일</b>기분 나쁘지 않게 거절하는 답장 써 줘</div><div class="qa">메일</div></div>
+  <div class="q"><div class="qn">2</div><div><b>냉장고 사진</b>이걸로 저녁 뭐 해 먹지?</div><div class="qa">요리</div></div>
+  <div class="q"><div class="qn">3</div><div><b>엑셀</b>두 칸을 더해서 평균 내는 수식 알려 줘</div><div class="qa">수식</div></div>
+  <div class="q"><div class="qn">4</div><div><b>회의 메모</b>누가 뭘 할지 표로 만들어 줘</div><div class="qa">표</div></div>
+  <div class="q"><div class="qn">5</div><div><b>여행 준비</b>날짜·장소만 주고 짐 목록 뽑기</div><div class="qa">여행</div></div>
+  <div class="q"><div class="qn">6</div><div><b>면접 연습</b>면접관처럼 하나씩 질문해 줘</div><div class="qa">연습</div></div>
+  <div class="q"><div class="qn">7</div><div><b>어려운 약관</b>나한테 불리한 내용만 뽑아 줘</div><div class="qa">약관</div></div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 3 준비 -->
+<section class="page">
+  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>어디에 붙여 넣나</h2><div class="d">챗GPT, 클로드, 제미나이 어디서든 똑같이 됩니다</div></div>
+  <h3><span class="num">1</span>쓰는 법</h3>
+  <table class="pl">
+    <tr><td><b>1 복사</b></td><td class="p">이 자료의 요청문을 복사</td></tr>
+    <tr><td><b>2 바꾸기</b></td><td class="p">[ ] 안만 내 상황으로 바꾸기</td></tr>
+    <tr><td><b>3 보내기</b></td><td class="p">AI 입력창에 붙여 넣고 보내기</td></tr>
+  </table>
+  <h3><span class="num">2</span>사진·파일 올리는 법</h3>
+  <p class="lead2">냉장고 사진이나 약관 파일은 입력창 왼쪽 <b>+ 버튼</b>(또는 클립 모양)을 눌러 올린 다음 요청문을 보내요.</p>
+  <h3><span class="num">3</span>마음에 안 들면</h3>
+  <p class="lead2">처음부터 다시 쓰지 말고 <b>"더 짧게"</b>, <b>"존댓말로"</b>처럼 고칠 곳 하나만 다시 말하세요.</p>
+  <div class="warn"><b>개인정보는 지우고 붙여 넣으세요.</b> 주민번호, 계좌번호, 남의 전화번호는 빼도 답이 똑같이 나와요.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 1·2 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 1 · 2</div><h2>거절 메일<br>냉장고 사진</h2><div class="d">쓰기 싫은 답장, 매일 하는 저녁 고민</div></div>
+  <h3><span class="num">1</span>거절 메일</h3>
+  <div class="ask"><span>복사</span>아래 부탁을 기분 나쁘지 않게 거절하는 답장을 써 줘. 받는 사람은 [거래처 담당자]이고, 거절하는 이유는 [이번 달 일정이 꽉 차서]야. 다음에 다시 연락하고 싶다는 말도 넣어서 세 문장 안으로. 받은 메일: [받은 메일 붙여 넣기]</div>
+  <h3><span class="num">2</span>냉장고 사진 (사진 먼저 올리기)</h3>
+  <div class="ask"><span>복사</span>우리 집 냉장고 사진이야. 이걸로 30분 안에 만들 수 있는 저녁 메뉴 3개 알려 줘. 사진에 없는 재료는 소금, 간장 같은 기본 양념만 써 주고, 메뉴마다 만드는 법은 다섯 줄로.</div>
+  <div class="warn"><b>냉장고 문 안쪽 칸까지 찍으세요.</b> 사진에 안 보이는 재료는 AI도 몰라요. 여러 장이면 한 번에 같이 올려도 됩니다.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 3·4 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 3 · 4</div><h2>엑셀 수식<br>회의 메모</h2><div class="d">검색해도 안 나오는 수식, 막 적은 메모 정리</div></div>
+  <h3><span class="num">3</span>엑셀 수식</h3>
+  <div class="ask"><span>복사</span>엑셀에서 [B열]과 [C열]을 더한 값을 [D열]에 넣고, 맨 아래 칸에 D열 평균을 내는 수식 알려 줘. 어느 칸에 무엇을 붙여 넣는지 차례대로 적어 줘.</div>
+  <p class="lead2">표 윗부분 몇 줄을 복사해서 같이 붙이면 <b>내 표에 맞는 칸 이름</b>으로 알려 줘요.</p>
+  <h3><span class="num">4</span>회의 메모</h3>
+  <div class="ask"><span>복사</span>아래는 회의 때 막 적은 메모야. 누가, 무엇을, 언제까지 하는지 표로 만들어 줘. 정해지지 않은 건 '미정'으로 적고, 다음 회의 전에 확인할 것만 맨 아래에 따로 뽑아 줘. 메모: [메모 붙여 넣기]</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 6 5·6 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 5 · 6</div><h2>여행 짐 목록<br>면접 연습</h2><div class="d">빠뜨리기 쉬운 짐, 혼자 하기 어려운 연습</div></div>
+  <h3><span class="num">5</span>여행 짐 목록</h3>
+  <div class="ask"><span>복사</span>[1월 10일]부터 [2박 3일] [제주도] 여행 짐 목록 뽑아 줘. 같이 가는 사람은 [어른 2명]이야. 날씨에 맞는 옷, 꼭 챙길 것, 있으면 좋은 것으로 나눠서 체크리스트로 만들어 줘.</div>
+  <h3><span class="num">6</span>면접 연습</h3>
+  <div class="ask"><span>복사</span>너는 [마케팅 신입] 면접관이야. 질문은 한 번에 하나씩만 해 줘. 내가 답하면 좋은 점 하나, 고칠 점 하나를 말해 주고 다음 질문으로 넘어가. 질문은 모두 [5개]. 내 경력: [간단히 적기]</div>
+  <div class="warn"><b>면접은 말로 연습하면 더 좋아요.</b> 챗GPT 앱의 음성 대화로 같은 요청문을 쓰면 실제 면접처럼 주고받을 수 있어요.</div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 7 + 점검 -->
+<section class="page">
+  <div class="head"><div class="en">TASK 7</div><h2>어려운 약관<br>불리한 것만 뽑기</h2><div class="d">가입·계약 전에 한 번</div></div>
+  <div class="ask"><span>복사</span>아래 약관에서 나한테 불리한 내용만 뽑아 줘. 위약금, 자동 결제와 자동 연장, 해지 조건, 개인정보를 어디에 주는지 위주로. 항목마다 약관 원래 문장도 같이 붙여 줘. 약관: [약관 붙여 넣기 또는 파일 올리기]</div>
+  <div class="warn"><b>원래 문장을 같이 달라고 하세요.</b> 그래야 약관에 없는 말이 섞였는지 바로 찾을 수 있어요.</div>
+  <h3><span class="num">+</span>오늘 하나 고르기 점검표</h3>
+  <div class="check"><div class="sq"></div><div><b>이번 주에 제일 귀찮은 일 하나를 골랐다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>[ ] 안을 내 상황으로 바꿨다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>개인정보는 지우고 붙여 넣었다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>마음에 안 드는 곳은 하나씩 다시 말했다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>잘 된 요청문은 메모장에 저장해 뒀다</b></div></div>
+  <div class="foot">[265] 귀찮은 일 7가지 요청문 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 끝 -->
+<section class="page end">
+  <h2>오늘 귀찮은 일<br>하나부터 시켜 보세요.</h2>
+  <p style="opacity:.85">거절 메일, 저녁 메뉴, 엑셀, 회의 메모, 여행 짐, 면접, 약관. 일곱 개 중 오늘 제일 하기 싫은 것 하나면 충분해요.</p>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 내 일에 맞는 요청문이 막히면 여기서 물어보세요</p>
+  <div class="fine">[265] 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+</section>
+
+</body></html>
