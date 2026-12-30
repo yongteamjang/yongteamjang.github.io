@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>[283] 챗GPT 꼭 열어 볼 설정 4가지</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 릴스#283 정리본 v1(2026-12-30, 265~267 v2 형식). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+/* 정리본 v2 추가 스타일(2026-12-28, 265·266·267 공용). 공용 195 CSS는 건드리지 않음 */
+.res { background:#f2f5f1; border-radius:6pt; padding:2.6mm 3.5mm; margin:2mm 0 2.6mm; font-size:7.8pt; line-height:1.58; }
+.res .tag { margin-bottom:1.2mm; }
+.res .tag.ex { background:#8a8a84; }
+.res .mini { margin:0 0 1.2mm; }
+.res table.pl { margin:1mm 0 1.5mm; font-size:7.8pt; }
+.res table.pl td { padding:1.2mm 1mm; }
+.res table.pl td.p, table.pl.w td.p { white-space:normal; }
+.ask.s { font-size:7.6pt; padding:1.6mm 3mm; margin:1.4mm 0; }
+@media screen and (max-width:640px) {
+  body { background:#e9ebe7; }
+  .page { width:auto; height:auto; overflow:visible; zoom:1.22; padding:7mm 6mm 6mm; margin:0 0 3mm; background:#fff; page-break-after:auto; }
+  .cover, .end { background:var(--g); }
+  .cover .big { display:none; }
+  .cover h1 { margin-top:6mm; font-size:22pt; }
+  .cover .list, .cover .by, .fine, .foot { position:static; margin-top:5mm; }
+  table.pl td.p { white-space:normal; text-align:left; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+}
+
+</style></head><body>
+<!-- 1 표지 -->
+<section class="page cover">
+  <span class="chip">[283] 챗GPT 꼭 열어 볼 설정 4가지</span>
+  <h1>챗GPT 매일 쓰면<br><span>꼭 열어 볼 설정 4가지</span></h1>
+  <p class="lead">회사일부터 속얘기까지 다 쓰시죠?<br>그럼 이 4가지는 꼭 한번 열어 보세요.</p>
+  <div class="big">4</div>
+  <div class="list">· 시작 전 준비: 설정 여는 곳<br>· ① 학습 끄기 ② 공유 링크 ③ 로그인 기기 ④ 임시 채팅<br>· 설정마다: 누르는 곳 · 끄면 달라지는 것 · 자주 하는 오해<br>· 하나 더: 대화 기록 내려받기 · 점검표</div>
+  <div class="by"><b>용감한 용팀장</b></div>
+</section>
+
+<!-- 2 요약 -->
+<section class="page">
+  <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>열어 볼 설정 4가지</h2><div class="d">영상 「GPT 매일 쓰면 꼭 열어볼 설정 4가지」의 정리본</div></div>
+  <div class="q"><div class="qn">1</div><div><b>학습 끄기</b>설정 &gt; 데이터 제어 &gt; "모두를 위한 모델 개선" 끄기</div><div class="qa">학습</div></div>
+  <div class="q"><div class="qn">2</div><div><b>공유 링크</b>설정 &gt; 데이터 제어 &gt; 공유 링크에서 안 쓰는 링크 지우기</div><div class="qa">링크</div></div>
+  <div class="q"><div class="qn">3</div><div><b>로그인 기기</b>설정 &gt; 보안 및 로그인 &gt; 활성 세션에서 안 쓰는 기기 로그아웃</div><div class="qa">기기</div></div>
+  <div class="q"><div class="qn">4</div><div><b>임시 채팅</b>남기기 싫은 걸 물어볼 때 켜면 대화 목록에 남지 않아요</div><div class="qa">임시</div></div>
+  <p class="lead2">4개 다 해도 <b>5분이면 끝나요.</b> 쪽마다 OpenAI 공식 도움말에서 확인한 내용만 적었어요.</p>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 3 준비 -->
+<section class="page">
+  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>설정 여는 곳</h2><div class="d">OpenAI 도움말 기준 (2026-12-30 확인)</div></div>
+  <table class="pl w">
+    <tr><td><b>컴퓨터(웹)</b></td><td class="p">프로필 메뉴(내 이름이나 사진) &gt; 설정</td></tr>
+    <tr><td><b>휴대폰 앱</b></td><td class="p">사이드바를 열고 프로필 아이콘 &gt; 설정</td></tr>
+  </table>
+  <p class="lead2">로그인한 상태에서 바꾼 설정은 <b>웹과 앱에 똑같이</b> 적용돼요. 한 곳에서만 바꾸면 됩니다.</p>
+  <div class="warn"><b>메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요.</b> 영어 화면이면 설정은 Settings, 데이터 제어는 Data controls, 보안 및 로그인은 Security and login이에요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 학습 끄기 -->
+<section class="page">
+  <div class="head"><div class="en">SETTING 1</div><h2>학습 끄기<br>모두를 위한 모델 개선</h2><div class="d">내 대화가 AI 학습에 쓰이는 걸 끄는 버튼</div></div>
+  <table class="pl w">
+    <tr><td><b>1</b></td><td class="p">설정 열기</td></tr>
+    <tr><td><b>2</b></td><td class="p">데이터 제어(Data controls)</td></tr>
+    <tr><td><b>3</b></td><td class="p">"모두를 위한 모델 개선" 끄기</td></tr>
+  </table>
+  <h3><span class="num">1</span>끄면 달라지는 것</h3>
+  <ul class="feat">
+    <li><b>이후 대화는 학습에 안 쓰여요</b> 끈 다음부터 적용</li>
+    <li><b>지난 대화는 그대로 남아요</b> 지워지거나 숨겨지지 않아요</li>
+    <li><b>챗GPT는 똑같이 쓸 수 있어요</b> 기능이 줄지 않아요</li>
+  </ul>
+  <div class="warn"><b>자주 하는 오해: 끄면 대화 기록도 사라진다.</b> 아니에요. 기록은 남아요. 그리고 답에 좋아요·싫어요를 누르면 그 대화는 학습에 쓰일 수 있다고 도움말에 적혀 있어요. 민감한 대화엔 누르지 마세요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 공유 링크 -->
+<section class="page">
+  <div class="head"><div class="en">SETTING 2</div><h2>공유 링크<br>안 쓰는 링크 지우기</h2><div class="d">예전에 만들어 둔 공유 링크</div></div>
+  <p class="lead2">대화를 "공유"로 보낸 적이 있다면 링크가 아직 살아 있을 수 있어요. 링크가 살아 있으면 <b>링크를 가진 누구나</b> 그 대화를 볼 수 있어요.</p>
+  <table class="pl w">
+    <tr><td><b>1</b></td><td class="p">설정 &gt; 데이터 제어</td></tr>
+    <tr><td><b>2</b></td><td class="p">공유 링크 옆 관리(Manage)</td></tr>
+    <tr><td><b>3</b></td><td class="p">안 쓰는 링크 옆 공유 링크 삭제</td></tr>
+    <tr><td><b>한 번에</b></td><td class="p">더 보기 &gt; 모든 공유 링크 삭제</td></tr>
+  </table>
+  <h3><span class="num">1</span>지우면 이렇게 돼요</h3>
+  <ul class="feat">
+    <li><b>그 링크로는 더 못 들어와요</b></li>
+    <li><b>내 원래 대화는 남아요</b> 링크만 없어져요</li>
+    <li><b>이미 받아서 저장한 사람 것은 못 지워요</b></li>
+  </ul>
+  <div class="warn"><b>공유 링크엔 만료 날짜가 없어요.</b> 내가 지우기 전까지 계속 열려요. 학습 끄기를 해도 이미 만든 링크는 그대로예요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 6 로그인 기기 -->
+<section class="page">
+  <div class="head"><div class="en">SETTING 3</div><h2>로그인 기기<br>안 쓰는 기기 로그아웃</h2><div class="d">예전 회사 컴퓨터가 남아 있다면</div></div>
+  <table class="pl w">
+    <tr><td><b>1</b></td><td class="p">설정 &gt; 보안 및 로그인(Security and login)</td></tr>
+    <tr><td><b>2</b></td><td class="p">활성 세션(Active sessions) 열기</td></tr>
+    <tr><td><b>3</b></td><td class="p">모르는 기기, 안 쓰는 기기 줄에서 로그아웃</td></tr>
+    <tr><td><b>전부</b></td><td class="p">모두 로그아웃 &gt; 모든 기기에서 로그아웃</td></tr>
+  </table>
+  <h3><span class="num">1</span>알아 둘 것</h3>
+  <ul class="feat">
+    <li><b>지금 쓰는 기기</b>는 목록에 따로 표시돼 있고, 그 줄엔 로그아웃 버튼이 없어요</li>
+    <li><b>모두 로그아웃</b>은 지금 기기까지 나가지고, 다 적용되는 데 최대 30분 걸릴 수 있어요</li>
+  </ul>
+  <div class="warn"><b>누가 내 계정을 쓰는 것 같다면</b> 비밀번호를 바꾸고(같은 보안 및 로그인 메뉴), 모두 로그아웃을 하세요. 도움말은 2단계 인증(MFA)을 켜도 이미 로그인된 기기는 나가지지 않는다고 적고 있어요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 임시 채팅 -->
+<section class="page">
+  <div class="head"><div class="en">SETTING 4</div><h2>임시 채팅<br>목록에 안 남기기</h2><div class="d">남기기 싫은 걸 물어볼 때</div></div>
+  <p class="lead2">새 채팅을 열고 <b>임시(Temporary)</b>를 고르면 돼요. 휴대폰에서 안 보이면 입력창을 한 번 눌러 보세요.</p>
+  <table class="pl w">
+    <tr><td><b>대화 목록</b></td><td class="p">남지 않아요</td></tr>
+    <tr><td><b>메모리</b></td><td class="p">새로 만들거나 고치지 않아요</td></tr>
+    <tr><td><b>학습</b></td><td class="p">임시인 동안은 쓰이지 않아요</td></tr>
+    <tr><td><b>보관</b></td><td class="p">안전을 위해 최대 30일 보관될 수 있어요</td></tr>
+  </table>
+  <h3><span class="num">↺</span>이럴 때 켜세요</h3>
+  <ul class="feat">
+    <li><b>건강검진 결과</b> 수치를 풀어서 설명 듣고 싶을 때</li>
+    <li><b>돈 이야기</b> 대출, 빚, 월급 같은 숫자를 넣을 때</li>
+    <li><b>가족·회사 고민</b> 다른 사람 이름이 들어가는 이야기</li>
+  </ul>
+  <div class="warn"><b>자주 하는 오해: 임시 채팅이면 아무거나 넣어도 된다.</b> 최대 30일 보관될 수 있어요. 주민번호, 계좌번호, 비밀번호는 임시 채팅에도 넣지 마세요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 바로 쓰는 문장 -->
+<section class="page">
+  <div class="head"><div class="en">COPY</div><h2>임시 채팅에서<br>바로 쓰는 문장</h2><div class="d">이름과 번호는 지우고 넣어도 답이 나와요</div></div>
+  <div class="ask"><span>복사</span>건강검진 결과야. 이름과 생년월일은 지웠어. 정상 범위를 벗어난 항목만 골라서, 무슨 뜻인지 쉬운 말로 한 줄씩 설명해 줘. 결과: [결과 붙여 넣기]</div>
+  <div class="ask"><span>복사</span>[회사 동료와 생긴 일]로 고민이야. 이름은 A, B로 바꿨어. 내가 먼저 할 수 있는 말 세 가지만 알려 줘. 상황: [상황 적기]</div>
+  <div class="ask s"><span>복사</span>방금 설명에서 병원에 가서 물어볼 질문만 세 개로 정리해 줘.</div>
+  <div class="warn"><b>건강검진 설명은 참고용이에요.</b> 이상 수치가 있다면 결과지를 들고 병원에서 꼭 다시 물어보세요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 9 하나 더 -->
+<section class="page">
+  <div class="head"><div class="en">BONUS</div><h2>하나 더<br>대화 기록 내려받기</h2><div class="d">지우기 전에 백업해 두고 싶다면</div></div>
+  <table class="pl w">
+    <tr><td><b>1</b></td><td class="p">설정 &gt; 데이터 제어</td></tr>
+    <tr><td><b>2</b></td><td class="p">데이터 내보내기 &gt; 내보내기 &gt; 확인</td></tr>
+    <tr><td><b>3</b></td><td class="p">준비되면 메일로 다운로드 링크가 와요</td></tr>
+  </table>
+  <ul class="feat">
+    <li><b>링크는 받은 뒤 24시간만</b> 열려요. 메일 오면 바로 받으세요</li>
+    <li><b>준비는 최대 7일</b> 걸릴 수 있어요</li>
+    <li><b>회사 계정</b>(Business 등)에서는 직접 내보내기가 안 돼요</li>
+  </ul>
+  <div class="warn"><b>오래된 대화를 정리하고 싶다면</b> 먼저 내려받아 두고 지우세요. 대화를 지우면 그 대화의 공유 링크도 같이 없어져요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 점검 -->
+<section class="page">
+  <div class="head"><div class="en">CHECK</div><h2>오늘 5분<br>점검표</h2><div class="d">한 번 해 두면 끝</div></div>
+  <div class="check"><div class="sq"></div><div><b>"모두를 위한 모델 개선"을 껐다</b>설정 &gt; 데이터 제어</div></div>
+  <div class="check"><div class="sq"></div><div><b>안 쓰는 공유 링크를 지웠다</b>데이터 제어 &gt; 공유 링크 &gt; 관리</div></div>
+  <div class="check"><div class="sq"></div><div><b>활성 세션에서 모르는 기기를 로그아웃했다</b>보안 및 로그인</div></div>
+  <div class="check"><div class="sq"></div><div><b>임시 채팅 켜는 곳을 찾아 뒀다</b>새 채팅 화면</div></div>
+  <div class="check"><div class="sq"></div><div><b>임시 채팅에도 주민번호·계좌번호는 안 넣는다</b></div></div>
+  <div class="warn"><b>가족 계정도 같이 봐 주세요.</b> 부모님 휴대폰에 챗GPT를 깔아 드렸다면, 이 자료 그대로 한 번 열어 드리면 돼요.</div>
+  <div class="foot">[283] 챗GPT 꼭 열어 볼 설정 4가지 · 용감한 용팀장</div>
+</section>
+
+<!-- 11 끝 -->
+<section class="page end">
+  <h2>매일 쓰는 챗GPT,<br>설정은 한 번만.</h2>
+  <p style="opacity:.85">학습 끄기, 공유 링크, 로그인 기기, 임시 채팅. 4가지 열어 보고, 챗GPT 매일 쓰는 분께도 알려 주세요.</p>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 설정 메뉴가 안 보이면 여기서 물어보세요</p>
+  <div class="fine">[283] 근거: OpenAI 도움말 'Data controls in ChatGPT', 'Sharing conversations' 공유 링크 안내, 'Managing active sessions in ChatGPT', 'Temporary chat in ChatGPT', 'Exporting your ChatGPT history and data' (2026-12-30 확인). 메뉴 이름과 위치는 앱 버전에 따라 다를 수 있어요. 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+</section>
+
+</body></html>
