@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>[259] 챗GPT 답 채점시키는 문장</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 릴스#259 정리본 v1(2026-12-31, 265~267 v2 형식). 193·195편 정리본 스타일. 만들기: edit/make_dm.py -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+@page { size: A5; margin: 0; }
+:root { --g:#2f4a3e; --o:#e2622b; --ink:#222; --sub:#666; --warm:#fbefe6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Pretendard, sans-serif; color:var(--ink); font-size:8.6pt; line-height:1.62; }
+.page { width:148mm; height:210mm; padding:13mm 12mm; page-break-after:always; position:relative; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+b { font-weight:700; } .o { color:var(--o); font-weight:700; }
+p { margin:0 0 5pt; }
+.cover { background:var(--g); color:#fff; padding:16mm 13mm; }
+.chip { display:inline-block; border:1px solid rgba(255,255,255,.6); border-radius:20pt; padding:2pt 9pt; font-size:7pt; }
+.cover h1 { font-size:27pt; line-height:1.28; font-weight:800; margin:16mm 0 6mm; }
+.cover h1 span { color:#f4a26f; }
+.cover .lead { font-size:9pt; opacity:.85; }
+.cover .big { position:absolute; right:-4mm; top:58mm; font-size:150pt; font-weight:900; color:rgba(255,255,255,.05); }
+.cover .list { position:absolute; left:13mm; right:13mm; bottom:34mm; border-top:1px solid rgba(255,255,255,.3); padding-top:5mm; font-size:7.4pt; opacity:.8; }
+.cover .by { position:absolute; left:13mm; bottom:16mm; font-size:8pt; } .cover .by b { margin-right:6pt; }
+.head { background:var(--g); color:#fff; border-radius:6pt; padding:9mm 8mm 7mm; margin-bottom:6mm; }
+.head .en { font-size:6.5pt; letter-spacing:1.5pt; opacity:.7; }
+.head h2 { font-size:15pt; line-height:1.35; margin:2mm 0 3mm; font-weight:800; }
+.head .d { font-size:7.2pt; opacity:.75; border-top:1px solid rgba(255,255,255,.3); padding-top:2.5mm; }
+h3 { font-size:10.5pt; font-weight:800; margin:6mm 0 2mm; display:flex; align-items:center; gap:5pt; }
+.num { width:13pt; height:13pt; border-radius:50%; background:var(--o); color:#fff; font-size:7.5pt; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.path { display:inline-block; background:#f6f6f2; border:1px solid #ddd; border-radius:4pt; padding:1.5mm 3mm; font-weight:700; margin:1mm 0 3mm; }
+.path i { font-style:normal; color:var(--o); margin:0 3pt; }
+.box { border:1px dashed #bbb; border-radius:5pt; padding:4mm; margin:3mm 0; }
+.tag { display:inline-block; background:var(--g); color:#fff; font-size:6.4pt; font-weight:700; border-radius:3pt; padding:1pt 5pt; margin-bottom:2mm; }
+.warn { background:var(--warm); border-left:2.5pt solid var(--o); padding:3mm 4mm; margin:3mm 0; font-size:8pt; }
+.warn b:first-child { color:var(--o); }
+.check { background:#f6f6f2; border-radius:5pt; padding:3.2mm 4mm; margin:2.2mm 0; display:flex; gap:7pt; }
+.check .sq { width:10pt; height:10pt; border:1.4px solid var(--g); border-radius:2pt; flex:none; margin-top:2pt; }
+.check b { display:block; font-size:9pt; }
+.toggle { display:flex; justify-content:space-between; border-bottom:1px solid #e4e4e0; padding:1.6mm 1mm; }
+.toggle .on { color:var(--g); font-weight:800; } .toggle .off { color:#aaa; }
+.ui { border:1px solid #ddd; border-radius:6pt; padding:2mm 4mm; margin:2mm 0 3mm; }
+.ui .t { font-size:7pt; color:var(--sub); padding:1mm 0 1.5mm; border-bottom:1px solid #ddd; }
+.end { background:var(--g); color:#fff; }
+.end h2 { font-size:17pt; line-height:1.4; font-weight:800; margin:10mm 0 6mm; }
+.end a { color:#f4a26f; }
+.fine { position:absolute; left:12mm; right:12mm; bottom:12mm; font-size:6.4pt; opacity:.6; }
+.page { height:209mm; } section.page:last-of-type { page-break-after:avoid; break-after:avoid; }
+
+
+table.pl { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.4pt; }
+table.pl td { border-bottom:1px solid #e4e4e0; padding:2mm 1.5mm; }
+table.pl td.p { text-align:right; color:var(--sub); white-space:nowrap; }
+table.pl tr.hl td { background:var(--warm); font-weight:800; }
+table.pl tr.hl td.p { color:var(--o); }
+.who { display:flex; gap:4mm; margin:3mm 0; }
+.who div { flex:1; border:1.4px solid var(--g); border-radius:6pt; padding:3mm; text-align:center; }
+.who b { display:block; font-size:11pt; color:var(--g); }
+.sum td { font-size:7.8pt; }
+
+
+.page { padding:12mm 11.5mm; }
+.lead2 { font-size:9.2pt; line-height:1.75; }
+.quote { border-left:2.5pt solid var(--g); padding:1mm 0 1mm 4mm; margin:4mm 0; font-weight:700; font-size:9.6pt; line-height:1.6; }
+.feat { margin:1mm 0 3mm; padding:0; list-style:none; }
+.feat li { padding:1.2mm 0 1.2mm 4mm; position:relative; border-bottom:1px dotted #e0e0da; }
+.feat li:before { content:""; position:absolute; left:0; top:3.2mm; width:4pt; height:4pt; border-radius:50%; background:var(--o); }
+.feat li b { color:var(--g); }
+.combo { border:1.4px solid var(--g); border-radius:6pt; padding:3.2mm 4mm; margin:2.6mm 0; }
+.combo .t { display:flex; justify-content:space-between; align-items:baseline; }
+.combo .t b { font-size:10pt; } .combo .t span { color:var(--o); font-weight:800; font-size:10.5pt; }
+.combo .s { font-size:7.8pt; color:var(--sub); margin-top:1mm; }
+.combo.me { background:var(--g); color:#fff; } .combo.me .s { color:rgba(255,255,255,.75); } .combo.me .t span { color:#f4a26f; }
+table.task { width:100%; border-collapse:collapse; font-size:7.8pt; margin:2mm 0; }
+table.task th { background:var(--g); color:#fff; text-align:left; padding:1.8mm 2mm; font-weight:700; }
+table.task td { border-bottom:1px solid #e4e4e0; padding:1.9mm 2mm; vertical-align:top; line-height:1.5; }
+table.task td:nth-child(2) { font-weight:800; color:var(--o); white-space:nowrap; }
+.mini { font-size:7pt; color:var(--sub); }
+.two { display:flex; gap:3mm; } .two > div { flex:1; }
+.sig { background:#f6f6f2; border-radius:5pt; padding:3mm 4mm; margin:2mm 0; }
+.sig b { display:block; font-size:9pt; margin-bottom:.6mm; }
+.x { color:#b33; font-weight:800; margin-right:3pt; }
+
+.foot { position:absolute; left:12mm; right:12mm; bottom:7mm; font-size:6pt; color:#aaa; border-top:1px solid #eee; padding-top:1.5mm; }
+.cover .big { font-size:190pt; top:48mm; }
+.modes { display:flex; gap:3mm; margin:1mm 0 2mm; }
+.modes .m { flex:1; border:1.4px solid var(--g); border-radius:7pt; padding:3.5mm 2mm 3mm; text-align:center; }
+.modes .mi img { width:12mm; height:12mm; }
+.modes .m b { display:block; font-size:12pt; font-weight:800; margin-top:1mm; }
+.modes .m span { display:block; font-size:6.5pt; color:var(--sub); letter-spacing:.5pt; }
+.modes .m p { margin:1.5mm 0 0; font-size:7.6pt; font-weight:700; color:var(--o); }
+.q { display:flex; align-items:center; gap:3mm; background:#f6f6f2; border-radius:5pt; padding:2.6mm 3mm; margin:2mm 0; }
+.q .qn { width:14pt; height:14pt; border-radius:50%; background:var(--g); color:#fff; font-weight:800; font-size:7.5pt; display:flex; align-items:center; justify-content:center; flex:none; }
+.q > div:nth-child(2) { flex:1; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.q b { display:block; color:var(--ink); font-size:9pt; }
+.q .qa { flex:none; background:var(--o); color:#fff; font-weight:800; font-size:8.4pt; border-radius:12pt; padding:1.2mm 3.2mm; }
+.row { display:flex; align-items:center; gap:2.5mm; margin:1.2mm 0; }
+.row .tag { margin:0; flex:none; width:15mm; text-align:center; }
+.row .path { margin:0; font-size:7.8pt; }
+.grid4 { width:100%; border-collapse:collapse; font-size:8pt; margin:1mm 0 3mm; text-align:center; }
+.grid4 th { background:var(--g); color:#fff; padding:1.6mm 1mm; font-weight:700; }
+.grid4 td { border-bottom:1px solid #e4e4e0; padding:1.8mm 1mm; line-height:1.35; }
+.grid4 td:first-child { text-align:left; font-weight:800; color:var(--g); }
+.grid4 small { font-size:6.2pt; color:var(--sub); }
+.ask { border:1.2px dashed var(--g); border-radius:6pt; padding:2.8mm 3.5mm 2.8mm; margin:2.2mm 0; font-size:8.2pt; line-height:1.6; background:#fbfbf8; }
+.ask span { display:inline-block; background:var(--o); color:#fff; font-size:6.4pt; font-weight:800; border-radius:3pt; padding:.5pt 5pt; margin-right:4pt; vertical-align:1pt; }
+.vs { display:flex; align-items:stretch; gap:2mm; margin:3mm 0 1mm; }
+.vs > div { flex:1; border:1px solid #ddd; border-radius:6pt; padding:3mm; font-size:7.6pt; color:var(--sub); line-height:1.5; }
+.vs > div b { display:block; color:var(--ink); font-size:8.8pt; margin-bottom:1mm; }
+.vs .ar { flex:none; border:none; display:flex; align-items:center; font-size:14pt; color:var(--o); padding:0; }
+.vs .hl { border:1.4px solid var(--o); background:var(--warm); }
+.cmp { display:flex; gap:3mm; align-items:center; border:1px solid #ddd; border-radius:6pt; padding:2.8mm 3mm; margin:2.2mm 0; }
+.cmp .ct { width:16mm; flex:none; text-align:center; }
+.cmp .ct img { width:9mm; height:9mm; display:block; margin:0 auto 1mm; }
+.cmp .ct b { font-size:8.6pt; }
+.cmp .cs { font-size:7.8pt; line-height:1.55; color:var(--sub); }
+.cmp .cs b { display:block; color:var(--ink); font-size:8.8pt; }
+.cmp.hl { border:1.4px solid var(--o); background:var(--warm); }
+.qa2 { border-bottom:1px dotted #d8d8d2; padding:3mm 0; font-size:8.3pt; line-height:1.65; }
+.qa2 > b:first-child { display:block; color:var(--g); font-size:9.4pt; margin-bottom:1mm; }
+.src { position:absolute; left:13mm; right:13mm; bottom:24mm; font-size:6.6pt; opacity:.75; line-height:1.6; border-top:1px solid rgba(255,255,255,.3); padding-top:3mm; }
+.src b { margin-right:4pt; }
+.check { margin:1.8mm 0; padding:2.8mm 4mm; }
+
+/* 정리본 v2 추가 스타일(2026-12-28, 265·266·267 공용). 공용 195 CSS는 건드리지 않음 */
+.res { background:#f2f5f1; border-radius:6pt; padding:2.6mm 3.5mm; margin:2mm 0 2.6mm; font-size:7.8pt; line-height:1.58; }
+.res .tag { margin-bottom:1.2mm; }
+.res .tag.ex { background:#8a8a84; }
+.res .mini { margin:0 0 1.2mm; }
+.res table.pl { margin:1mm 0 1.5mm; font-size:7.8pt; }
+.res table.pl td { padding:1.2mm 1mm; }
+.res table.pl td.p, table.pl.w td.p { white-space:normal; }
+.ask.s { font-size:7.6pt; padding:1.6mm 3mm; margin:1.4mm 0; }
+@media screen and (max-width:640px) {
+  body { background:#e9ebe7; }
+  .page { width:auto; height:auto; overflow:visible; zoom:1.22; padding:7mm 6mm 6mm; margin:0 0 3mm; background:#fff; page-break-after:auto; }
+  .cover, .end { background:var(--g); }
+  .cover .big { display:none; }
+  .cover h1 { margin-top:6mm; font-size:22pt; }
+  .cover .list, .cover .by, .fine, .foot { position:static; margin-top:5mm; }
+  table.pl td.p { white-space:normal; text-align:left; }
+  .vs { flex-direction:column; } .vs .ar { justify-content:center; transform:rotate(90deg); }
+}
+
+</style></head><body>
+<!-- 1 표지 -->
+<section class="page cover">
+  <span class="chip">[259] 챗GPT 답 채점시키는 문장</span>
+  <h1>챗GPT 답을<br><span>클로드한테 채점시키는 문장</span></h1>
+  <p class="lead">챗GPT가 해 준 답, 맞는지 모르고 그냥 쓰셨죠?<br>클로드한테 채점시키면 어디가 이상한지 보여요.</p>
+  <div class="big">4</div>
+  <div class="list">· 한 장 요약: 묻기 · 채점 · 되묻기 · 갈린 것만 찾기<br>· 전세계약 질문으로 실제로 끝까지 해 본 결과<br>· 단계마다 복사해서 쓰는 문장 · 자주 하는 실수<br>· 어디서 찾아보나 · 점검표</div>
+  <div class="by"><b>용감한 용팀장</b></div>
+</section>
+
+<!-- 2 요약 -->
+<section class="page">
+  <div class="head"><div class="en">SUMMARY</div><h2>한 장 요약<br>채점은 이렇게</h2><div class="d">영상 「챗GPT 답, 클로드한테 채점시켜 보세요」의 정리본</div></div>
+  <div class="q"><div class="qn">1</div><div><b>챗GPT한테 묻기</b>평소처럼 물어보세요. 예: 전세계약할 때 조심할 점</div><div class="qa">묻기</div></div>
+  <div class="q"><div class="qn">2</div><div><b>클로드한테 채점시키기</b>답을 복사해 붙여 넣고 "틀렸거나 빠진 내용을 표로"</div><div class="qa">채점</div></div>
+  <div class="q"><div class="qn">3</div><div><b>챗GPT한테 다시 보여 주기</b>클로드가 지적한 내용에 동의하는지 묻기</div><div class="qa">되묻기</div></div>
+  <div class="q"><div class="qn">4</div><div><b>갈린 것만 찾아보기</b>둘 다 동의한 건 남기고, 의견이 갈린 것만 공식 사이트에서</div><div class="qa">찾기</div></div>
+  <p class="lead2">AI 두 개가 서로 검사하면 <b>내가 찾아볼 양이 확 줄어요.</b> 전부 찾아보는 대신 갈린 몇 줄만 보면 돼요. 단, 금액과 기한은 둘 다 동의해도 한 번 더 확인하세요. 이 자료의 결과는 전부 2026-12-31에 실제로 돌려 본 거예요.</p>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 3 준비 -->
+<section class="page">
+  <div class="head"><div class="en">READY</div><h2>시작 전 준비<br>창 두 개 열기</h2><div class="d">둘 다 무료 요금제로도 돼요 (2026-12-31 공식 안내 기준)</div></div>
+  <table class="pl w">
+    <tr><td><b>챗GPT</b></td><td class="p">chatgpt.com 또는 앱. 무료로 쓸 수 있어요</td></tr>
+    <tr><td><b>클로드</b></td><td class="p">claude.ai 또는 앱. 무료(Free) 요금제가 있어요</td></tr>
+  </table>
+  <h3><span class="num">1</span>이럴 때 채점시키세요</h3>
+  <ul class="feat">
+    <li><b>틀리면 손해가 큰 질문</b> 계약, 돈, 세금, 법, 지원금 신청</li>
+    <li><b>숫자와 기준이 나오는 답</b> 금액, 기한, 비율, 몇 퍼센트 이하</li>
+    <li><b>처음 해 보는 일</b> 맞는지 틀린지 내가 판단하기 어려울 때</li>
+  </ul>
+  <div class="warn"><b>붙여 넣기 전에 지우기:</b> 이름, 주소, 전화번호, 계좌번호, 계약서 사진 속 개인정보. 채점에는 필요 없어요.</div>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 4 STEP 1 -->
+<section class="page">
+  <div class="head"><div class="en">STEP 1</div><h2>챗GPT한테<br>먼저 묻기</h2><div class="d">평소처럼 물어보면 돼요</div></div>
+  <div class="ask"><span>복사</span>전세계약할 때 조심할 점 알려 줘</div>
+  <div class="res"><span class="tag">GPT에 넣어 본 결과 · 2026-12-31 · 챗GPT 앱 대신 같은 회사 도구(Codex)로 실행 · 줄임</span>
+    약 7,700자짜리 긴 답이 나왔어요.<br>
+    · 계약 전 확인할 7가지 표 (시세, 등기부등본, 집주인 신원, 세금 체납 등)<br>
+    · 깡통전세 비율 계산법과 "60~70%는 꼼꼼히, 70~80%는 주의" 표<br>
+    · 등기부등본 보는 법, 계약서에 넣을 특약 5가지<br>
+    · 잔금과 이사 당일 할 일 9가지</div>
+  <p class="lead2">읽어 보면 다 그럴듯해요. 그런데 <b>빠진 게 있는지, 기준이 맞는지</b>는 처음 계약하는 사람이 알기 어려워요. 그래서 채점을 시켜요.</p>
+  <h3><span class="num">↺</span>내 상황을 넣어 물으면 더 좋아요</h3>
+  <div class="ask s"><span>복사</span>[서울 빌라] 전세 [2억]으로 계약하려고 해. 처음 하는 계약이야. 조심할 점 알려 줘.</div>
+  <div class="warn"><b>자주 하는 실수: 답 일부만 복사하기.</b> 다음 단계에서 클로드가 "빠진 내용"을 찾으려면 답 전체가 필요해요. 처음부터 끝까지 복사하세요.</div>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 5 STEP 2 -->
+<section class="page">
+  <div class="head"><div class="en">STEP 2</div><h2>클로드한테<br>채점시키기</h2><div class="d">답을 붙여 넣고 이 문장 한 줄</div></div>
+  <div class="ask"><span>복사</span>이 답에서 틀렸거나 빠진 내용을 찾아서 표로 보여 줘</div>
+  <div class="res"><span class="tag">클로드에 넣어 본 결과 · 2026-12-31 · 일부</span>
+    첫 줄: "크게 틀린 내용은 눈에 띄지 않아요. 예시 계산도 맞습니다."<br>
+    <table class="pl">
+      <tr><td><b>부정확</b></td><td class="p">60~70%, 70~80% 표에서 딱 70%가 어느 칸인지 겹침</td></tr>
+      <tr><td><b>빠짐</b></td><td class="p">등기부등본에서 볼 것 중 가등기가 없음</td></tr>
+      <tr><td><b>빠짐</b></td><td class="p">확정일자를 받아야 하는 이유(우선변제권) 설명이 없음</td></tr>
+      <tr><td><b>빠짐</b></td><td class="p">보증금을 못 받고 이사해야 할 때 할 일이 통째로 없음</td></tr>
+    </table>
+    부정확 6개, 빠진 내용 10개를 표로 나눠 보여 줬어요. 어려운 법 용어는 몰라도 채점 방법을 따라 하는 데는 괜찮아요.</div>
+  <h3><span class="num">↺</span>찾아볼 곳까지 같이 받고 싶으면</h3>
+  <div class="ask s"><span>복사</span>이 답에서 틀렸거나 빠진 내용을 표로 보여 줘. 칸은 내용, 틀림/빠짐, 이유, 확인할 공식 사이트.</div>
+  <div class="warn"><b>자주 하는 실수: "이거 맞아?"라고만 묻기.</b> 그러면 "대체로 맞아요"로 끝나기 쉬워요. 틀린 것과 빠진 것을 <b>표로</b> 달라고 해야 하나씩 보여요.</div>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 6 STEP 3 -->
+<section class="page">
+  <div class="head"><div class="en">STEP 3</div><h2>반대로<br>챗GPT한테 보여 주기</h2><div class="d">클로드가 지적한 내용에 동의하는지 묻기</div></div>
+  <p class="lead2">클로드도 틀릴 수 있어요. 그래서 이번엔 <b>클로드의 채점표를 챗GPT한테</b> 보여 줘요. 처음 물었던 챗GPT 대화창에 그대로 붙여 넣으면 돼요.</p>
+  <div class="ask"><span>복사</span>다른 AI가 네 답을 이렇게 검토했어. 지적마다 동의, 일부 동의, 반대로 나눠서 이유와 함께 표로 보여 줘. 검토 내용: [클로드 답 붙여 넣기]</div>
+  <div class="res"><span class="tag">GPT에 넣어 본 결과 · 2026-12-31 · 챗GPT 앱 대신 Codex로 실행 · 일부</span>
+    <table class="pl">
+      <tr><td><b>동의</b></td><td class="p">10개. 70% 칸 겹침, 가등기, 우선변제권, 이사 전 임차권등기 등</td></tr>
+      <tr><td><b>일부 동의</b></td><td class="p">6개. "맞는 말인데 기준을 너무 단순하게 말했다"</td></tr>
+      <tr><td><b>반대</b></td><td class="p">"전입신고와 확정일자는 원래 답에 이미 있었다"</td></tr>
+    </table>
+    거꾸로 클로드가 틀린 곳도 짚었어요. 계약 끝날 때 알리는 기한, 공동명의 집 계약에서 누구 동의가 필요한지가 그랬어요.</div>
+  <div class="warn"><b>자주 하는 실수: 새 대화에서 묻기.</b> 처음 답을 기억 못 하면 자기 답인지도 모르고 동의만 해요. 처음 물었던 대화창에서 이어서 물으세요. 새 대화라면 처음 답도 같이 붙여 넣으세요.</div>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 7 STEP 4 -->
+<section class="page">
+  <div class="head"><div class="en">STEP 4</div><h2>갈린 것만<br>따로 찾아보기</h2><div class="d">둘 다 동의한 건 남기고, 갈린 몇 줄만</div></div>
+  <div class="ask s"><span>복사</span>지금까지 나온 내용 중에 의견이 갈린 것만 골라서 표로 정리해 줘. 칸은 내용, 챗GPT 의견, 클로드 의견, 확인할 공식 사이트.</div>
+  <div class="res"><span class="tag">이번에 의견이 갈린 것 · 2026-12-31 실제 결과에서</span>
+    <table class="pl">
+      <tr><td><b>계약 끝날 때 알리는 기한</b></td><td class="p">클로드 "만기 6개월~2개월 전" / 챗GPT "세입자는 2개월 전까지"</td></tr>
+      <tr><td><b>공동명의 집</b></td><td class="p">클로드 "공유자 전원 확인" / 챗GPT "보통은 지분 과반이면 된다"</td></tr>
+      <tr><td><b>전입·확정일자</b></td><td class="p">클로드 "빠졌다" / 챗GPT "이미 있었다"</td></tr>
+    </table></div>
+  <table class="pl w">
+    <tr><td><b>법 조항</b></td><td class="p">국가법령정보센터(law.go.kr)에서 법 이름 검색</td></tr>
+    <tr><td><b>쉬운 설명</b></td><td class="p">찾기쉬운 생활법령정보(easylaw.go.kr)</td></tr>
+    <tr><td><b>원래 답</b></td><td class="p">원래 답에 있었는지는 처음 답을 다시 읽어 확인</td></tr>
+  </table>
+  <p class="lead2">첫 줄은 주택임대차보호법 제6조를 열어 보니 집주인은 6개월~2개월 전, <b>세입자는 2개월 전까지</b>로 나뉘어 있었어요. 여기선 챗GPT 쪽이 더 정확했어요. 공동명의 집은 계약 전에 공인중개사에게 물어보세요.</p>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 8 다른 질문 -->
+<section class="page">
+  <div class="head"><div class="en">MORE</div><h2>다른 질문에도<br>그대로 쓰기</h2><div class="d">갈린 내용은 여기서 찾아보세요</div></div>
+  <table class="pl w">
+    <tr><td><b>전세·집</b></td><td class="p">등기부등본은 인터넷등기소(iros.go.kr), 반환보증은 HUG(khug.or.kr)와 안심전세 앱</td></tr>
+    <tr><td><b>법·계약</b></td><td class="p">국가법령정보센터, 찾기쉬운 생활법령정보</td></tr>
+    <tr><td><b>세금</b></td><td class="p">국세청 홈택스(hometax.go.kr)</td></tr>
+    <tr><td><b>정부 서류·신고</b></td><td class="p">정부24(gov.kr)</td></tr>
+  </table>
+  <h3><span class="num">↺</span>STEP 2를 더 자세히 시키는 문장</h3>
+  <div class="ask"><span>복사</span>아래는 다른 AI가 [질문 한 줄]에 한 답이야. 틀린 것과 빠진 것을 나눠서 표로 보여 줘. 칸은 내용, 틀림/빠짐, 이유, 확인할 공식 사이트. 확실하지 않은 건 "확실하지 않음"이라고 적어 줘. 답: [붙여 넣기]</div>
+  <p class="lead2">"확실하지 않음"을 적게 하면, 아는 척하고 넘어가는 줄이 줄어요.</p>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 9 실수·점검 -->
+<section class="page">
+  <div class="head"><div class="en">CHECK</div><h2>채점할 때<br>점검표</h2><div class="d">한 번 해 보고 체크해 보세요</div></div>
+  <div class="sig"><b><span class="x">✕</span>둘 다 동의하면 무조건 맞다고 보기</b>둘이 같은 걸 똑같이 틀릴 수도 있어요. 금액과 기한처럼 손해가 큰 숫자는 갈리지 않았어도 공식 사이트에서 한 번 더 보세요.</div>
+  <div class="sig"><b><span class="x">✕</span>채점을 끝없이 주고받기</b>한 번씩 주고받으면 충분해요. 그다음은 갈린 줄만 찾아보는 게 빨라요.</div>
+  <h3><span class="num">✓</span>점검표</h3>
+  <div class="check"><div class="sq"></div><div><b>개인정보를 지우고 붙여 넣었다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>챗GPT 답을 처음부터 끝까지 복사했다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>클로드한테 "틀렸거나 빠진 내용을 표로"라고 했다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>클로드의 지적을 챗GPT 처음 대화창에 보여 줬다</b></div></div>
+  <div class="check"><div class="sq"></div><div><b>갈린 내용만 공식 사이트에서 찾아봤다</b></div></div>
+  <div class="foot">[259] 챗GPT 답 채점시키는 문장 · 용감한 용팀장</div>
+</section>
+
+<!-- 10 끝 -->
+<section class="page end">
+  <h2>둘이 채점하고,<br>갈린 것만 찾아보세요.</h2>
+  <p style="opacity:.85">챗GPT한테 묻고, 클로드한테 채점시키고, 다시 챗GPT한테 보여 주고, 갈린 내용만 찾아보면 돼요.</p>
+  <p style="margin-top:8mm"><b>용팀장 단톡방</b> · 챗GPT 자주 쓰는 분께 공유해 주세요</p>
+  <div class="fine">[259] 결과 예시는 2026-12-31에 실제로 돌린 것입니다. 챗GPT 쪽은 챗GPT 앱 대신 같은 회사의 OpenAI Codex(GPT 모델)로, 클로드 쪽은 클로드로 실행했고 긴 답은 줄였습니다. 전세 관련 내용은 채점 방법을 보여 주기 위한 예시이며, 실제 계약은 공식 사이트와 전문가에게 확인하세요. 근거: OpenAI 'ChatGPT Free Tier FAQ', claude.com/pricing, 주택임대차보호법 제6조, HUG 전세보증금반환보증 안내 (2026-12-31 확인). 이 자료는 영상을 보고 신청하신 분께 드리는 무료 자료입니다. 무단 재배포와 판매를 금지합니다. © 용팀장</div>
+</section>
+
+</body></html>
